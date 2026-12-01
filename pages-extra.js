@@ -51,18 +51,46 @@ P['faq'] = {
   '<details><summary>¿Dónde van nuestros datos?</summary><p>A la UE, o a tu propia infraestructura. <a href="#/confianza/seguridad-y-datos">Detalle completo</a>.</p></details></div>'
 };
 
-/* Landing de los anuncios de Meta para clínicas. `landing:true` quita menú, migas y banda de
-   contacto: la página tiene una sola acción. Las tres entradas son las mismas que pregunta el
-   formulario del anuncio, para que la cifra de la llamada y la de la web coincidan. Sin precios,
-   sin porcentajes del sector y sin nombrar tratamientos ni medicamentos (su publicidad al
-   público está sancionada). */
+/* Landing de los anuncios de Meta para clinicas. `landing:true` quita menu, migas y banda de
+   contacto: la pagina tiene una sola accion, repetida tres veces, y no enlaza a ninguna otra
+   seccion del sitio. Estructura de embudo (promesa, reencuadre, coste de no actuar, mecanismo,
+   plazo, cualificacion, objeciones) copiada de los embudos de ticket alto del sector.
+   Las tres entradas de la calculadora son las mismas que pregunta el formulario del anuncio,
+   para que la cifra de la llamada y la de la web coincidan. Sin precios, sin porcentajes del
+   sector, sin garantia de resultado y sin nombrar tratamientos ni medicamentos (su publicidad
+   al publico esta sancionada). */
 P['calculadora-clinicas'] = {
-  t:'Calculadora: lo que se escapa en tu clínica cada año',
-  d:'Calcula con tus cifras cuánto se te escapa al año entre presupuestos que se quedan sin seguimiento y mensajes que entran fuera de horario.',
-  h1:'Calcula cuánto se te escapa cada mes',
-  sub:'Para clínicas. Los presupuestos que se enfrían y los mensajes que entran con la recepción cerrada, con tus números. Tarda un minuto.',
+  t:'Recupera los presupuestos sin cerrar de tu clínica',
+  d:'Seguimos cada presupuesto sin cerrar y contestamos los mensajes que entran fuera de horario, hasta que vuelven a tu agenda. Funcionando en tres semanas, sin cambiar tu programa de gestión.',
+  h1:'Tu próximo paciente ya está en tu base de datos',
+  sub:'Seguimos uno por uno los presupuestos que se quedaron sin cerrar y contestamos los mensajes que entran con la recepción cerrada, hasta que vuelven a tu agenda. Funcionando en tres semanas, sin cambiar tu programa de gestión.',
   crumb:[], landing:true,
-  html:'<div class="glass roi"><div class="roi-in form" style="grid-template-columns:1fr">' +
+  html:
+
+  /* ---- 1. promesa, pruebas rápidas y primer CTA ---- */
+  '<div class="strip" style="margin:0 0 30px">' +
+  '<span><i></i><span>Funcionando en 3 semanas</span></span>' +
+  '<span><i></i><span>No cambias de programa</span></span>' +
+  '<span><i></i><span>Datos en la UE</span></span>' +
+  '<span><i></i><span>Solo a quien dio su consentimiento</span></span></div>' +
+
+  '<p class="lead">Tu clínica ya pagó por conseguir a esas personas: entraron, pidieron información, recibieron un presupuesto y no volvieron. Nadie les escribió otra vez porque recepción tiene la agenda del día encima. Eso es lo único que hacemos: que no se queden ahí.</p>' +
+
+  '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el plan para mi clínica</a></div>' +
+  '<p class="disc" style="margin:0 0 8px">Abrimos tres clínicas al mes. Te decimos en la llamada si entras este mes o en el siguiente.</p>' +
+
+  /* ---- 2. reencuadre del problema ---- */
+  '<h2>No te faltan pacientes nuevos</h2>' +
+  '<p>Te sobran los que ya pasaron por tu clínica. Cuando una clínica no llena la agenda, el reflejo es gastar más en captar. Casi siempre el dinero ya está dentro, en tres sitios:</p>' +
+  '<div class="cards" style="grid-template-columns:repeat(3,1fr)">' +
+  '<div class="card"><span class="k">Síntoma 01</span><h3>El presupuesto se entregó y ahí se quedó</h3><p>Se lo llevó, dijo que lo pensaba y no hubo una segunda conversación. No dijo no: nadie volvió a preguntar.</p></div>' +
+  '<div class="card"><span class="k">Síntoma 02</span><h3>Los mensajes de la tarde se contestan al día siguiente</h3><p>Escriben a las nueve de la noche y a las diez de la mañana ya han pedido cita en otro sitio.</p></div>' +
+  '<div class="card"><span class="k">Síntoma 03</span><h3>Tu base de datos no se usa</h3><p>Cientos de personas que ya confiaron en tu clínica y a las que no se ha escrito nada en dos años.</p></div></div>' +
+
+  /* ---- 3. coste de no actuar: la calculadora ---- */
+  '<h2>Pon tus números</h2>' +
+  '<p>Tarda un minuto y sale una cifra incómoda. Es la misma que vamos a usar en la llamada.</p>' +
+  '<div class="glass roi"><div class="roi-in form" style="grid-template-columns:1fr">' +
   '<div><label for="c-sin">Presupuestos al mes que se quedan sin respuesta</label><input id="c-sin" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 24"></div>' +
   '<div><label for="c-msj">Mensajes o llamadas fuera de horario a la semana</label><input id="c-msj" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 20"></div>' +
   '<div><label for="c-imp">Factura media de un presupuesto aceptado, en euros</label><input id="c-imp" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej.: 1200"></div>' +
@@ -73,23 +101,80 @@ P['calculadora-clinicas'] = {
   '<p class="disc">Cálculo: presupuestos sin respuesta × 12 meses, más 1 de cada 4 mensajes fuera de horario (× 46 semanas laborables) que acabaría en cita, por la factura media. No todo se recupera: en la llamada te decimos qué parte es realista en tu clínica.</p>' +
   '</div></div>' +
 
-  '<h2>Qué hacemos con eso</h2><ul class="tick">' +
-  '<li>Seguimos cada presupuesto pendiente, uno por uno, hasta que el paciente responde.</li>' +
-  '<li>Contestamos los mensajes que entran con la recepción cerrada y damos cita a cualquier hora.</li>' +
-  '<li>Escribimos solo a quien dio su consentimiento. Con el resto preparamos una lista de llamadas para recepción.</li>' +
-  '<li>Tu equipo recibe un aviso cuando alguien contesta, y no cambias de programa de gestión.</li></ul>' +
-  '<div class="callout"><b>Con los datos de tus pacientes, sin atajos.</b> Los mensajes no mencionan tratamientos ni medicamentos y todos incluyen la baja. Antes de empezar firmamos contigo el contrato de encargado de tratamiento.</div>' +
+  /* ---- 4. mecanismo ---- */
+  '<h2>No te damos una herramienta. Te lo dejamos funcionando</h2>' +
+  '<p>No hay un panel que aprender ni un programa nuevo que instalar. Son cuatro piezas trabajando sobre lo que ya tienes:</p>' +
+  '<div class="cards">' +
+  '<div class="card"><span class="k">01</span><h3>Seguimiento de presupuestos</h3><p>Cada presupuesto pendiente se sigue uno por uno, con un ritmo propio, hasta que la persona responde o pide que no se le escriba más.</p></div>' +
+  '<div class="card"><span class="k">02</span><h3>Respuesta fuera de horario</h3><p>Los mensajes que entran con la clínica cerrada se contestan y pueden dar cita a cualquier hora, incluido el fin de semana.</p></div>' +
+  '<div class="card"><span class="k">03</span><h3>Recuperación de tu base</h3><p>A quien dio su consentimiento, se le escribe. Con el resto preparamos una lista de llamadas ordenada por probabilidad, para recepción.</p></div>' +
+  '<div class="card"><span class="k">04</span><h3>Aviso a tu equipo</h3><p>Cuando alguien contesta, tu equipo lo ve al momento y entra una persona. La máquina nunca cierra la venta sola.</p></div></div>' +
 
-  '<h2>Recibe tu cálculo y el plan para tu clínica</h2>' +
+  '<div class="hero-cta" style="margin:26px 0 34px"><a class="btn btn-pri" href="#plan">Quiero el plan para mi clínica</a></div>' +
+
+  /* ---- 5. plazo ---- */
+  '<h2>Las tres semanas</h2>' +
+  '<div class="tablewrap"><table class="tbl">' +
+  '<thead><tr><th>Semana</th><th>Qué pasa</th><th>Qué necesitamos de ti</th></tr></thead><tbody>' +
+  '<tr><td>1</td><td>Sacamos tus presupuestos pendientes y tu histórico, y escribimos los mensajes con tu forma de hablar.</td><td>Un acceso de lectura y 45 minutos de alguien de recepción.</td></tr>' +
+  '<tr><td>2</td><td>Montamos el seguimiento y la respuesta fuera de horario, y los probamos contigo antes de que los vea un paciente.</td><td>Que nos digas qué suena a tu clínica y qué no.</td></tr>' +
+  '<tr><td>3</td><td>Arranca con pacientes reales, por tandas, mirando los números cada día.</td><td>Nada. A partir de aquí lo ves en tu agenda.</td></tr>' +
+  '</tbody></table></div>' +
+
+  /* ---- 6. lo que se puede comprobar ---- */
+  '<h2>Lo que puedes comprobar antes de decidir</h2>' +
+  '<p>No vamos a ponerte capturas de facturación de otras clínicas. Esto es lo que sí puedes verificar tú:</p>' +
+  '<ul class="tick">' +
+  '<li><b>Lo ves antes de que lo vea un paciente.</b> Los mensajes se aprueban contigo en la semana dos.</li>' +
+  '<li><b>Se mide desde el primer día.</b> Presupuestos seguidos, respuestas, citas. Si en 30 días no hay movimiento, lo sabrás por los números, no por nosotros.</li>' +
+  '<li><b>Todo queda a tu nombre.</b> Cuentas, accesos y documentación. Si lo paras, lo que está montado sigue siendo tuyo.</li>' +
+  '<li><b>Se cancela con 30 días de aviso.</b> Sin penalización y sin permanencia.</li></ul>' +
+
+  '<div class="callout"><b>Con los datos de tus pacientes, sin atajos.</b> Los mensajes no mencionan tratamientos ni medicamentos y todos incluyen la baja. Escribimos solo a quien dio su consentimiento. Antes de empezar firmamos contigo el contrato de encargado de tratamiento y los datos se quedan en la Unión Europea.</div>' +
+
+  /* ---- 7. para quién sí y para quién no ---- */
+  '<h2>Para quién es esto</h2>' +
+  '<p>Funciona si tu clínica entrega presupuestos que no siempre se cierran en el momento, recibe mensajes fuera de horario y tiene una base de pacientes de al menos un par de años. Si acabas de abrir, si todo se cierra en la primera visita o si quieres algo que decida por ti qué tratamiento recomendar, esto no es para ti y te lo diremos en la llamada en lugar de venderte.</p>' +
+
+  /* ---- 8. formulario cualificado ---- */
+  '<h2 id="plan">El plan para tu clínica</h2>' +
+  '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos tu cifra con tus números y te decimos qué parte es realista recuperar. Si no encaja, te lo decimos ahí.</p>' +
   '<div style="max-width:760px"><form class="form" id="lead" novalidate>' + W3F +
   '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
   '<div><label for="l-clinic">Clínica</label><input id="l-clinic" autocomplete="organization" required></div>' +
   '<div><label for="l-tel">Teléfono</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
   '<div><label for="l-mail">Correo</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" required></div>' +
-  '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">Recibir mi cálculo</button></div>' +
-  '<p class="full disc" style="margin:0">Te enviamos un correo de confirmación y te llamamos para darte tu cálculo. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
+  '<div><label for="l-role">Tu papel en la clínica</label><select id="l-role" required>' +
+  '<option value="">Elige una opción</option>' +
+  '<option>Soy el dueño o la dueña</option>' +
+  '<option>Dirijo la clínica</option>' +
+  '<option>Recepción o administración</option>' +
+  '<option>Otro</option></select></div>' +
+  '<div><label for="l-when">Cuándo lo quieres funcionando</label><select id="l-when" required>' +
+  '<option value="">Elige una opción</option>' +
+  '<option>Este mes</option>' +
+  '<option>El mes que viene</option>' +
+  '<option>Más adelante, estoy comparando</option></select></div>' +
+  '<div class="full"><label for="l-soft">Programa de gestión que usáis (si lo sabes)</label><input id="l-soft" placeholder="Ej.: Flowww, Nubimed, una hoja de cálculo…"></div>' +
+  '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">Quiero el plan para mi clínica</button></div>' +
+  '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
   '<div class="result" id="l-result" hidden><div class="bar"><p id="l-msg"></p>' +
   '<a class="btn btn-pri" id="l-mailto" href="#" hidden>Abrir en el correo</a></div></div></div>' +
+
+  /* ---- 9. objeciones ---- */
+  '<h2>Lo que nos preguntan en la primera llamada</h2>' +
+  '<div class="faq">' +
+  '<details open><summary>Ya tengo recepción, ¿para qué quiero esto?</summary><p>Precisamente por eso. Recepción está atendiendo a quien tiene delante: el teléfono, la sala, los cobros. El seguimiento de un presupuesto de hace tres semanas siempre pierde contra el paciente que está esperando en el mostrador. Esto no sustituye a nadie, hace lo que no llega a hacerse.</p></details>' +
+  '<details><summary>¿Vais a escribir a mis pacientes en nombre de la clínica?</summary><p>Sí, y por eso lo apruebas tú antes. En la semana dos ves cada mensaje y lo cambias hasta que suena como tu clínica. Nada sale a un paciente real sin tu visto bueno.</p></details>' +
+  '<details><summary>¿Tengo que cambiar de programa de gestión?</summary><p>No. Trabajamos con el que tengas. Si tu programa no deja sacar los datos de forma automática, te lo decimos en la llamada antes de que pagues nada.</p></details>' +
+  '<details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántos presupuestos pendientes tengas y de cómo salgan los datos de tu programa. Te damos el número cerrado en la llamada, antes de empezar, y no se mueve después.</p></details>' +
+  '<details><summary>¿Y la protección de datos?</summary><p>Firmamos el contrato de encargado de tratamiento antes de tocar un dato. Escribimos solo a quien dio su consentimiento, los mensajes no mencionan tratamientos ni medicamentos y todos llevan la forma de darse de baja. Los datos se quedan en la Unión Europea.</p></details>' +
+  '<details><summary>¿Esto le va a parecer agresivo a mis pacientes?</summary><p>Si parece agresivo, está mal hecho. El ritmo lo decides tú, se para en cuanto alguien responde y cualquiera puede pedir que no se le escriba más con una palabra. Tu reputación es el activo: no hay nada que ganar quemándola.</p></details>' +
+  '<details><summary>¿Cuánto tardo en ver algo?</summary><p>Tres semanas hasta que está funcionando con pacientes reales. Los primeros números, en la semana cuatro.</p></details>' +
+  '<details><summary>¿Y si quiero pararlo?</summary><p>Treinta días de aviso, sin penalización. Lo que está montado se queda a tu nombre.</p></details></div>' +
+
+  '<div class="hero-cta" style="margin:30px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el plan para mi clínica</a></div>' +
+  '<p class="disc" style="margin:0">Tres clínicas al mes. No prometemos ingresos: prometemos que el seguimiento se hace y que lo vas a ver medido.</p>' +
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 

@@ -628,27 +628,34 @@ function initLead(){
     ev.preventDefault();
     var g=function(i){return document.getElementById(i);};
     var name=g('l-name').value.trim(), clinic=g('l-clinic').value.trim(), tel=g('l-tel').value.trim(), mail=g('l-mail').value.trim();
+    var role=g('l-role').value, when=g('l-when').value, soft=g('l-soft').value.trim();
     if(!name){g('l-name').focus();return;}
     if(!clinic){g('l-clinic').focus();return;}
     if(tel.replace(/\D/g,'').length<9){g('l-tel').focus();return;}
     if(!mail||!g('l-mail').checkValidity()){g('l-mail').focus();return;}
+    if(!role){g('l-role').focus();return;}
+    if(!when){g('l-when').focus();return;}
     var body='Nombre: '+name+'\nClínica: '+clinic+'\nTeléfono: '+tel+'\nCorreo: '+mail+
+      '\n\nPapel en la clínica: '+role+
+      '\nCuándo lo quiere funcionando: '+when+
+      '\nPrograma de gestión: '+(soft||'—')+
       '\n\nPresupuestos al mes que se quedan sin respuesta: '+(g('c-sin').value||'—')+
       '\nMensajes o llamadas fuera de horario a la semana: '+(g('c-msj').value||'—')+
       '\nFactura media de un presupuesto aceptado: '+(g('c-imp').value||'—')+
       '\nLo que se escapa al año: '+g('c-eur').textContent+
-      '\n\n— Enviado desde la calculadora para clínicas';
+      '\n\n— Enviado desde la landing de clínicas';
     var btn=g('l-submit'), original=btn.textContent;
     btn.disabled=true; btn.textContent='Enviando…';
     var fd=new FormData(f);
-    fd.append('subject','Calculadora para clínicas — '+clinic);
+    var subject='Clínica — '+clinic+' — '+when;
+    fd.append('subject',subject);
     fd.append('from_name',name);
     fd.append('replyto',mail);
     fd.append('message',body);
     function done(ok){
-      g('l-msg').textContent=ok?'Recibido. Te escribimos por correo y te llamamos para darte tu cálculo.':'No hemos podido enviarlo. Ábrelo en tu correo y envíanoslo desde ahí.';
+      g('l-msg').textContent=ok?'Recibido. Te llamamos el mismo día laborable al teléfono que nos has dejado.':'No hemos podido enviarlo. Ábrelo en tu correo y envíanoslo desde ahí.';
       g('l-mailto').hidden=ok;
-      g('l-mailto').href='mailto:info@calibraautomation.com?subject='+encodeURIComponent('Calculadora para clínicas — '+clinic)+'&body='+encodeURIComponent(body);
+      g('l-mailto').href='mailto:info@calibraautomation.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       g('l-result').hidden=false;
       g('l-result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
       btn.disabled=false; btn.textContent=original;
