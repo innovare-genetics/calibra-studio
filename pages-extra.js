@@ -139,9 +139,9 @@ P['calculadora-clinicas'] = {
   /* ---- 8. formulario cualificado ---- */
   '<h2 id="plan">El plan para tu clínica</h2>' +
   '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos tu cifra con tus números y te decimos qué parte es realista recuperar. Si no encaja, te lo decimos ahí.</p>' +
-  '<div style="max-width:760px"><form class="form" id="lead" novalidate>' + W3F +
+  '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Cl\u00ednica" data-origen="la landing de cl\u00ednicas">' + W3F +
   '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
-  '<div><label for="l-clinic">Clínica</label><input id="l-clinic" autocomplete="organization" required></div>' +
+  '<div><label for="l-org">Clínica</label><input id="l-org" autocomplete="organization" required></div>' +
   '<div><label for="l-tel">Teléfono</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
   '<div><label for="l-mail">Correo</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" required></div>' +
   '<div><label for="l-role">Tu papel en la clínica</label><select id="l-role" required>' +
@@ -175,6 +175,118 @@ P['calculadora-clinicas'] = {
 
   '<div class="hero-cta" style="margin:30px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el plan para mi clínica</a></div>' +
   '<p class="disc" style="margin:0">Tres clínicas al mes. No prometemos ingresos: prometemos que el seguimiento se hace y que lo vas a ver medido.</p>' +
+  '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
+};
+
+/* Landing de los anuncios de Meta para academias y centros de formacion. Misma estructura de
+   embudo que la de clinicas: una promesa, un solo CTA repetido, cualificacion en el formulario
+   y objeciones. Sin precios (regla de la web) y sin garantia de resultado. El formulario no
+   lleva JS propio: initLead arma el correo con las etiquetas de este mismo formulario. */
+P['campus-academias'] = {
+  t:'Campus online llave en mano para academias y centros de formación',
+  d:'Montamos tu campus, subimos tus clases y lo dejamos funcionando solo. En tres semanas y sin que tus profesores tengan que aprender nada.',
+  h1:'Tu campus online, montado y funcionando en tres semanas',
+  sub:'Lo montamos, subimos tus clases y lo mantenemos vivo. Tus profesores solo dejan la grabación en su carpeta: aparece sola en su grupo, con su fecha y su título.',
+  crumb:[], landing:true,
+  html:
+
+  '<div class="strip" style="margin:0 0 30px">' +
+  '<span><i></i><span>Funcionando en 3 semanas</span></span>' +
+  '<span><i></i><span>Tus profesores no aprenden nada</span></span>' +
+  '<span><i></i><span>Servidor y datos en la UE, a tu nombre</span></span>' +
+  '<span><i></i><span>Altas y bajas automáticas</span></span></div>' +
+
+  '<p class="lead">Las clases grabadas están repartidas entre discos duros, el ordenador de cada profesor y alguna nube. Las altas y las bajas las hace una persona a mano. Y el alumno que dejó de pagar hace dos meses sigue entrando. No te falta una plataforma: te falta quien la mantenga viva.</p>' +
+
+  '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
+  '<p class="disc" style="margin:0 0 8px">Montamos tres campus al mes. En la llamada te decimos si entras en la matrícula de enero.</p>' +
+
+  '<h2>El campus no es el problema. Mantenerlo vivo, sí</h2>' +
+  '<p>Casi todas las academias que nos llaman ya han intentado esto una vez. La plataforma se montó, y a los tres meses nadie subía nada.</p>' +
+  '<div class="cards" style="grid-template-columns:repeat(3,1fr)">' +
+  '<div class="card"><span class="k">Síntoma 01</span><h3>Las clases están en cualquier sitio menos donde el alumno las busca</h3><p>Un disco duro en secretaría, la nube de un profesor, el portátil de otro. Cuando un alumno pide la clase de hace tres semanas, alguien se pone a buscarla.</p></div>' +
+  '<div class="card"><span class="k">Síntoma 02</span><h3>Quien dejó de pagar sigue entrando</h3><p>Las altas y las bajas las cruza una persona contra la hoja de cobros, cuando tiene un rato. Y el rato no siempre llega.</p></div>' +
+  '<div class="card"><span class="k">Síntoma 03</span><h3>A los profesores les cuesta y nadie les persigue</h3><p>Si subir una clase son seis pasos, la clase no se sube. Así es como se muere un campus, y no por la plataforma.</p></div></div>' +
+
+  '<h2>Qué montamos</h2>' +
+  '<p>Alcance cerrado, precio cerrado, tres semanas:</p>' +
+  '<ul class="tick">' +
+  '<li>Servidor propio y almacenamiento para el vídeo, <b>a nombre de tu academia</b></li>' +
+  '<li>El campus en tu dominio, con tu logo y tus colores</li>' +
+  '<li>Tus grupos y tus profesores creados, y una importación de tu listado de alumnos</li>' +
+  '<li>Los permisos como los quieres: cada profesor ve solo sus grupos, los alumnos no se ven entre sí, los vídeos no se descargan y los PDF sí</li>' +
+  '<li>Test y simulacros con corrección automática y tus reglas de puntuación</li>' +
+  '<li>Tres guías rápidas con tu nombre: alumnos, profesores y secretaría</li>' +
+  '<li>Dos formaciones en directo: una a secretaría y otra a los profesores</li></ul>' +
+
+  '<h2>Y esto pasa solo, cada mes</h2>' +
+  '<p>Aquí está la diferencia con contratar un alojamiento y apañarse:</p>' +
+  '<div class="cards">' +
+  '<div class="card"><span class="k">01</span><h3>Las clases se colocan solas</h3><p>El profesor deja la grabación en su carpeta y aparece en su grupo, con su fecha y su título. No entra a configurar nada.</p></div>' +
+  '<div class="card"><span class="k">02</span><h3>Altas y bajas automáticas</h3><p>Manda tu hoja de cobros: quien deja de pagar pierde el acceso ese día, y el alumno nuevo lo tiene sin que nadie lo dé de alta.</p></div>' +
+  '<div class="card"><span class="k">03</span><h3>Aviso del alumno que se enfría</h3><p>Lleva tres semanas sin entrar y secretaría lo sabe. Antes de que se vaya, no después.</p></div>' +
+  '<div class="card"><span class="k">04</span><h3>Pregrabados y recordatorios</h3><p>Los vídeos se desbloquean semana a semana solos, y al profesor que no ha subido la clase del día le llega un aviso.</p></div></div>' +
+
+  '<div class="hero-cta" style="margin:26px 0 34px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
+
+  '<h2>Las tres semanas</h2>' +
+  '<div class="tablewrap"><table class="tbl">' +
+  '<thead><tr><th>Semana</th><th>Qué hacemos</th><th>Qué necesitamos de ti</th></tr></thead><tbody>' +
+  '<tr><td>1</td><td>Servidor, campus en tu dominio con tu logo, grupos y profesores creados, y tu listado de alumnos importado.</td><td>El dominio, el logo y el listado de alumnos.</td></tr>' +
+  '<tr><td>2</td><td>Subimos el material que ya tienes acumulado, dejamos la carpeta de cada profesor funcionando y configuramos test y permisos.</td><td>El material, en el formato y el desorden en el que esté.</td></tr>' +
+  '<tr><td>3</td><td>Formamos a secretaría y a los profesores, y arrancamos con alumnos reales por tandas.</td><td>45 minutos de secretaría y una sesión con los profesores.</td></tr>' +
+  '</tbody></table></div>' +
+
+  '<h2>Lo que puedes comprobar antes de decidir</h2>' +
+  '<ul class="tick">' +
+  '<li><b>Está hecho, no es una idea.</b> Lo hemos montado para una academia de oposiciones de 300 alumnos y 30 profesores, en funcionamiento ahora mismo con sus primeros grupos.</li>' +
+  '<li><b>Lo ves antes de que lo vea un alumno.</b> El campus arranca cerrado y se abre por tandas, cuando tú dices.</li>' +
+  '<li><b>Todo a tu nombre.</b> Servidor, cuentas, dominio y material. Moodle es software libre: si lo paras, el campus sigue siendo tuyo y se puede llevar a otro proveedor.</li>' +
+  '<li><b>Se cancela con 30 días de aviso</b>, sin penalización y sin permanencia.</li></ul>' +
+
+  '<h2>Para quién es esto</h2>' +
+  '<p>Funciona si tu academia graba clases o reparte material, tiene al menos unos 50 alumnos y una persona en secretaría. Si das solo clases presenciales sin material que entregar, o si lo que quieres es una app a medida con tu marca, esto no es para ti y te lo diremos en la llamada en vez de venderte.</p>' +
+
+  '<h2 id="plan">El campus de tu academia</h2>' +
+  '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y el calendario, y te decimos si llegas a la matrícula de enero.</p>' +
+  '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias">' + W3F +
+  '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
+  '<div><label for="l-org">Academia o centro</label><input id="l-org" autocomplete="organization" required></div>' +
+  '<div><label for="l-tel">Teléfono</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
+  '<div><label for="l-mail">Correo</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" required></div>' +
+  '<div><label for="l-alumnos">Alumnos activos, aproximadamente</label><input id="l-alumnos" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 300" required></div>' +
+  '<div><label for="l-profes">Profesores</label><input id="l-profes" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 30" required></div>' +
+  '<div><label for="l-altas">Quién da de alta a los alumnos hoy</label><select id="l-altas" required>' +
+  '<option value="">Elige una opción</option>' +
+  '<option>Secretaría, a mano</option>' +
+  '<option>Un profesor o el director</option>' +
+  '<option>Nadie: no tenemos plataforma</option>' +
+  '<option>Ya va automático</option></select></div>' +
+  '<div><label for="l-when">Cuándo lo quieres funcionando</label><select id="l-when" required>' +
+  '<option value="">Elige una opción</option>' +
+  '<option>Para la matrícula de enero</option>' +
+  '<option>Antes de verano</option>' +
+  '<option>Para septiembre</option>' +
+  '<option>Todavía estoy comparando</option></select></div>' +
+  '<div class="full"><label for="l-soft">¿Tenéis ya plataforma? ¿Cuál?</label><input id="l-soft" placeholder="Ej.: Moodle, Classroom, un aula virtual del programa de gestión, ninguna…"></div>' +
+  '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">Quiero el campus de mi academia</button></div>' +
+  '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
+  '<div class="result" id="l-result" hidden><div class="bar"><p id="l-msg"></p>' +
+  '<a class="btn btn-pri" id="l-mailto" href="#" hidden>Abrir en el correo</a></div></div></div>' +
+
+  '<h2>Lo que nos preguntan en la primera llamada</h2>' +
+  '<div class="faq">' +
+  '<details open><summary>Moodle es gratis, ¿entonces qué pago?</summary><p>Es verdad, y el servidor cuesta unos pocos euros al mes. Lo que se paga es que funcione sin que nadie de tu equipo lo toque: que la clase del martes aparezca sola en su grupo, que el alumno nuevo entre sin que nadie lo dé de alta y que quien deja de pagar deje de entrar ese mismo día. Montarlo lo hace cualquiera; mantenerlo vivo es lo que no hace nadie.</p></details>' +
+  '<details><summary>Ya tenemos plataforma</summary><p>Mejor, y no hace falta cambiarla. Lo que montamos encima es la parte que hoy hace una persona a mano: subir y colocar el material, dar altas y bajas, avisar. Si tu plataforma permite que entremos a hacerlo, nos vale; te lo confirmamos en la llamada antes de que pagues nada.</p></details>' +
+  '<details><summary>Mis profesores no se van a manejar</summary><p>Es la razón número uno por la que mueren los campus de academia, y por eso el profesor no entra a configurar nada: deja la grabación en su carpeta, con el nombre acordado, y el resto pasa solo. La formación son 45 minutos y la guía rápida cabe en una cara.</p></details>' +
+  '<details><summary>¿Quién sube las clases?</summary><p>Nosotros, y de forma automática. Tenemos academias con más de cien horas de grabación a la semana: eso no lo coloca una persona a mano, lo coloca un proceso.</p></details>' +
+  '<details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántos grupos y profesores tengas y de cuánto material acumulado haya que subir. Te damos el número cerrado en la llamada, antes de empezar, y no se mueve después.</p></details>' +
+  '<details><summary>¿Cuánto material cabe?</summary><p>El que haga falta. El almacenamiento de vídeo va por tramos, según las horas que grabéis a la semana, y te decimos el tuyo en la misma llamada. Lo decimos claro desde el principio porque el vídeo se acumula para siempre y preferimos que lo sepas antes que sorprenderte en el mes catorce.</p></details>' +
+  '<details><summary>¿De quién son los vídeos y los datos de los alumnos?</summary><p>Tuyos. El servidor y las cuentas van a nombre de tu academia y los datos se quedan en la Unión Europea. Firmamos el contrato de encargado de tratamiento antes de tocar un dato de un alumno.</p></details>' +
+  '<details><summary>¿Y si queremos dejarlo?</summary><p>Treinta días de aviso, sin penalización. Como Moodle es software libre y todo está a tu nombre, el campus se queda contigo y otro proveedor puede continuar.</p></details></div>' +
+
+  '<div class="hero-cta" style="margin:30px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
+  '<p class="disc" style="margin:0">Tres campus al mes. No prometemos matrículas: prometemos que el campus está vivo y que tu equipo deja de mantenerlo a mano.</p>' +
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 

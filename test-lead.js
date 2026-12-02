@@ -1,33 +1,45 @@
 #!/usr/bin/env node
-/* Comprueba el formulario de la landing de clínicas: que no deja enviar sin los campos de
-   cualificación y que el correo que llega lleva papel, plazo y la cifra. Uso: node test-lead.js */
+/* Comprueba el formulario de las landings: que no deja enviar sin los campos obligatorios y que
+   el correo que llega lleva cada campo con su etiqueta. Cubre las dos landings, porque initLead
+   es genérico: la de clínicas (con calculadora) y la de academias (sin ella).
+   Uso: node test-lead.js */
 const assert = require('assert');
 const fs = require('fs');
 
 const src = fs.readFileSync(__dirname + '/index.html', 'utf8')
   .match(/function initLead\(\)\{[\s\S]*?\n\}\n/)[0];
 
-/* DOM mínimo: solo los ids que toca initLead */
-function build(vals) {
+/* DOM mínimo: los campos del formulario, sus etiquetas y los nodos del resultado */
+function montar(campos, extras, attrs) {
   const el = {};
   const mk = (id, v) => (el[id] = {
     id, value: v === undefined ? '' : String(v), textContent: String(v === undefined ? '—' : v),
-    focused: false, hidden: false, disabled: false, href: '',
+    required: false, type: 'text', focused: false, hidden: false, disabled: false, href: '',
     focus() { this.focused = true; }, checkValidity() { return /.+@.+\..+/.test(this.value); },
     scrollIntoView() {}
   });
-  ['l-name','l-clinic','l-tel','l-mail','l-role','l-when','l-soft'].forEach(k => mk(k, vals[k]));
-  ['c-sin','c-msj','c-imp'].forEach(k => mk(k, vals[k]));
-  mk('c-eur', vals['c-eur']);
-  mk('l-submit', ''); el['l-submit'].textContent = 'Enviar';
-  mk('l-result', ''); mk('l-msg', ''); mk('l-mailto', '');
-  const form = { id: 'lead', onsubmit: null };
+  const orden = [];
+  for (const c of campos) { const e = mk(c.id, c.value); e.required = !!c.required; e.type = c.type || 'text'; orden.push(e); }
+  for (const id of Object.keys(extras || {})) mk(id, extras[id]);
+  ['l-submit', 'l-result', 'l-msg', 'l-mailto'].forEach(id => mk(id, ''));
+  el['l-submit'].textContent = 'Enviar';
+
+  const form = {
+    id: 'lead', onsubmit: null,
+    getAttribute: n => (attrs || {})[n] || null,
+    querySelectorAll: () => orden,
+    querySelector: sel => {
+      const m = /label\[for="(.+)"\]/.exec(sel);
+      const c = m && campos.find(x => x.id === m[1]);
+      return c ? { textContent: c.label } : null;
+    }
+  };
   el['lead'] = form;
   return { el, form };
 }
 
-function run(vals) {
-  const { el, form } = build(vals);
+function run(campos, extras, attrs) {
+  const { el, form } = montar(campos, extras, attrs);
   const sent = {};
   global.document = { getElementById: id => el[id] || null };
   global.reduce = false;
@@ -39,39 +51,60 @@ function run(vals) {
   return { el, sent, posted };
 }
 
-const completo = {
-  'l-name': 'Ana', 'l-clinic': 'Clínica Sol', 'l-tel': '656905649', 'l-mail': 'ana@sol.es',
-  'l-role': 'Soy el dueño o la dueña', 'l-when': 'Este mes', 'l-soft': 'Flowww',
-  'c-sin': 24, 'c-msj': 20, 'c-imp': 1200, 'c-eur': '621.600 €'
-};
+/* ---------- landing de academias: sin calculadora ---------- */
+const academia = [
+  { id: 'l-name', label: 'Nombre', value: 'Ana', required: true },
+  { id: 'l-org', label: 'Academia o centro', value: 'Academia Sol', required: true },
+  { id: 'l-tel', label: 'Teléfono', value: '656905649', required: true, type: 'tel' },
+  { id: 'l-mail', label: 'Correo', value: 'ana@sol.es', required: true, type: 'email' },
+  { id: 'l-alumnos', label: 'Alumnos activos, aproximadamente', value: '300', required: true, type: 'number' },
+  { id: 'l-profes', label: 'Profesores', value: '30', required: true, type: 'number' },
+  { id: 'l-altas', label: 'Quién da de alta a los alumnos hoy', value: 'Secretaría, a mano', required: true },
+  { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Para la matrícula de enero', required: true },
+  { id: 'l-soft', label: '¿Tenéis ya plataforma? ¿Cuál?', value: '' }
+];
+const attrsAcad = { 'data-asunto': 'Academia', 'data-origen': 'la landing de academias' };
 
-/* 1. envío completo: va a Web3Forms y el asunto permite triar por plazo */
-let r = run(completo);
-assert.ok(r.posted, 'no ha enviado con todos los campos');
-assert.strictEqual(r.sent.subject, 'Clínica — Clínica Sol — Este mes');
-assert.match(r.sent.message, /Papel en la clínica: Soy el dueño o la dueña/);
-assert.match(r.sent.message, /Cuándo lo quiere funcionando: Este mes/);
-assert.match(r.sent.message, /Programa de gestión: Flowww/);
-assert.match(r.sent.message, /Lo que se escapa al año: 621\.600 €/);
+let r = run(academia, {}, attrsAcad);
+assert.ok(r.posted, 'academias: no ha enviado con todos los campos');
+assert.strictEqual(r.sent.subject, 'Academia — Academia Sol — Para la matrícula de enero');
+assert.match(r.sent.message, /Quién da de alta a los alumnos hoy: Secretaría, a mano/);
+assert.match(r.sent.message, /Alumnos activos, aproximadamente: 300/);
+assert.match(r.sent.message, /¿Tenéis ya plataforma\? ¿Cuál\?: —/);   // opcional vacío
+assert.match(r.sent.message, /Enviado desde la landing de academias/);
+assert.ok(!/se escapa al año/.test(r.sent.message), 'academias: no debe colar el bloque de la calculadora');
 assert.strictEqual(r.sent.replyto, 'ana@sol.es');
 
-/* 2. los campos de cualificación son obligatorios y no se envía nada sin ellos */
-for (const falta of ['l-role', 'l-when']) {
-  const v = Object.assign({}, completo); v[falta] = '';
-  r = run(v);
-  assert.ok(!r.posted, 'ha enviado sin ' + falta);
-  assert.ok(r.el[falta].focused, 'no ha puesto el foco en ' + falta);
+/* obligatorios: ninguno se puede saltar */
+for (const falta of ['l-name', 'l-org', 'l-alumnos', 'l-altas', 'l-when']) {
+  const v = academia.map(c => c.id === falta ? Object.assign({}, c, { value: '' }) : c);
+  r = run(v, {}, attrsAcad);
+  assert.ok(!r.posted, 'academias: ha enviado sin ' + falta);
+  assert.ok(r.el[falta].focused, 'academias: sin foco en ' + falta);
 }
 
-/* 3. el programa de gestión es opcional */
-r = run(Object.assign({}, completo, { 'l-soft': '' }));
-assert.ok(r.posted, 'el programa de gestión no debería ser obligatorio');
-assert.match(r.sent.message, /Programa de gestión: —/);
+/* teléfono corto y correo inválido siguen validándose por tipo */
+r = run(academia.map(c => c.id === 'l-tel' ? Object.assign({}, c, { value: '12345' }) : c), {}, attrsAcad);
+assert.ok(!r.posted && r.el['l-tel'].focused, 'academias: ha aceptado un teléfono corto');
+r = run(academia.map(c => c.id === 'l-mail' ? Object.assign({}, c, { value: 'ana' }) : c), {}, attrsAcad);
+assert.ok(!r.posted && r.el['l-mail'].focused, 'academias: ha aceptado un correo inválido');
 
-/* 4. siguen validándose los campos de contacto */
-r = run(Object.assign({}, completo, { 'l-tel': '12345' }));
-assert.ok(!r.posted && r.el['l-tel'].focused, 'ha aceptado un teléfono corto');
-r = run(Object.assign({}, completo, { 'l-mail': 'ana' }));
-assert.ok(!r.posted && r.el['l-mail'].focused, 'ha aceptado un correo inválido');
+/* ---------- landing de clínicas: la calculadora sí se adjunta ---------- */
+const clinica = [
+  { id: 'l-name', label: 'Nombre', value: 'Marta', required: true },
+  { id: 'l-org', label: 'Clínica', value: 'Clínica Luz', required: true },
+  { id: 'l-tel', label: 'Teléfono', value: '656905649', required: true, type: 'tel' },
+  { id: 'l-mail', label: 'Correo', value: 'marta@luz.es', required: true, type: 'email' },
+  { id: 'l-role', label: 'Tu papel en la clínica', value: 'Soy el dueño o la dueña', required: true },
+  { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Este mes', required: true },
+  { id: 'l-soft', label: 'Programa de gestión que usáis (si lo sabes)', value: 'Flowww' }
+];
+r = run(clinica, { 'c-sin': 24, 'c-msj': 20, 'c-imp': 1200, 'c-eur': '621.600 €' },
+        { 'data-asunto': 'Clínica', 'data-origen': 'la landing de clínicas' });
+assert.ok(r.posted, 'clínicas: no ha enviado');
+assert.strictEqual(r.sent.subject, 'Clínica — Clínica Luz — Este mes');
+assert.match(r.sent.message, /Tu papel en la clínica: Soy el dueño o la dueña/);
+assert.match(r.sent.message, /Lo que se escapa al año: 621\.600 €/);
+assert.match(r.sent.message, /Enviado desde la landing de clínicas/);
 
-console.log('formulario de clínicas: ok');
+console.log('formularios de las landings: ok');

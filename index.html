@@ -627,33 +627,35 @@ function initLead(){
   f.onsubmit=function(ev){
     ev.preventDefault();
     var g=function(i){return document.getElementById(i);};
-    var name=g('l-name').value.trim(), clinic=g('l-clinic').value.trim(), tel=g('l-tel').value.trim(), mail=g('l-mail').value.trim();
-    var role=g('l-role').value, when=g('l-when').value, soft=g('l-soft').value.trim();
-    if(!name){g('l-name').focus();return;}
-    if(!clinic){g('l-clinic').focus();return;}
-    if(tel.replace(/\D/g,'').length<9){g('l-tel').focus();return;}
-    if(!mail||!g('l-mail').checkValidity()){g('l-mail').focus();return;}
-    if(!role){g('l-role').focus();return;}
-    if(!when){g('l-when').focus();return;}
-    var body='Nombre: '+name+'\nClínica: '+clinic+'\nTeléfono: '+tel+'\nCorreo: '+mail+
-      '\n\nPapel en la clínica: '+role+
-      '\nCuándo lo quiere funcionando: '+when+
-      '\nPrograma de gestión: '+(soft||'—')+
-      '\n\nPresupuestos al mes que se quedan sin respuesta: '+(g('c-sin').value||'—')+
-      '\nMensajes o llamadas fuera de horario a la semana: '+(g('c-msj').value||'—')+
-      '\nFactura media de un presupuesto aceptado: '+(g('c-imp').value||'—')+
-      '\nLo que se escapa al año: '+g('c-eur').textContent+
-      '\n\n— Enviado desde la landing de clínicas';
+    /* El cuerpo del correo se arma con las etiquetas del propio formulario, asi que una landing
+       nueva es solo HTML: ningun embudo necesita tocar este fichero. El id manda el orden. */
+    var campos=[].slice.call(f.querySelectorAll('input[id^="l-"],select[id^="l-"],textarea[id^="l-"]'));
+    var val={}, lineas=[];
+    for(var i=0;i<campos.length;i++){
+      var el=campos[i], v=(el.value||'').trim();
+      if(el.required&&!v){el.focus();return;}
+      if(el.type==='email'&&!el.checkValidity()){el.focus();return;}
+      if(el.type==='tel'&&v.replace(/\D/g,'').length<9){el.focus();return;}
+      var lab=f.querySelector('label[for="'+el.id+'"]');
+      lineas.push((lab?lab.textContent:el.id)+': '+(v||'\u2014'));
+      val[el.id]=v;
+    }
+    var body=lineas.join('\n');
+    if(g('c-eur')) body+='\n\nPresupuestos al mes que se quedan sin respuesta: '+(g('c-sin').value||'\u2014')+
+      '\nMensajes o llamadas fuera de horario a la semana: '+(g('c-msj').value||'\u2014')+
+      '\nFactura media de un presupuesto aceptado: '+(g('c-imp').value||'\u2014')+
+      '\nLo que se escapa al a\u00f1o: '+g('c-eur').textContent;
+    body+='\n\n\u2014 Enviado desde '+(f.getAttribute('data-origen')||'una landing');
+    var subject=(f.getAttribute('data-asunto')||'Solicitud')+' \u2014 '+(val['l-org']||'')+(val['l-when']?' \u2014 '+val['l-when']:'');
     var btn=g('l-submit'), original=btn.textContent;
-    btn.disabled=true; btn.textContent='Enviando…';
+    btn.disabled=true; btn.textContent='Enviando\u2026';
     var fd=new FormData(f);
-    var subject='Clínica — '+clinic+' — '+when;
     fd.append('subject',subject);
-    fd.append('from_name',name);
-    fd.append('replyto',mail);
+    fd.append('from_name',val['l-name']||'');
+    fd.append('replyto',val['l-mail']||'');
     fd.append('message',body);
     function done(ok){
-      g('l-msg').textContent=ok?'Recibido. Te llamamos el mismo día laborable al teléfono que nos has dejado.':'No hemos podido enviarlo. Ábrelo en tu correo y envíanoslo desde ahí.';
+      g('l-msg').textContent=ok?'Recibido. Te llamamos el mismo d\u00eda laborable al tel\u00e9fono que nos has dejado.':'No hemos podido enviarlo. \u00c1brelo en tu correo y env\u00edanoslo desde ah\u00ed.';
       g('l-mailto').hidden=ok;
       g('l-mailto').href='mailto:info@calibraautomation.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
       g('l-result').hidden=false;
