@@ -646,6 +646,9 @@ function initLead(){
       '\nFactura media de un presupuesto aceptado: '+(g('c-imp').value||'\u2014')+
       '\nLo que se escapa al a\u00f1o: '+g('c-eur').textContent;
     body+='\n\n\u2014 Enviado desde '+(f.getAttribute('data-origen')||'una landing');
+    /* sin pixel, el utm_content es lo unico que dice que anuncio trajo la solicitud */
+    var utm=typeof location!=='undefined'&&/[?&]utm_content=([^&#]+)/.exec(location.search||'');
+    if(utm) body+=' \u00b7 anuncio '+decodeURIComponent(utm[1]);
     var subject=(f.getAttribute('data-asunto')||'Solicitud')+' \u2014 '+(val['l-org']||'')+(val['l-when']?' \u2014 '+val['l-when']:'');
     var btn=g('l-submit'), original=btn.textContent;
     btn.disabled=true; btn.textContent='Enviando\u2026';
