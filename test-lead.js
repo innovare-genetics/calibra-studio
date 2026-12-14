@@ -60,14 +60,14 @@ const academia = [
   { id: 'l-alumnos', label: 'Alumnos activos, aproximadamente', value: '300', required: true, type: 'number' },
   { id: 'l-profes', label: 'Profesores', value: '30', required: true, type: 'number' },
   { id: 'l-altas', label: 'Quién da de alta a los alumnos hoy', value: 'Secretaría, a mano', required: true },
-  { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Para la matrícula de enero', required: true },
+  { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Para los grupos de febrero', required: true },
   { id: 'l-soft', label: '¿Tenéis ya plataforma? ¿Cuál?', value: '' }
 ];
 const attrsAcad = { 'data-asunto': 'Academia', 'data-origen': 'la landing de academias' };
 
 let r = run(academia, {}, attrsAcad);
 assert.ok(r.posted, 'academias: no ha enviado con todos los campos');
-assert.strictEqual(r.sent.subject, 'Academia — Academia Sol — Para la matrícula de enero');
+assert.strictEqual(r.sent.subject, 'Academia — Academia Sol — Para los grupos de febrero');
 assert.match(r.sent.message, /Quién da de alta a los alumnos hoy: Secretaría, a mano/);
 assert.match(r.sent.message, /Alumnos activos, aproximadamente: 300/);
 assert.match(r.sent.message, /¿Tenéis ya plataforma\? ¿Cuál\?: —/);   // opcional vacío
