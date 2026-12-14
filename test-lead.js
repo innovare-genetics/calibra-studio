@@ -74,6 +74,13 @@ assert.match(r.sent.message, /¿Tenéis ya plataforma\? ¿Cuál\?: —/);   // o
 assert.match(r.sent.message, /Enviado desde la landing de academias/);
 assert.ok(!/se escapa al año/.test(r.sent.message), 'academias: no debe colar el bloque de la calculadora');
 assert.strictEqual(r.sent.replyto, 'ana@sol.es');
+assert.ok(!/anuncio/.test(r.sent.message), 'academias: sin utm no debe nombrar anuncio');
+
+/* el anuncio de procedencia (utm_content) llega en el correo */
+global.location = { search: '?utm_source=meta&utm_content=03-garantia' };
+r = run(academia, {}, attrsAcad);
+assert.match(r.sent.message, /Enviado desde la landing de academias \u00b7 anuncio 03-garantia/);
+delete global.location;
 
 /* obligatorios: ninguno se puede saltar */
 for (const falta of ['l-name', 'l-org', 'l-alumnos', 'l-altas', 'l-when']) {
