@@ -658,6 +658,7 @@ function initLead(){
     fd.append('replyto',val['l-mail']||'');
     fd.append('message',body);
     function done(ok){
+      var gr=ok&&f.getAttribute('data-gracias'); if(gr){location.href=gr;return;}
       g('l-msg').textContent=ok?'Recibido. Te llamamos el mismo d\u00eda laborable al tel\u00e9fono que nos has dejado.':'No hemos podido enviarlo. \u00c1brelo en tu correo y env\u00edanoslo desde ah\u00ed.';
       g('l-mailto').hidden=ok;
       g('l-mailto').href='mailto:info@calibraautomation.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

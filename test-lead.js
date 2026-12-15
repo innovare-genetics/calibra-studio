@@ -58,9 +58,10 @@ const academia = [
   { id: 'l-tel', label: 'Teléfono', value: '656905649', required: true, type: 'tel' },
   { id: 'l-mail', label: 'Correo', value: 'ana@sol.es', required: true, type: 'email' },
   { id: 'l-alumnos', label: 'Alumnos activos, aproximadamente', value: '300', required: true, type: 'number' },
-  { id: 'l-profes', label: 'Profesores', value: '30', required: true, type: 'number' },
+  { id: 'l-profes', label: 'Profesores', value: '30', type: 'number' },
   { id: 'l-altas', label: 'Quién da de alta a los alumnos hoy', value: 'Secretaría, a mano', required: true },
   { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Para los grupos de febrero', required: true },
+  { id: 'l-presu', label: 'Inversión inicial prevista para el campus', value: 'Entre 1.000 y 3.000 €', required: true },
   { id: 'l-soft', label: '¿Tenéis ya plataforma? ¿Cuál?', value: '' }
 ];
 const attrsAcad = { 'data-asunto': 'Academia', 'data-origen': 'la landing de academias' };
@@ -70,6 +71,7 @@ assert.ok(r.posted, 'academias: no ha enviado con todos los campos');
 assert.strictEqual(r.sent.subject, 'Academia — Academia Sol — Para los grupos de febrero');
 assert.match(r.sent.message, /Quién da de alta a los alumnos hoy: Secretaría, a mano/);
 assert.match(r.sent.message, /Alumnos activos, aproximadamente: 300/);
+assert.match(r.sent.message, /Inversión inicial prevista para el campus: Entre 1\.000 y 3\.000 €/);
 assert.match(r.sent.message, /¿Tenéis ya plataforma\? ¿Cuál\?: —/);   // opcional vacío
 assert.match(r.sent.message, /Enviado desde la landing de academias/);
 assert.ok(!/se escapa al año/.test(r.sent.message), 'academias: no debe colar el bloque de la calculadora');
@@ -115,3 +117,8 @@ assert.match(r.sent.message, /Lo que se escapa al año: 621\.600 €/);
 assert.match(r.sent.message, /Enviado desde la landing de clínicas/);
 
 console.log('formularios de las landings: ok');
+
+/* con data-gracias, al enviarse bien salta a la página de gracias */
+global.location = { search: '', href: '' };
+run(academia, {}, Object.assign({ 'data-gracias': '/gracias-academias/' }, attrsAcad));
+setImmediate(() => assert.strictEqual(global.location.href, '/gracias-academias/', 'no salta a la página de gracias'));

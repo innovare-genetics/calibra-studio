@@ -255,13 +255,13 @@ P['campus-academias'] = {
 
   '<h2 id="plan">El campus de tu academia</h2>' +
   '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y el calendario, y te decimos si llegas a los grupos de febrero.</p>' +
-  '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias">' + W3F +
+  '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias" data-gracias="/gracias-academias/">' + W3F +
   '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
   '<div><label for="l-org">Academia o centro</label><input id="l-org" autocomplete="organization" required></div>' +
   '<div><label for="l-tel">Teléfono</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
   '<div><label for="l-mail">Correo</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" required></div>' +
   '<div><label for="l-alumnos">Alumnos activos, aproximadamente</label><input id="l-alumnos" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 300" required></div>' +
-  '<div><label for="l-profes">Profesores</label><input id="l-profes" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 30" required></div>' +
+  '<div><label for="l-profes">Profesores</label><input id="l-profes" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 30"></div>' +
   '<div><label for="l-altas">Quién da de alta a los alumnos hoy</label><select id="l-altas" required>' +
   '<option value="">Elige una opción</option>' +
   '<option>Secretaría, a mano</option>' +
@@ -274,6 +274,12 @@ P['campus-academias'] = {
   '<option>Antes de verano</option>' +
   '<option>Para septiembre</option>' +
   '<option>Todavía estoy comparando</option></select></div>' +
+  '<div><label for="l-presu">Inversión inicial prevista para el campus</label><select id="l-presu" required>' +
+  '<option value="">Elige una opción</option>' +
+  '<option>Menos de 1.000 €</option>' +
+  '<option>Entre 1.000 y 3.000 €</option>' +
+  '<option>Más de 3.000 €</option>' +
+  '<option>Todavía no lo sé</option></select></div>' +
   '<div class="full"><label for="l-soft">¿Tenéis ya plataforma? ¿Cuál?</label><input id="l-soft" placeholder="Ej.: Moodle, Classroom, un aula virtual del programa de gestión, ninguna…"></div>' +
   '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">Quiero el campus de mi academia</button></div>' +
   '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
@@ -293,6 +299,39 @@ P['campus-academias'] = {
 
   '<div class="hero-cta" style="margin:30px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
   '<p class="disc" style="margin:0">Tres campus al mes. No prometemos matrículas: prometemos el campus montado en dos semanas y, si a los 30 días de entregártelo no os sirve, te devolvemos el alta.</p>' +
+  '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
+};
+
+/* Pagina de gracias de la landing de academias: a ella salta el formulario (data-gracias). Su
+   trabajo es que la academia llegue a la llamada sabiendo que va a pasar y con el caso visto. */
+var VSL_GRACIAS = '';   // URL del video corto de gracias (4:5). Vacio: la pagina sale sin video.
+var VSL_RECORRIDO = ''; // URL del recorrido del campus por dentro (4:5). Vacio: no sale ni su titulo.
+P['gracias-academias'] = {
+  t:'Solicitud recibida',
+  d:'Hemos recibido la solicitud de tu academia. Te llamamos hoy.',
+  h1:'Solicitud recibida. Te llamamos hoy.',
+  sub:'Si nos escribes fuera de horario, te llamamos mañana a primera hora. Esto es lo que va a pasar.',
+  crumb:[], landing:true, noindex:true,
+  html:
+  (VSL_GRACIAS ? '<video controls playsinline preload="metadata" src="' + VSL_GRACIAS + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : '') +
+
+  '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
+  '<div class="card"><span class="k">Hoy · 3 minutos</span><h3>Una llamada corta</h3><p>Confirmamos que el campus encaja con tu academia y fijamos la llamada larga para el día que te venga bien.</p></div>' +
+  '<div class="card"><span class="k">Antes de la llamada</span><h3>Lo ves por dentro</h3><p>Te enviamos un recorrido del campus en vídeo y un caso real, para que llegues con todo visto.</p></div>' +
+  '<div class="card"><span class="k">La llamada · 20 minutos</span><h3>Precio, fecha y hueco</h3><p>Sales con el precio cerrado, la fecha de entrega y tu hueco reservado. Montamos tres campus al mes.</p></div></div>' +
+
+  (VSL_RECORRIDO ? '<h2>El campus por dentro</h2><video controls playsinline preload="metadata" src="' + VSL_RECORRIDO + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : '') +
+
+  '<h2>Así funciona ya, con grupos reales</h2>' +
+  '<ul class="tick">' +
+  '<li><b>Especialistas en campus para academias</b>, con un método cerrado de dos semanas.</li>' +
+  '<li>Grupos con sus vídeos, su temario y sus test ya dentro.</li>' +
+  '<li>Pregrabados que abren un vídeo nuevo cada lunes sin que nadie lo toque.</li></ul>' +
+
+  '<h2>Ve adelantando</h2>' +
+  '<p>Las dos semanas empiezan a contar el día que recibimos tu material. Esta plantilla te dice cómo dejarlo: una carpeta por grupo, otra por tema, y dentro el temario, las clases y los test.</p>' +
+  '<div class="hero-cta" style="margin:22px 0 10px"><a class="btn btn-pri" href="/marca/plantilla-carpetas-campus.zip" download>Descargar la plantilla de carpetas</a></div>' +
+  '<p class="disc" style="margin:0">Garantía de 30 días: si a los 30 días de entregártelo el campus no os sirve, te devolvemos el alta.</p>' +
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 

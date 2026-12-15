@@ -120,7 +120,7 @@ function page(route, p, bodyHtml) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.d)}">
 <link rel="canonical" href="${url(route)}">
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="robots" content="${p.noindex ? 'noindex,follow' : 'index,follow,max-snippet:-1,max-image-preview:large'}">
 <meta property="og:type" content="${p.type === 'article' ? 'article' : 'website'}">
 <meta property="og:title" content="${esc(p.t)}">
 <meta property="og:description" content="${esc(p.d)}">
@@ -205,7 +205,7 @@ for (const route of routes) {
 const prio = r => r === 'home' ? '1.0' : (!r.includes('/') ? '0.9' : r.startsWith('servicios/') ? '0.9' : '0.7');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  routes.map(r => `  <url><loc>${url(r)}</loc><lastmod>${TODAY}</lastmod><priority>${prio(r)}</priority></url>`).join('\n') +
+  routes.filter(r => !(PAGES[r] || {}).noindex).map(r => `  <url><loc>${url(r)}</loc><lastmod>${TODAY}</lastmod><priority>${prio(r)}</priority></url>`).join('\n') +
   '\n</urlset>\n');
 
 /* robots */
