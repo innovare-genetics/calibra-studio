@@ -244,7 +244,7 @@ P['campus-academias'] = {
 
   '<h2>Lo que puedes comprobar antes de decidir</h2>' +
   '<ul class="tick">' +
-  '<li><b>Está hecho, no es una idea.</b> Lo hemos montado para una academia de oposiciones de 300 alumnos y 30 profesores, en funcionamiento ahora mismo con sus primeros grupos.</li>' +
+  '<li><b>Especialistas en campus para academias.</b> Un método cerrado de dos semanas, sobre Moodle, la plataforma que usan universidades de medio mundo, y con garantía de 30 días. En producción hoy, con grupos reales.</li>' +
   '<li><b>Lo ves antes de que lo vea un alumno.</b> El campus arranca cerrado y se abre por tandas, cuando tú dices.</li>' +
   '<li><b>El material y los datos son tuyos.</b> Moodle es software libre: si lo dejas, te llevas una copia completa del campus y otro proveedor puede continuar.</li>' +
   '<li><b>Garantía de 30 días.</b> Si a los 30 días de entregártelo el campus no os sirve, te devolvemos el alta.</li>' +
@@ -285,7 +285,7 @@ P['campus-academias'] = {
   '<details open><summary>Moodle es gratis, ¿entonces qué pago?</summary><p>Es verdad, y el servidor cuesta unos pocos euros al mes. Lo que se paga es que funcione sin que nadie de tu equipo lo toque: que la clase del martes aparezca sola en su grupo, que el alumno nuevo entre sin que nadie lo dé de alta y que quien deja de pagar deje de entrar ese mismo día. Montarlo lo hace cualquiera; mantenerlo vivo es lo que no hace nadie.</p></details>' +
   '<details><summary>Ya tenemos plataforma</summary><p>Mejor, y no hace falta cambiarla. Lo que montamos encima es la parte que hoy hace una persona a mano: subir y colocar el material, dar altas y bajas, avisar. Si tu plataforma permite que entremos a hacerlo, nos vale; te lo confirmamos en la llamada antes de que pagues nada.</p></details>' +
   '<details><summary>Mis profesores no se van a manejar</summary><p>Es la razón número uno por la que mueren los campus de academia, y por eso el profesor no entra a configurar nada: deja la grabación en su carpeta, con el nombre acordado, y el resto pasa solo. La formación son 45 minutos y la guía rápida cabe en una cara.</p></details>' +
-  '<details><summary>¿Quién sube las clases?</summary><p>Nosotros, y de forma automática. Trabajamos con una academia que graba más de cien horas a la semana: eso no lo coloca una persona a mano, lo coloca un proceso.</p></details>' +
+  '<details><summary>¿Quién sube las clases?</summary><p>Nosotros, y de forma automática. Las grabaciones de cada semana no las coloca una persona a mano: las coloca un proceso.</p></details>' +
   '<details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántos grupos y profesores tengas y de cuánto material acumulado haya que subir. Te damos el número cerrado en la llamada, antes de empezar, y no se mueve después.</p></details>' +
   '<details><summary>¿Cuánto material cabe?</summary><p>En el alta entran hasta 8 grupos, 300 archivos entre vídeos y PDF, y 10 test ya montados. Si tienes más, te damos el número cerrado en la llamada, antes de empezar. La cuota incluye 1 TB de vídeo y se amplía por tramos. Lo decimos claro desde el principio porque el vídeo se acumula para siempre y preferimos que lo sepas antes que sorprenderte en el mes catorce.</p></details>' +
   '<details><summary>¿De quién son los vídeos y los datos de los alumnos?</summary><p>Tuyos. Los datos se quedan en la Unión Europea, en un servidor solo para tu academia, y si lo dejas te llevas una copia completa. Firmamos el contrato de encargado de tratamiento antes de tocar un dato de un alumno.</p></details>' +
