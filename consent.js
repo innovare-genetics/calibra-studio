@@ -14,7 +14,7 @@
 'use strict';
 
 var KEY = 'calibra-consent';
-var VERSION = 2;                 // súbelo cuando cambien las cookies: vuelve a preguntar (v2: Apollo.io, 23-sep-2026)
+var VERSION = 3;                 // súbelo cuando cambien las cookies: vuelve a preguntar (v2: Apollo.io, 23-sep-2026; v3: píxel de Meta, 17-dic-2026)
 var MAX_AGE = 1000*60*60*24*730; // 24 meses
 
 var state = null;
@@ -72,9 +72,40 @@ function purgeAnalytics(){
   }catch(e){}
 }
 
+/* ---- publicidad: píxel de Meta. Solo con consentimiento publicitario. Declarado en #/cookies y #/privacidad ---- */
+var META_PIXEL = '4893097884252746';
+var adsLoaded = false;
+function loadAds(){
+  if(adsLoaded){ if(window.fbq) window.fbq('consent','grant'); return; }
+  adsLoaded = true;
+  try{
+    /* código base del píxel, tal como lo da Meta */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('set','autoConfig',false,META_PIXEL);   // sin eventos automáticos: solo se envía lo declarado en la política
+    window.fbq('init',META_PIXEL);
+    window.fbq('track','PageView');
+    /* shortcut: al recargar la página de gracias se cuenta otra solicitud; si molesta en los informes, deduplicar con un id de evento */
+    if(location.pathname.indexOf('/gracias-academias') === 0) window.fbq('track','Lead');
+  }catch(e){}
+}
+
+function purgeAds(){
+  /* Retirada del consentimiento: el píxel deja de enviar y se borran sus cookies. */
+  try{
+    if(window.fbq) window.fbq('consent','revoke');
+    var h = location.hostname.split('.'), doms = [''];
+    for(var i=0;i<h.length-1;i++) doms.push('; domain=.' + h.slice(i).join('.'));
+    ['_fbp','_fbc'].forEach(function(c){ doms.forEach(function(d){ document.cookie = c + '=; Max-Age=0; path=/' + d; }); });
+  }catch(e){}
+}
+
 function apply(){
   if(state && state.analytics) loadAnalytics();
   else purgeAnalytics();
+  if(state && state.ads) loadAds();
+  else purgeAds();
   document.documentElement.setAttribute('data-consent', state ? (state.analytics ? 'analytics' : 'necessary') : 'pending');
 }
 
@@ -91,13 +122,13 @@ function build(){
     '<div class="ck">' +
       '<div class="ck-main">' +
         '<h3>Cookies</h3>' +
-        '<p>Este sitio usa cookies técnicas necesarias para funcionar. Con tu permiso usaría también cookies analíticas para entender qué contenidos resultan útiles e identificar la empresa desde la que se visita el sitio (Apollo.io). ' +
-        'No hay cookies publicitarias, y nada se carga antes de que decidas. ' +
+        '<p>Este sitio usa cookies técnicas necesarias para funcionar. Con tu permiso usaría también cookies analíticas, para entender qué contenidos resultan útiles e identificar la empresa desde la que se visita el sitio (Apollo.io), ' +
+        'y publicitarias, para medir nuestros anuncios en Facebook e Instagram (píxel de Meta). Nada se carga antes de que decidas. ' +
         '<a href="#/cookies">Política de cookies</a> · <a href="#/privacidad">Privacidad</a></p>' +
         '<div class="ck-cats" id="ck-cats" hidden>' +
           '<label class="ck-cat"><input type="checkbox" checked disabled><span><b>Necesarias</b> — imprescindibles para que la página funcione y para recordar esta misma decisión. No se pueden desactivar.</span></label>' +
           '<label class="ck-cat"><input type="checkbox" id="ck-an"><span><b>Analíticas</b> — medición del uso del sitio e identificación de la empresa visitante mediante Apollo.io (proveedor de EE. UU.). Desactivadas por defecto.</span></label>' +
-          '<label class="ck-cat ck-off"><input type="checkbox" disabled><span><b>Publicitarias</b> — no se utilizan en este sitio.</span></label>' +
+          '<label class="ck-cat"><input type="checkbox" id="ck-ad"><span><b>Publicitarias</b> — medición de nuestros anuncios en Facebook e Instagram y audiencias de quienes ya han visitado el sitio, mediante el píxel de Meta (Meta Platforms Ireland Ltd.). Desactivadas por defecto.</span></label>' +
         '</div>' +
       '</div>' +
       '<div class="ck-btns">' +
@@ -112,15 +143,15 @@ function build(){
   el.addEventListener('click', function(ev){
     var b = ev.target.closest('[data-ck]'); if(!b) return;
     var a = b.getAttribute('data-ck');
-    if(a === 'all')  { write({necessary:true, analytics:true});  hide(); }
-    if(a === 'none') { write({necessary:true, analytics:false}); hide(); }
+    if(a === 'all')  { write({necessary:true, analytics:true, ads:true});  hide(); }
+    if(a === 'none') { write({necessary:true, analytics:false, ads:false}); hide(); }
     if(a === 'cfg')  {
       document.getElementById('ck-cats').hidden = false;
       el.querySelector('[data-ck="cfg"]').hidden = true;
       el.querySelector('[data-ck="save"]').hidden = false;
     }
     if(a === 'save') {
-      write({necessary:true, analytics: !!document.getElementById('ck-an').checked});
+      write({necessary:true, analytics: !!document.getElementById('ck-an').checked, ads: !!document.getElementById('ck-ad').checked});
       hide();
     }
   });
@@ -132,6 +163,7 @@ function show(prefill){
   if(prefill && state){
     cats.hidden = false;
     document.getElementById('ck-an').checked = !!state.analytics;
+    document.getElementById('ck-ad').checked = !!state.ads;
     el.querySelector('[data-ck="cfg"]').hidden = true;
     el.querySelector('[data-ck="save"]').hidden = false;
   } else {
