@@ -70,7 +70,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   crumb: [],
   rel: ['cookies', 'aviso-legal', 'confianza/seguridad-y-datos'],
   html: `
-<p class="lead">Este sitio trata datos personales únicamente para responder a las solicitudes que se envían por el formulario de contacto y, si lo consientes, para medir el uso del sitio e identificar la empresa desde la que se visita. No se venden ni ceden datos a terceros con fines comerciales, y no se utilizan para entrenar modelos de inteligencia artificial.</p>
+<p class="lead">Este sitio trata datos personales únicamente para responder a las solicitudes que se envían por el formulario de contacto y, si lo consientes, para medir el uso del sitio, identificar la empresa desde la que se visita y medir la publicidad. No se venden ni ceden datos a terceros con fines comerciales, y no se utilizan para entrenar modelos de inteligencia artificial.</p>
 
 <h2>1. Responsable del tratamiento</h2>
 <table class="tbl">
@@ -90,6 +90,13 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <td><b>Formulario de contacto</b></td>
   <td>Nombre, correo electrónico profesional, tamaño de la empresa, área de interés y el texto que escribas</td>
   <td>Atender tu consulta y, en su caso, elaborar y enviarte una propuesta</td>
+  <td>Aplicación de medidas precontractuales a petición del interesado (art. 6.1.b RGPD)</td>
+  <td>12 meses desde el último contacto si no hay relación contractual</td>
+</tr>
+<tr>
+  <td><b>Solicitud de campus para academias</b></td>
+  <td>Nombre, academia, teléfono móvil, correo electrónico y las respuestas del formulario</td>
+  <td>Llamarte y escribirte por WhatsApp para atender la solicitud, confirmar la llamada y enviarte la información previa a ella</td>
   <td>Aplicación de medidas precontractuales a petición del interesado (art. 6.1.b RGPD)</td>
   <td>12 meses desde el último contacto si no hay relación contractual</td>
 </tr>
@@ -147,13 +154,14 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <li><b>Reserva de reuniones</b> y gestión de agenda</li>
 <li><b>Medición de uso del sitio e identificación de la empresa visitante</b>: Apollo.io (Apollo Technologies Inc., Estados Unidos), únicamente si has consentido las cookies analíticas</li>
 <li><b>Medición de la publicidad y audiencias</b>: Meta Platforms Ireland Ltd. (píxel de Meta), únicamente si has consentido las cookies publicitarias</li>
+<li><b>Mensajería por WhatsApp</b>: WhatsApp Business (Meta Platforms Ireland Ltd.), para los mensajes que siguen a una solicitud</li>
 <li><b>Asesoría fiscal y contable</b>, para el cumplimiento de obligaciones legales cuando existe relación contractual</li>
 </ul>
 <p>Conforme al artículo 13.1.e) del RGPD se informa de las categorías de destinatarios. <b>Puedes solicitar la relación nominativa y actualizada de encargados, con su ubicación, escribiendo a info@calibraautomation.com.</b> Fuera de estos supuestos, no se ceden datos a terceros, salvo obligación legal.</p>
 
 <h2>4. Transferencias internacionales</h2>
 <p>La prioridad del titular es que los datos permanezcan alojados en la Unión Europea. Si algún proveedor implicase transferencia de datos fuera del Espacio Económico Europeo, se realizará amparada en alguno de los mecanismos previstos en el capítulo V del RGPD: decisión de adecuación de la Comisión Europea, cláusulas contractuales tipo o garantías equivalentes, con la correspondiente evaluación de impacto de la transferencia. Los proveedores concretos y su ubicación se indican en el apartado anterior.</p>
-<p>En la actualidad los proveedores que pueden implicar una transferencia fuera del EEE son <b>Apollo.io</b> (Estados Unidos), utilizado exclusivamente para identificar la empresa visitante y solo si has consentido las cookies analíticas, y <b>Meta</b> (Meta Platforms Ireland Ltd., que puede transferir datos a Meta Platforms, Inc., en Estados Unidos), utilizado para medir la publicidad y solo si has consentido las cookies publicitarias. Las transferencias se amparan en los mecanismos del capítulo V del RGPD indicados.</p>
+<p>En la actualidad los proveedores que pueden implicar una transferencia fuera del EEE son <b>Apollo.io</b> (Estados Unidos), utilizado exclusivamente para identificar la empresa visitante y solo si has consentido las cookies analíticas, y <b>Meta</b> (Meta Platforms Ireland Ltd., que puede transferir datos a Meta Platforms, Inc., en Estados Unidos), utilizado para medir la publicidad, solo si has consentido las cookies publicitarias, y para los mensajes de WhatsApp que siguen a una solicitud. Las transferencias se amparan en los mecanismos del capítulo V del RGPD indicados.</p>
 
 <h2>5. Tus derechos</h2>
 <p>Puedes ejercer en cualquier momento los siguientes derechos escribiendo a <b>info@calibraautomation.com</b>, indicando el derecho que ejercitas y acompañando copia de un documento que acredite tu identidad:</p>
