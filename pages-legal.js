@@ -66,7 +66,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   t: 'Política de privacidad',
   d: 'Cómo se tratan los datos personales en calibraautomation.com: responsable, finalidades, bases jurídicas, plazos, destinatarios y derechos conforme al RGPD.',
   h1: 'Política de privacidad',
-  sub: 'Última actualización: 23 de septiembre de 2026',
+  sub: 'Última actualización: 17 de diciembre de 2026',
   crumb: [],
   rel: ['cookies', 'aviso-legal', 'confianza/seguridad-y-datos'],
   html: `
@@ -122,6 +122,13 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <td>Según la <a href="#/cookies">política de cookies</a>; máximo 24 meses</td>
 </tr>
 <tr>
+  <td><b>Medición de la publicidad</b></td>
+  <td>Identificador del navegador, dirección IP, página visitada y, en su caso, el hecho de haber enviado el formulario. No se envía lo que escribes en él</td>
+  <td>Medir el resultado de los anuncios de Calibra en Facebook e Instagram y mostrarlos a quienes ya han visitado el sitio</td>
+  <td>Consentimiento (art. 6.1.a RGPD), revocable en cualquier momento desde el pie del sitio</td>
+  <td>Según la <a href="#/cookies">política de cookies</a>; máximo 3 meses en tu navegador</td>
+</tr>
+<tr>
   <td><b>Comunicaciones comerciales</b></td>
   <td>Nombre y correo electrónico</td>
   <td>Enviarte contenidos o novedades, solo si lo solicitas expresamente</td>
@@ -139,13 +146,14 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <li><b>Envío de correo electrónico</b> transaccional y, en su caso, de comunicaciones solicitadas</li>
 <li><b>Reserva de reuniones</b> y gestión de agenda</li>
 <li><b>Medición de uso del sitio e identificación de la empresa visitante</b>: Apollo.io (Apollo Technologies Inc., Estados Unidos), únicamente si has consentido las cookies analíticas</li>
+<li><b>Medición de la publicidad y audiencias</b>: Meta Platforms Ireland Ltd. (píxel de Meta), únicamente si has consentido las cookies publicitarias</li>
 <li><b>Asesoría fiscal y contable</b>, para el cumplimiento de obligaciones legales cuando existe relación contractual</li>
 </ul>
 <p>Conforme al artículo 13.1.e) del RGPD se informa de las categorías de destinatarios. <b>Puedes solicitar la relación nominativa y actualizada de encargados, con su ubicación, escribiendo a info@calibraautomation.com.</b> Fuera de estos supuestos, no se ceden datos a terceros, salvo obligación legal.</p>
 
 <h2>4. Transferencias internacionales</h2>
 <p>La prioridad del titular es que los datos permanezcan alojados en la Unión Europea. Si algún proveedor implicase transferencia de datos fuera del Espacio Económico Europeo, se realizará amparada en alguno de los mecanismos previstos en el capítulo V del RGPD: decisión de adecuación de la Comisión Europea, cláusulas contractuales tipo o garantías equivalentes, con la correspondiente evaluación de impacto de la transferencia. Los proveedores concretos y su ubicación se indican en el apartado anterior.</p>
-<p>En la actualidad el único proveedor que implica una transferencia fuera del EEE es <b>Apollo.io</b> (Estados Unidos), utilizado exclusivamente para identificar la empresa visitante y solo si has consentido las cookies analíticas. La transferencia se ampara en los mecanismos del capítulo V del RGPD indicados.</p>
+<p>En la actualidad los proveedores que pueden implicar una transferencia fuera del EEE son <b>Apollo.io</b> (Estados Unidos), utilizado exclusivamente para identificar la empresa visitante y solo si has consentido las cookies analíticas, y <b>Meta</b> (Meta Platforms Ireland Ltd., que puede transferir datos a Meta Platforms, Inc., en Estados Unidos), utilizado para medir la publicidad y solo si has consentido las cookies publicitarias. Las transferencias se amparan en los mecanismos del capítulo V del RGPD indicados.</p>
 
 <h2>5. Tus derechos</h2>
 <p>Puedes ejercer en cualquier momento los siguientes derechos escribiendo a <b>info@calibraautomation.com</b>, indicando el derecho que ejercitas y acompañando copia de un documento que acredite tu identidad:</p>
@@ -180,7 +188,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   t: 'Política de cookies',
   d: 'Qué cookies utiliza calibraautomation.com, para qué sirven, cuánto duran y cómo configurarlas o retirar el consentimiento en cualquier momento.',
   h1: 'Política de cookies',
-  sub: 'Última actualización: 23 de septiembre de 2026',
+  sub: 'Última actualización: 17 de diciembre de 2026',
   crumb: [],
   rel: ['privacidad', 'aviso-legal', 'contacto'],
   html: `
@@ -212,8 +220,18 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 </tbody></table>
 <div class="callout"><b>Proveedor:</b> Apollo.io (Apollo Technologies Inc., Estados Unidos). El script se descarga de assets.apollo.io y los datos se envían a aplo-evnt.com. Implica una <b>transferencia internacional a Estados Unidos</b>, amparada en los mecanismos del capítulo V del RGPD. Se activa únicamente si aceptas las cookies analíticas; si las rechazas o retiras el consentimiento, no se carga y se eliminan los datos que hubiera guardado en tu navegador.</div>
 
-<h3>De preferencias y publicitarias</h3>
-<p>Este sitio <b>no utiliza</b> cookies publicitarias ni de redes sociales. Si en el futuro se incorporasen, se añadirían a esta política y a las categorías del panel de configuración antes de activarse.</p>
+<h3>Publicitarias</h3>
+<p>Permiten medir el resultado de los anuncios de Calibra en Facebook e Instagram y mostrar esos anuncios a quienes ya han visitado el sitio. <b>Requieren tu consentimiento</b> y no se cargan si no lo das.</p>
+<table class="tbl">
+<thead><tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr></thead>
+<tbody>
+<tr><td><code>_fbp</code></td><td>Tercero · Meta · cookie instalada en este dominio</td><td>Identificador del navegador con el que Meta reconoce las visitas al sitio y las relaciona con sus anuncios</td><td>3 meses</td></tr>
+<tr><td><code>_fbc</code></td><td>Tercero · Meta · cookie instalada en este dominio</td><td>Guarda el identificador del clic cuando se llega al sitio desde un anuncio de Meta</td><td>3 meses</td></tr>
+</tbody></table>
+<div class="callout"><b>Proveedor:</b> Meta Platforms Ireland Ltd. (píxel de Meta). El script se descarga de connect.facebook.net y los datos se envían a facebook.com: la página visitada y, cuando se envía el formulario, el hecho de haberlo enviado. No se envía lo que escribes en él. Puede implicar una <b>transferencia internacional a Estados Unidos</b> (Meta Platforms, Inc.), amparada en los mecanismos del capítulo V del RGPD. Se activa únicamente si aceptas las cookies publicitarias; si las rechazas o retiras el consentimiento, no se carga y se eliminan sus cookies.</div>
+
+<h3>De preferencias</h3>
+<p>Este sitio <b>no utiliza</b> cookies de preferencias de terceros ni complementos de redes sociales. Si en el futuro se incorporasen, se añadirían a esta política y a las categorías del panel de configuración antes de activarse.</p>
 
 <h2>3. Cómo se te pide el consentimiento</h2>
 <ul class="tick">
