@@ -258,7 +258,7 @@ P['campus-academias'] = {
   '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias" data-gracias="/gracias-academias/">' + W3F +
   '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
   '<div><label for="l-org">Academia o centro</label><input id="l-org" autocomplete="organization" required></div>' +
-  '<div><label for="l-tel">Teléfono</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
+  '<div><label for="l-tel">Teléfono móvil</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
   '<div><label for="l-mail">Correo</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" required></div>' +
   '<div><label for="l-alumnos">Alumnos activos, aproximadamente</label><input id="l-alumnos" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 300" required></div>' +
   '<div><label for="l-profes">Profesores</label><input id="l-profes" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej.: 30"></div>' +
@@ -282,7 +282,7 @@ P['campus-academias'] = {
   '<option>Todavía no lo sé</option></select></div>' +
   '<div class="full"><label for="l-soft">¿Tenéis ya plataforma? ¿Cuál?</label><input id="l-soft" placeholder="Ej.: Moodle, Classroom, un aula virtual del programa de gestión, ninguna…"></div>' +
   '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">Quiero el campus de mi academia</button></div>' +
-  '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
+  '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable y te escribimos por WhatsApp a ese móvil para confirmar la solicitud y la llamada. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
   '<div class="result" id="l-result" hidden><div class="bar"><p id="l-msg"></p>' +
   '<a class="btn btn-pri" id="l-mailto" href="#" hidden>Abrir en el correo</a></div></div></div>' +
 
