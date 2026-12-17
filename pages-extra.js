@@ -203,7 +203,7 @@ P['campus-academias'] = {
   '<p class="lead"><b>Tus alumnos pagan cada mes por unas clases que luego no encuentran.</b> Las clases grabadas están repartidas entre discos duros, el ordenador de cada profesor y alguna nube. Las altas y las bajas las hace una persona a mano. Y el alumno que dejó de pagar hace dos meses sigue entrando. No te falta una plataforma: te falta quien la mantenga viva.</p>' +
 
   '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
-  '<p class="disc" style="margin:0 0 8px">Montamos tres campus al mes. En la llamada te decimos si llegas a los grupos de febrero.</p>' +
+  '<p class="disc" style="margin:0 0 8px">En la llamada te decimos para qué fecha lo tendrías funcionando.</p>' +
 
   '<h2>El campus no es el problema. Mantenerlo vivo, sí</h2>' +
   '<p>Casi todas las academias que nos llaman ya han intentado esto una vez. La plataforma se montó, y a los tres meses nadie subía nada.</p>' +
@@ -254,7 +254,7 @@ P['campus-academias'] = {
   '<p>Funciona si tu academia graba clases o reparte material, tiene al menos unos 50 alumnos y una persona en secretaría. Si das solo clases presenciales sin material que entregar, o si lo que quieres es una app a medida con tu marca, esto no es para ti y te lo diremos en la llamada en vez de venderte.</p>' +
 
   '<h2 id="plan">El campus de tu academia</h2>' +
-  '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y el calendario, y te decimos si llegas a los grupos de febrero.</p>' +
+  '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y el calendario.</p>' +
   '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias" data-gracias="/gracias-academias/">' + W3F +
   '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
   '<div><label for="l-org">Academia o centro</label><input id="l-org" autocomplete="organization" required></div>' +
@@ -298,7 +298,7 @@ P['campus-academias'] = {
   '<details><summary>¿Y si queremos dejarlo?</summary><p>Treinta días de aviso, sin penalización. Como Moodle es software libre, te entregamos una copia completa del campus y otro proveedor puede continuar.</p></details></div>' +
 
   '<div class="hero-cta" style="margin:30px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
-  '<p class="disc" style="margin:0">Tres campus al mes. No prometemos matrículas: prometemos el campus montado en dos semanas y, si a los 30 días de entregártelo no os sirve, te devolvemos el alta.</p>' +
+  '<p class="disc" style="margin:0">No prometemos matrículas: prometemos el campus montado en dos semanas y, si a los 30 días de entregártelo no os sirve, te devolvemos el alta.</p>' +
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 
@@ -318,7 +318,7 @@ P['gracias-academias'] = {
   '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
   '<div class="card"><span class="k">Hoy · 3 minutos</span><h3>Una llamada corta</h3><p>Confirmamos que el campus encaja con tu academia y fijamos la llamada larga para el día que te venga bien.</p></div>' +
   '<div class="card"><span class="k">Antes de la llamada</span><h3>Lo ves por dentro</h3><p>Te enviamos un recorrido del campus en vídeo y un caso real, para que llegues con todo visto.</p></div>' +
-  '<div class="card"><span class="k">La llamada · 20 minutos</span><h3>Precio, fecha y hueco</h3><p>Sales con el precio cerrado, la fecha de entrega y tu hueco reservado. Montamos tres campus al mes.</p></div></div>' +
+  '<div class="card"><span class="k">La llamada · 30 a 45 minutos</span><h3>Precio, fecha y hueco</h3><p>Sales con el precio cerrado, la fecha de entrega y tu hueco reservado.</p></div></div>' +
 
   (VSL_RECORRIDO ? '<h2>El campus por dentro</h2><video controls playsinline preload="metadata" src="' + VSL_RECORRIDO + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : '') +
 
