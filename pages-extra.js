@@ -180,37 +180,37 @@ P['calculadora-clinicas'] = {
 
 /* Landing de los anuncios de Meta para academias y centros de formacion. Misma estructura de
    embudo que la de clinicas: una promesa, un solo CTA repetido, cualificacion en el formulario
-   y objeciones. Sin precios (regla de la web) y sin garantia de resultado: la de 30 dias devuelve
-   el alta si el campus no les sirve, no promete matriculas. El formulario no lleva JS propio:
+   y objeciones. Sin precios (regla de la web) y sin garantia (retirada el 17-dic-2026):
+   no promete matriculas ni devoluciones. El formulario no lleva JS propio:
    initLead arma el correo con las etiquetas de este mismo formulario. */
 var VSL_ACADEMIAS = '';   // URL del video de la pagina (4:5). Vacio: la pagina sale sin video.
 P['campus-academias'] = {
   t:'Campus online llave en mano para academias y centros de formación',
-  d:'Montamos tu campus y subimos tu temario, tus vídeos y tus test. Entregado en dos semanas y sin que tu equipo suba un archivo.',
+  d:'Montamos tu campus y subimos tu temario, tus vídeos y tus test. Entregado en dos semanas, con todo ya dentro.',
   h1:'Tu campus online, montado en dos semanas',
-  sub:'Con tu temario, tus vídeos y tus test ya dentro. Lo montamos nosotros: tu equipo no sube ni un archivo.',
+  sub:'Con tu temario, tus vídeos y tus test ya dentro. Lo montamos nosotros y subimos todo tu material.',
   crumb:[], landing:true,
   html:
 
   '<div class="strip" style="margin:0 0 30px">' +
   '<span><i></i><span>Entregado en 2 semanas</span></span>' +
-  '<span><i></i><span>Tus profesores no aprenden nada</span></span>' +
+  '<span><i></i><span>Fácil para tus profesores</span></span>' +
   '<span><i></i><span>Servidor y datos en la UE</span></span>' +
-  '<span><i></i><span>Garantía de 30 días</span></span></div>' +
+  '</div>' +
 
   (VSL_ACADEMIAS ? '<video controls playsinline preload="metadata" src="' + VSL_ACADEMIAS + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : '') +
 
-  '<p class="lead"><b>Tus alumnos pagan cada mes por unas clases que luego no encuentran.</b> Las clases grabadas están repartidas entre discos duros, el ordenador de cada profesor y alguna nube. Las altas y las bajas las hace una persona a mano. Y el alumno que dejó de pagar hace dos meses sigue entrando. No te falta una plataforma: te falta quien la mantenga viva.</p>' +
+  '<p class="lead"><b>Tus alumnos pagan cada mes por unas clases que luego les cuesta encontrar.</b> Las clases grabadas están repartidas entre discos duros, el ordenador de cada profesor y alguna nube. Las altas y las bajas las hace una persona a mano. Y el alumno que dejó de pagar hace dos meses sigue entrando. Te falta quien mantenga viva la plataforma.</p>' +
 
   '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
   '<p class="disc" style="margin:0 0 8px">En la llamada te decimos para qué fecha lo tendrías funcionando.</p>' +
 
-  '<h2>El campus no es el problema. Mantenerlo vivo, sí</h2>' +
-  '<p>Casi todas las academias que nos llaman ya han intentado esto una vez. La plataforma se montó, y a los tres meses nadie subía nada.</p>' +
+  '<h2>El reto es mantener vivo el campus</h2>' +
+  '<p>Casi todas las academias que nos llaman ya han intentado esto una vez. La plataforma se montó, y a los tres meses estaba vacía.</p>' +
   '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
   '<div class="card"><span class="k">Síntoma 01</span><h3>Las clases están en cualquier sitio menos donde el alumno las busca</h3><p>Un disco duro en secretaría, la nube de un profesor, el portátil de otro. Cuando un alumno pide la clase de hace tres semanas, alguien se pone a buscarla.</p></div>' +
-  '<div class="card"><span class="k">Síntoma 02</span><h3>Quien dejó de pagar sigue entrando</h3><p>Las altas y las bajas las cruza una persona contra la hoja de cobros, cuando tiene un rato. Y el rato no siempre llega.</p></div>' +
-  '<div class="card"><span class="k">Síntoma 03</span><h3>A los profesores les cuesta y nadie les persigue</h3><p>Si subir una clase son seis pasos, la clase no se sube. Así es como se muere un campus, y no por la plataforma.</p></div></div>' +
+  '<div class="card"><span class="k">Síntoma 02</span><h3>Quien dejó de pagar sigue entrando</h3><p>Las altas y las bajas las cruza una persona contra la hoja de cobros, cuando tiene un rato. Y ese rato suele llegar tarde.</p></div>' +
+  '<div class="card"><span class="k">Síntoma 03</span><h3>A los profesores les cuesta subir las clases</h3><p>Si subir una clase son seis pasos, la clase se queda en el portátil. Así es como se muere un campus.</p></div></div>' +
 
   '<h2>Qué montamos</h2>' +
   '<p>Alcance cerrado, precio cerrado, dos semanas:</p>' +
@@ -219,7 +219,7 @@ P['campus-academias'] = {
   '<li>El campus en tu dominio, con tu logo y tus colores</li>' +
   '<li>Tus grupos y tus profesores creados, y una importación de tu listado de alumnos</li>' +
   '<li><b>Tu material ya dentro</b>: el temario, los vídeos y los test que ya tienes, subidos y ordenados por grupo</li>' +
-  '<li>Los permisos como los quieres: cada profesor ve solo sus grupos, los alumnos no se ven entre sí, los vídeos no se descargan y los PDF sí</li>' +
+  '<li>Los permisos como los quieres: cada profesor ve solo sus grupos, cada alumno ve solo lo suyo, los vídeos se ven dentro del campus y los PDF se descargan</li>' +
   '<li>Test y simulacros con corrección automática y tus reglas de puntuación</li>' +
   '<li>Tres guías rápidas con tu nombre: alumnos, profesores y secretaría</li>' +
   '<li>Dos formaciones en directo: una a secretaría y otra a los profesores</li></ul>' +
@@ -227,10 +227,10 @@ P['campus-academias'] = {
   '<h2>Y esto pasa solo, cada mes</h2>' +
   '<p>Aquí está la diferencia con contratar un alojamiento y apañarse:</p>' +
   '<div class="cards">' +
-  '<div class="card"><span class="k">01</span><h3>Las clases se colocan solas</h3><p>El profesor deja la grabación en su carpeta y aparece en su grupo, con su fecha y su título. No entra a configurar nada.</p></div>' +
-  '<div class="card"><span class="k">02</span><h3>Altas y bajas automáticas</h3><p>Manda tu hoja de cobros: quien deja de pagar pierde el acceso ese día, y el alumno nuevo lo tiene sin que nadie lo dé de alta.</p></div>' +
-  '<div class="card"><span class="k">03</span><h3>Aviso del alumno que se enfría</h3><p>Lleva tres semanas sin entrar y secretaría lo sabe. Antes de que se vaya, no después.</p></div>' +
-  '<div class="card"><span class="k">04</span><h3>Pregrabados y recordatorios</h3><p>Los vídeos se desbloquean semana a semana solos, y al profesor que no ha subido la clase del día le llega un aviso.</p></div></div>' +
+  '<div class="card"><span class="k">01</span><h3>Las clases se colocan solas</h3><p>El profesor deja la grabación en su carpeta y aparece en su grupo, con su fecha y su título. Eso es todo lo que hace.</p></div>' +
+  '<div class="card"><span class="k">02</span><h3>Altas y bajas automáticas</h3><p>Manda tu hoja de cobros: quien deja de pagar pierde el acceso ese día, y el alumno nuevo entra solo, ese mismo día.</p></div>' +
+  '<div class="card"><span class="k">03</span><h3>Aviso del alumno que se enfría</h3><p>Lleva tres semanas ausente y secretaría lo sabe a tiempo, antes de que se vaya.</p></div>' +
+  '<div class="card"><span class="k">04</span><h3>Pregrabados y recordatorios</h3><p>Los vídeos se desbloquean semana a semana solos, y al profesor con la clase del día pendiente le llega un aviso.</p></div></div>' +
 
   '<div class="hero-cta" style="margin:26px 0 34px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
 
@@ -244,14 +244,13 @@ P['campus-academias'] = {
 
   '<h2>Lo que puedes comprobar antes de decidir</h2>' +
   '<ul class="tick">' +
-  '<li><b>Especialistas en campus para academias.</b> Un método cerrado de dos semanas, sobre Moodle, la plataforma que usan universidades de medio mundo, y con garantía de 30 días. En producción hoy, con grupos reales.</li>' +
+  '<li><b>Especialistas en campus para academias.</b> Un método cerrado de dos semanas, sobre Moodle, la plataforma que usan universidades de medio mundo. En producción hoy, con grupos reales.</li>' +
   '<li><b>Lo ves antes de que lo vea un alumno.</b> El campus arranca cerrado y se abre por tandas, cuando tú dices.</li>' +
   '<li><b>El material y los datos son tuyos.</b> Moodle es software libre: si lo dejas, te llevas una copia completa del campus y otro proveedor puede continuar.</li>' +
-  '<li><b>Garantía de 30 días.</b> Si a los 30 días de entregártelo el campus no os sirve, te devolvemos el alta.</li>' +
-  '<li><b>Se cancela con 30 días de aviso</b>, sin penalización y sin permanencia.</li></ul>' +
+  '<li><b>Se cancela con 30 días de aviso</b>, cuando tú decidas.</li></ul>' +
 
   '<h2>Para quién es esto</h2>' +
-  '<p>Funciona si tu academia graba clases o reparte material, tiene al menos unos 50 alumnos y una persona en secretaría. Si das solo clases presenciales sin material que entregar, o si lo que quieres es una app a medida con tu marca, esto no es para ti y te lo diremos en la llamada en vez de venderte.</p>' +
+  '<p>Funciona si tu academia graba clases o reparte material, tiene al menos unos 50 alumnos y una persona en secretaría. Si das solo clases presenciales o buscas una app a medida con tu marca, te conviene otra solución y te lo diremos en la llamada.</p>' +
 
   '<h2 id="plan">El campus de tu academia</h2>' +
   '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y el calendario.</p>' +
@@ -288,17 +287,17 @@ P['campus-academias'] = {
 
   '<h2>Lo que nos preguntan en la primera llamada</h2>' +
   '<div class="faq">' +
-  '<details open><summary>Moodle es gratis, ¿entonces qué pago?</summary><p>Es verdad, y el servidor cuesta unos pocos euros al mes. Lo que se paga es que funcione sin que nadie de tu equipo lo toque: que la clase del martes aparezca sola en su grupo, que el alumno nuevo entre sin que nadie lo dé de alta y que quien deja de pagar deje de entrar ese mismo día. Montarlo lo hace cualquiera; mantenerlo vivo es lo que no hace nadie.</p></details>' +
-  '<details><summary>Ya tenemos plataforma</summary><p>Mejor, y no hace falta cambiarla. Lo que montamos encima es la parte que hoy hace una persona a mano: subir y colocar el material, dar altas y bajas, avisar. Si tu plataforma permite que entremos a hacerlo, nos vale; te lo confirmamos en la llamada antes de que pagues nada.</p></details>' +
-  '<details><summary>Mis profesores no se van a manejar</summary><p>Es la razón número uno por la que mueren los campus de academia, y por eso el profesor no entra a configurar nada: deja la grabación en su carpeta, con el nombre acordado, y el resto pasa solo. La formación son 45 minutos y la guía rápida cabe en una cara.</p></details>' +
-  '<details><summary>¿Quién sube las clases?</summary><p>Nosotros, y de forma automática. Las grabaciones de cada semana no las coloca una persona a mano: las coloca un proceso.</p></details>' +
-  '<details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántos grupos y profesores tengas y de cuánto material acumulado haya que subir. Te damos el número cerrado en la llamada, antes de empezar, y no se mueve después.</p></details>' +
+  '<details open><summary>Moodle es gratis, ¿entonces qué pago?</summary><p>Es verdad, y el servidor cuesta unos pocos euros al mes. Lo que se paga es que funcione solo: que la clase del martes aparezca en su grupo, que el alumno nuevo entre el mismo día y que quien deja de pagar deje de entrar ese mismo día. Montarlo es fácil; mantenerlo vivo es el trabajo de verdad.</p></details>' +
+  '<details><summary>Ya tenemos plataforma</summary><p>Mejor: la conservas. Lo que montamos encima es la parte que hoy hace una persona a mano: subir y colocar el material, dar altas y bajas, avisar. Si tu plataforma permite que entremos a hacerlo, nos vale; te lo confirmamos en la llamada, antes de cualquier pago.</p></details>' +
+  '<details><summary>¿Se manejarán mis profesores?</summary><p>Sí. Es la razón número uno por la que mueren los campus de academia, y por eso al profesor le pedimos una sola cosa: dejar la grabación en su carpeta, con el nombre acordado. El resto pasa solo. La formación son 45 minutos y la guía rápida cabe en una cara.</p></details>' +
+  '<details><summary>¿Quién sube las clases?</summary><p>Nosotros, y de forma automática. Las grabaciones de cada semana las coloca un proceso.</p></details>' +
+  '<details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántos grupos y profesores tengas y de cuánto material acumulado haya que subir. Te damos el número cerrado en la llamada, antes de empezar, y se mantiene hasta el final.</p></details>' +
   '<details><summary>¿Cuánto material cabe?</summary><p>En el alta entran hasta 8 grupos, 300 archivos entre vídeos y PDF, y 10 test ya montados. Si tienes más, te damos el número cerrado en la llamada, antes de empezar. La cuota incluye 1 TB de vídeo y se amplía por tramos. Lo decimos claro desde el principio porque el vídeo se acumula para siempre y preferimos que lo sepas antes que sorprenderte en el mes catorce.</p></details>' +
   '<details><summary>¿De quién son los vídeos y los datos de los alumnos?</summary><p>Tuyos. Los datos se quedan en la Unión Europea, en un servidor solo para tu academia, y si lo dejas te llevas una copia completa. Firmamos el contrato de encargado de tratamiento antes de tocar un dato de un alumno.</p></details>' +
-  '<details><summary>¿Y si queremos dejarlo?</summary><p>Treinta días de aviso, sin penalización. Como Moodle es software libre, te entregamos una copia completa del campus y otro proveedor puede continuar.</p></details></div>' +
+  '<details><summary>¿Y si queremos dejarlo?</summary><p>Treinta días de aviso y listo. Como Moodle es software libre, te entregamos una copia completa del campus y otro proveedor puede continuar.</p></details></div>' +
 
   '<div class="hero-cta" style="margin:30px 0 10px"><a class="btn btn-pri" href="#plan">Quiero el campus de mi academia</a></div>' +
-  '<p class="disc" style="margin:0">No prometemos matrículas: prometemos el campus montado en dos semanas y, si a los 30 días de entregártelo no os sirve, te devolvemos el alta.</p>' +
+  '<p class="disc" style="margin:0">Prometemos el campus montado en dos semanas.</p>' +
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 
@@ -326,12 +325,11 @@ P['gracias-academias'] = {
   '<ul class="tick">' +
   '<li><b>Especialistas en campus para academias</b>, con un método cerrado de dos semanas.</li>' +
   '<li>Grupos con sus vídeos, su temario y sus test ya dentro.</li>' +
-  '<li>Pregrabados que abren un vídeo nuevo cada lunes sin que nadie lo toque.</li></ul>' +
+  '<li>Pregrabados que abren solos un vídeo nuevo cada lunes.</li></ul>' +
 
   '<h2>Ve adelantando</h2>' +
   '<p>Las dos semanas empiezan a contar el día que recibimos tu material. Esta plantilla te dice cómo dejarlo: una carpeta por grupo, otra por tema, y dentro el temario, las clases y los test.</p>' +
   '<div class="hero-cta" style="margin:22px 0 10px"><a class="btn btn-pri" href="/marca/plantilla-carpetas-campus.zip" download>Descargar la plantilla de carpetas</a></div>' +
-  '<p class="disc" style="margin:0">Garantía de 30 días: si a los 30 días de entregártelo el campus no os sirve, te devolvemos el alta.</p>' +
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 
