@@ -265,7 +265,7 @@ P['campus-academias'] = {
   '<option value="">Elige una opción</option>' +
   '<option>Secretaría, a mano</option>' +
   '<option>Un profesor o el director</option>' +
-  '<option>Nadie: no tenemos plataforma</option>' +
+  '<option>Está por montar: buscamos plataforma</option>' +
   '<option>Ya va automático</option></select></div>' +
   '<div><label for="l-when">Cuándo lo quieres funcionando</label><select id="l-when" required>' +
   '<option value="">Elige una opción</option>' +
@@ -278,7 +278,7 @@ P['campus-academias'] = {
   '<option>Menos de 1.000 €</option>' +
   '<option>Entre 1.000 y 3.000 €</option>' +
   '<option>Más de 3.000 €</option>' +
-  '<option>Todavía no lo sé</option></select></div>' +
+  '<option>Lo estoy valorando</option></select></div>' +
   '<div class="full"><label for="l-soft">¿Tenéis ya plataforma? ¿Cuál?</label><input id="l-soft" placeholder="Ej.: Moodle, Classroom, un aula virtual del programa de gestión, ninguna…"></div>' +
   '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">Quiero el campus de mi academia</button></div>' +
   '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable y te escribimos por WhatsApp a ese móvil para confirmar la solicitud y la llamada. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
