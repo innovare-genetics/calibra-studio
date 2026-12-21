@@ -5,7 +5,7 @@
 var P = window.PAGES = window.PAGES || {};
 
 /* ---------- fragmentos reutilizables ---------- */
-var W3F = '<input type="hidden" name="access_key" value="45efbbbc-6a64-4c8d-9a2a-cfa96accb69e">' +
+var W3F = '<input type="hidden" name="access_key" value="8dd11e46-4c59-48ad-90d3-1bebab60dea6">' +
 '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">';
 var FORM = '<form class="form" id="form" novalidate>' + W3F +
 '<div><label for="f-name">Nombre</label><input id="f-name" required></div>' +
