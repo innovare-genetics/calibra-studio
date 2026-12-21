@@ -6,76 +6,88 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 /* ============ SERVICIOS ============ */
 
 'servicios': {
-  t: 'Servicios de automatización con IA para empresas',
-  d: 'Automatización de procesos, agentes de IA, tratamiento de documentos e integración con ERP y CRM. Precio cerrado y plazos comprometidos.',
-  h1: 'Servicios',
-  sub: 'Cuatro formas de quitarle a tu equipo el trabajo que repite. Todas empiezan por medir y todas terminan con alguien que responde de que siga funcionando.',
+  t: 'Soluciones de inteligencia artificial a medida',
+  d: 'Asistentes y agentes de IA, automatización de procesos y documentos, software a medida, campus online y formación para equipos, con plazos comprometidos.',
+  h1: 'Soluciones',
+  sub: 'Cinco líneas de trabajo. Todas empiezan por entender tu caso y terminan con un equipo que responde de que siga funcionando.',
   crumb: [],
-  rel: ['metodo', 'servicios/auditoria-ia'],
+  rel: ['metodo', 'casos'],
   html: `
+<p class="lead">Calibra diseña, construye y mantiene inteligencia artificial a medida para empresas: sistemas que atienden a tus clientes, mueven la información entre tus programas y le quitan a tu equipo el trabajo que repite cada día.</p>
+
+<h2>Las cinco líneas</h2>
 <div class="cards">
-  <a class="card" href="#/servicios/automatizacion-procesos">
-    <span class="k">01</span><h3>Automatización de procesos</h3>
-    <p>Los saltos manuales entre sistemas: del correo al ERP, del formulario a la hoja, del PDF al CRM.</p>
-  </a>
-  <a class="card" href="#/servicios/documentos-facturas">
-    <span class="k">02</span><h3>Documentos y facturación</h3>
-    <p>Facturas, albaranes, pedidos y contratos leídos, validados y registrados sin que nadie teclee.</p>
-  </a>
   <a class="card" href="#/servicios/agentes-ia">
-    <span class="k">03</span><h3>Chatbots y agentes de IA</h3>
-    <p>Chatbot en tu web o en WhatsApp, agentes de voz por teléfono, conectados a tus datos y con escalado a persona.</p>
+    <span class="k">01</span><h3>Asistentes y agentes de IA</h3>
+    <p>Atienden por WhatsApp, web, correo y teléfono con los datos de tu empresa: responden, recogen la información y pasan el caso a una persona cuando toca.</p>
   </a>
-  <a class="card" href="#/servicios/integracion-erp-crm">
-    <span class="k">04</span><h3>Integración con ERP y CRM</h3>
-    <p>Sage, A3, Holded, Odoo, Dynamics, HubSpot. Sincronización real, no exportaciones manuales.</p>
+  <a class="card" href="#/servicios/automatizacion-procesos">
+    <span class="k">02</span><h3>Automatización de procesos y documentos</h3>
+    <p>El pedido que llega por correo entra solo en el ERP. Las facturas se leen, se validan y se registran. Tus sistemas quedan conectados entre sí.</p>
+  </a>
+  <a class="card" href="#/servicios/software-a-medida">
+    <span class="k">03</span><h3>Software a medida con IA</h3>
+    <p>CRM, paneles y herramientas internas hechos para tu forma de trabajar, con la IA dentro desde el primer día.</p>
+  </a>
+  <a class="card" href="#/campus-academias">
+    <span class="k">04</span><h3>Campus online</h3>
+    <p>Para academias y centros de formación: el campus en tu dominio, con tu temario, tus vídeos y tus test ya dentro.</p>
+  </a>
+  <a class="card" href="#/servicios/formacion-ia">
+    <span class="k">05</span><h3>Formación en IA para equipos</h3>
+    <p>Formación práctica y bonificable para que tu equipo use la IA en su trabajo diario.</p>
   </a>
 </div>
 
-<h2>Y antes de todo eso</h2>
-<p>Ningún servicio arranca sin un diagnóstico. Para un proceso suelto, el <a href="#/servicios/auditoria-ia">diagnóstico exprés</a> en tres días. Para varios, la auditoría completa en ocho días laborables.</p>
+<h2>Dentro de la automatización</h2>
+<div class="cards">
+  <a class="card" href="#/servicios/documentos-facturas">
+    <span class="k">Documentos</span><h3>Documentos y facturación</h3>
+    <p>Facturas, albaranes, pedidos y contratos leídos, validados y registrados sin teclear.</p>
+  </a>
+  <a class="card" href="#/servicios/integracion-erp-crm">
+    <span class="k">Integración</span><h3>Integración con ERP y CRM</h3>
+    <p>Sage, A3, Holded, Odoo, Dynamics, HubSpot. Sincronización real entre tus sistemas.</p>
+  </a>
+</div>
+
+<h2>Por dónde se empieza</h2>
+<p>Todo proyecto empieza por un <a href="#/servicios/auditoria-ia">análisis inicial</a>: entendemos el proceso, lo medimos y te entregamos una propuesta con alcance y plazos.</p>
 `
 },
 
 'servicios/auditoria-ia': {
-  t: 'Auditoría de automatización con IA | Precio cerrado, 8 días',
-  d: 'Auditoría de procesos con IA en ocho días laborables: mapa de procesos, horas y euros recuperables, evaluación de RGPD y AI Act, plan a seis meses. Precio cerrado.',
-  h1: 'Auditoría de automatización',
-  sub: 'Ocho días laborables. Precio cerrado. Sales con un documento tuyo, contrates o no el desarrollo.',
-  crumb: [['Servicios', 'servicios']],
+  t: 'Análisis inicial de tu proyecto de IA',
+  d: 'El primer paso de cualquier proyecto con Calibra: entendemos tu proceso, medimos tiempos y volúmenes y te entregamos una propuesta con alcance y plazos.',
+  h1: 'Análisis inicial',
+  sub: 'El primer paso de cualquier proyecto: entender tu proceso antes de construir.',
+  crumb: [['Soluciones', 'servicios']],
   rel: ['metodo', 'confianza/ai-act'],
   html: `
-<p class="lead">Una auditoría de automatización dura entre tres días (un solo proceso) y ocho días laborables (empresa completa), con precio cerrado antes de empezar. En España casi todas las agencias la regalan en forma de llamada de 45 minutos; esto es otra cosa.</p>
+<p class="lead">Antes de escribir una línea de código analizamos cómo trabajáis hoy: qué entra, quién lo toca, en qué sistemas vive y dónde se va el tiempo. De ahí sale una propuesta concreta, con alcance, plazos y lo que hace falta por vuestra parte.</p>
 
 <h2>Qué incluye</h2>
 <ul class="tick">
-  <li><b>Entrevistas</b> con entre cinco y diez personas de tu equipo. No con el organigrama: con quien de verdad hace el trabajo.</li>
-  <li><b>Mapa de procesos</b> con el tiempo real de cada uno, medido, no estimado a ojo.</li>
-  <li><b>Priorización</b> por retorno y por riesgo de implantación. Lo que más ahorra no siempre es lo primero que hay que hacer.</li>
-  <li><b>Evaluación legal</b>: dónde hay datos personales, qué encargados de tratamiento hacen falta y qué te obliga el artículo 50 del AI Act.</li>
-  <li><b>Plan a seis meses</b> con estimaciones de coste por fase y qué se puede hacer sin nosotros.</li>
+  <li><b>Conversación inicial</b> con quien conoce el proceso de primera mano.</li>
+  <li><b>Mapa del proceso</b> con sus pasos, sus sistemas y sus volúmenes reales.</li>
+  <li><b>Prioridades</b> ordenadas por retorno y por riesgo de implantación.</li>
+  <li><b>Revisión legal</b>: dónde hay datos personales, qué encargados de tratamiento hacen falta y qué pide el artículo 50 del AI Act.</li>
+  <li><b>Propuesta</b> con alcance, fases, plazos y responsables.</li>
 </ul>
 
-<h2>Calendario</h2>
-<table class="tbl">
-<thead><tr><th>Día</th><th>Qué pasa</th></tr></thead>
-<tbody>
-<tr><td>0</td><td>Firma. Accesos de solo lectura y agenda de entrevistas cerrada en 48 h.</td></tr>
-<tr><td>1-3</td><td>Entrevistas y observación directa de los procesos.</td></tr>
-<tr><td>4-5</td><td>Medición: volúmenes reales, tiempos, tasa de error, coste por operación.</td></tr>
-<tr><td>6-7</td><td>Diseño de los flujos candidatos y estimación de esfuerzo.</td></tr>
-<tr><td>8</td><td>Entrega del informe y sesión de presentación de una hora.</td></tr>
-</tbody></table>
-
-<h2>Por qué se cobra</h2>
-<p>Porque una auditoría gratuita no es una auditoría: es una llamada de ventas disfrazada, y su conclusión siempre es la misma — que contrates. Cuando el diagnóstico se paga, el interés cambia de lado. Si la conclusión honesta es que tu proceso no merece automatizarse todavía, eso es exactamente lo que va a poner el informe.</p>
-<div class="callout"><b>El importe se descuenta íntegro</b> si contratas la implantación en los 60 días siguientes. Así el precio cumple su función —cualificar— sin ser una barrera.</div>
+<h2>Cómo es el proceso</h2>
+<ol class="steps-n">
+  <li><b>Nos cuentas tu caso.</b> Por el formulario o por correo. Respondemos el mismo día laborable.</li>
+  <li><b>Lo vemos juntos.</b> Una reunión para entender el proceso, los sistemas y el volumen.</li>
+  <li><b>Medimos.</b> Con accesos de solo lectura cuando hacen falta, y con el contrato de encargado de tratamiento firmado antes.</li>
+  <li><b>Te entregamos la propuesta.</b> Un documento claro que puedes compartir con tu equipo.</li>
+</ol>
 
 <div class="faq">
 <h2>Preguntas</h2>
-<details><summary>¿Y si después decido no seguir?</summary><p>El informe es tuyo. Incluye el detalle suficiente para que lo ejecute tu equipo interno o cualquier otro proveedor. No lleva cláusulas de exclusividad.</p></details>
-<details><summary>¿Necesitáis acceso a nuestros sistemas?</summary><p>Solo de lectura, y solo a lo que haga falta. Se firma el contrato de encargado de tratamiento antes de tocar nada. Si prefieres que trabajemos sobre datos anonimizados en esta fase, se puede.</p></details>
-<details><summary>¿Cuánto tiempo tiene que dedicar mi equipo?</summary><p>Entre 45 y 60 minutos por persona entrevistada, y una hora de la persona responsable en la presentación final. Nada más.</p></details>
+<details><summary>¿Necesitáis acceso a nuestros sistemas?</summary><p>Solo de lectura, y solo a lo que haga falta. Antes se firma el contrato de encargado de tratamiento.</p></details>
+<details><summary>¿Cuánto tiempo tiene que dedicar mi equipo?</summary><p>Una reunión inicial y, si el proceso lo pide, entre 45 y 60 minutos con cada persona que lo ejecuta a diario.</p></details>
+<details><summary>¿Qué recibo al final?</summary><p>Una propuesta por escrito con el alcance, las fases, los plazos y lo que necesitamos de vuestra parte para empezar.</p></details>
 </div>
 `
 },
@@ -85,10 +97,10 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   d: 'Automatizamos los saltos manuales entre tus sistemas: correo, ERP, CRM, hojas de cálculo. Con gestión de errores, trazabilidad y SLA.',
   h1: 'Automatización de procesos',
   sub: 'El trabajo que no aparece en ningún organigrama y se come media plantilla: copiar, pegar, comprobar, reenviar.',
-  crumb: [['Servicios', 'servicios']],
+  crumb: [['Soluciones', 'servicios']],
   rel: ['servicios/integracion-erp-crm', 'comparativas/rpa-vs-ia'],
   html: `
-<p class="lead">Un flujo de automatización sencillo se monta en días. Uno complejo, con varios sistemas y reglas de negocio, lleva unas semanas. Lo que decide el precio no es la IA: es cuántos sistemas hay que tocar y en qué estado están los datos.</p>
+<p class="lead">Un flujo de automatización sencillo se monta en días. Uno complejo, con varios sistemas y reglas de negocio, lleva unas semanas. Lo que marca el esfuerzo es cuántos sistemas hay que tocar y en qué estado están los datos.</p>
 
 <h2>Los procesos que más se repiten</h2>
 <table class="tbl">
@@ -100,7 +112,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <tr><td>Informes recurrentes</td><td>Consulta a varias fuentes → cálculo → documento → envío</td><td>6-16 h</td></tr>
 <tr><td>Triaje de correo</td><td>Clasificación, extracción de datos, respuesta o derivación al responsable</td><td>20-50 h</td></tr>
 </tbody></table>
-<p class="note">Rangos observados en procesos de este tipo. Tu cifra real sale de la auditoría, midiendo, no estimando.</p>
+<p class="note">Rangos observados en procesos de este tipo. Tu cifra real sale del análisis inicial, midiendo.</p>
 
 <h2>Lo que distingue un flujo que aguanta</h2>
 <ul class="tick">
@@ -112,13 +124,13 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 </ul>
 
 <h2>Con qué se construye</h2>
-<p>Con <a href="#/comparativas/n8n-vs-make">n8n, Make o desarrollo a medida</a>, según el caso. La herramienta se elige en la auditoría, no antes, y se elige con un criterio explícito: volumen, criticidad, dónde deben vivir los datos y quién lo va a mantener el año que viene.</p>
+<p>Con <a href="#/comparativas/n8n-vs-make">n8n, Make o desarrollo a medida</a>, según el caso. La herramienta se elige en el análisis inicial, no antes, y se elige con un criterio explícito: volumen, criticidad, dónde deben vivir los datos y quién lo va a mantener el año que viene.</p>
 
 <div class="faq">
 <h2>Preguntas</h2>
 <details><summary>¿Hace falta IA para esto?</summary><p>A menudo no. Muchos de estos procesos son deterministas y se resuelven mejor sin modelo: más barato, más rápido y sin alucinaciones. El modelo entra donde hay texto libre, documentos o decisiones difusas. Te lo diremos sin adornos.</p></details>
 <details><summary>¿Y si cambiamos de ERP dentro de un año?</summary><p>Por eso los flujos se construyen con la integración aislada en su propia capa. Cambiar de ERP significa rehacer esa capa, no el proceso entero.</p></details>
-<details><summary>¿Podemos empezar por uno solo?</summary><p>Es lo que recomendamos. <a href="#/servicios/auditoria-ia">Diagnóstico exprés</a> de un proceso y, si sale a cuenta, se monta.</p></details>
+<details><summary>¿Podemos empezar por uno solo?</summary><p>Es lo que recomendamos. <a href="#/servicios/auditoria-ia">Análisis inicial</a> de un proceso y, si sale a cuenta, se monta.</p></details>
 </div>
 `
 },
@@ -128,10 +140,10 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   d: 'Extracción, validación y registro automático de facturas, albaranes, pedidos y contratos. Integrado con Sage, A3, Holded u Odoo. Con Verifactu en el horizonte.',
   h1: 'Documentos y facturación',
   sub: 'Facturas, albaranes, pedidos y contratos leídos, comprobados y registrados sin que nadie los teclee.',
-  crumb: [['Servicios', 'servicios']],
+  crumb: [['Soluciones', 'servicios']],
   rel: ['blog/flujo-facturas-proveedor', 'servicios/integracion-erp-crm', 'sectores/asesorias-gestorias'],
   html: `
-<p class="lead">Una empresa que recibe 300 facturas de proveedor al mes dedica entre 25 y 50 horas mensuales a abrirlas, extraer cuatro campos y teclearlos. A 24 € la hora cargada, son entre 7.200 y 14.400 € al año en un solo proceso administrativo.</p>
+<p class="lead">Una empresa que recibe 300 facturas de proveedor al mes dedica entre 25 y 50 horas mensuales a abrirlas, extraer cuatro campos y teclearlos. Son entre 300 y 600 horas al año en un solo proceso administrativo.</p>
 
 <h2>Cómo funciona el flujo</h2>
 <ol class="steps-n">
@@ -172,19 +184,19 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   d: 'Desarrollo de chatbots y agentes de IA para empresas: web, WhatsApp y teléfono. Conectados a tus datos, con escalado a persona, trazabilidad y conformes al artículo 50 del AI Act.',
   h1: 'Chatbots y agentes de IA',
   sub: 'Un chatbot que sabe de tu empresa, sabe cuándo callarse y sabe a quién pasarle la conversación.',
-  crumb: [['Servicios', 'servicios']],
+  crumb: [['Soluciones', 'servicios']],
   rel: ['blog/agentes-ia-vs-automatizacion-determinista', 'confianza/ai-act'],
   html: `
 <p class="lead">Un agente de IA útil no es un chatbot con mejor redacción. Es un sistema que consulta tus datos reales, ejecuta acciones en tus sistemas, sabe reconocer cuándo no sabe y deja rastro de todo lo que hizo. Los tres primeros son ingeniería; el cuarto es lo que te salva en una auditoría.</p>
 
 <h2>Chatbot, asistente o agente: no es lo mismo</h2>
-<p>Los tres términos se usan como sinónimos y no lo son. La diferencia importa porque cambia el precio, el plazo y lo que puedes esperar.</p>
+<p>Los tres términos se usan como sinónimos y no lo son. La diferencia importa porque cambia el alcance, el plazo y lo que puedes esperar.</p>
 <table class="tbl">
 <thead><tr><th>Qué es</th><th>Qué hace</th></tr></thead>
 <tbody>
 <tr><td><b>Chatbot de preguntas frecuentes</b></td><td>Responde con lo que hay en tus documentos y cita la fuente. No toca tus sistemas.</td></tr>
 <tr><td><b>Chatbot con acciones</b></td><td>Además consulta el estado de un pedido, agenda una cita o crea una ficha en el CRM.</td></tr>
-<tr><td><b>Agente de voz</b></td><td>Atiende el teléfono, conversa y ejecuta la gestión. Se cobra además por minuto de consumo.</td></tr>
+<tr><td><b>Agente de voz</b></td><td>Atiende el teléfono, conversa y ejecuta la gestión.</td></tr>
 <tr><td><b>Agente interno</b></td><td>Responde a tu propio equipo sobre procedimientos, convenios o normativa interna.</td></tr>
 </tbody></table>
 <p>Casi todo el mundo pide lo tercero y necesita lo primero. Empezar por un chatbot de preguntas frecuentes bien hecho, medir cuántas conversaciones resuelve de verdad y crecer desde ahí es más barato y sale mejor que montar el agente completo de entrada.</p>
@@ -224,8 +236,8 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <div class="faq">
 <h2>Preguntas</h2>
 <details><summary>¿Y si el agente se inventa una respuesta?</summary><p>Por eso la capa de recuperación cita la fuente y por eso hay barreras y umbral de derivación. Un agente que responde solo con lo que encuentra en tus documentos y que dice "no lo sé, te paso con una persona" cuando no encuentra nada es mucho más útil que uno que siempre tiene respuesta.</p></details>
-<details><summary>¿Cuánto cuesta mantenerlo?</summary><p>El consumo de modelo en un agente de atención con volumen medio suele ir de 40 a 300 € al mes. La operación con SLA se presupuesta según el volumen y los tiempos de respuesta que necesites. <a href="#/contacto">Pide presupuesto</a>.</p></details>
-<details><summary>¿Podemos empezar solo con WhatsApp?</summary><p>Sí, y suele ser lo sensato. Un canal, un caso de uso, diez días laborables.</p></details>
+<details><summary>¿Qué mantenimiento necesita?</summary><p>Monitorización, ajustes cuando cambia una API o un modelo y revisión periódica de las respuestas. La operación con SLA se define según el volumen y los tiempos de respuesta que necesites. <a href="#/contacto">Cuéntanos tu caso</a>.</p></details>
+<details><summary>¿Podemos empezar solo con WhatsApp?</summary><p>Sí, y suele ser lo sensato. Un canal y un caso de uso.</p></details>
 </div>
 `
 },
@@ -235,7 +247,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   d: 'Conectamos automatizaciones e IA con el software que ya usas: Sage, A3 Wolters Kluwer, Holded, Odoo, Dynamics, HubSpot. Sincronización real y trazable.',
   h1: 'Integración con ERP y CRM',
   sub: 'La parte que nadie enseña en las demos y que es donde se va el 70 % del esfuerzo real.',
-  crumb: [['Servicios', 'servicios']],
+  crumb: [['Soluciones', 'servicios']],
   rel: ['servicios/automatizacion-procesos', 'servicios/documentos-facturas', 'metodo'],
   html: `
 <p class="lead">Casi todas las agencias enseñan logos de HubSpot, Salesforce y Shopify. La pyme española trabaja con Sage, A3, Holded, Odoo, Contasol y Factusol, y ahí es donde están los procesos que duelen. Si tu ERP no aparece en la web de tu proveedor, pregúntale por qué antes de firmar.</p>
@@ -265,11 +277,87 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 `
 },
 
+'servicios/software-a-medida': {
+  t: 'Software a medida con IA: CRM y paneles de control',
+  d: 'Desarrollamos CRM, paneles y herramientas internas a medida, con inteligencia artificial dentro. Entregas cortas, código a tu nombre y datos en la UE.',
+  h1: 'Software a medida con IA',
+  sub: 'CRM, paneles y herramientas internas hechos para tu forma de trabajar, con la IA dentro desde el primer día.',
+  crumb: [['Soluciones', 'servicios']],
+  rel: ['servicios/integracion-erp-crm', 'metodo'],
+  html: `
+<p class="lead">Cuando el programa estándar se queda corto y la hoja de cálculo ya dio todo lo que podía, construimos la herramienta que tu empresa necesita: hecha para tu proceso, conectada a tus sistemas y con inteligencia artificial donde aporta.</p>
+
+<h2>Qué construimos</h2>
+<table class="tbl">
+<thead><tr><th>Herramienta</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td><b>CRM a medida</b></td><td>Tus clientes, oportunidades y seguimientos en un solo sitio, con las fichas completadas automáticamente.</td></tr>
+<tr><td><b>Paneles de control</b></td><td>Lo que ha pasado hoy en tu negocio, en una pantalla: casos abiertos, avisos y pendientes.</td></tr>
+<tr><td><b>Generadores de documentos</b></td><td>Propuestas, presupuestos e informes redactados a partir de tus datos y tus plantillas.</td></tr>
+<tr><td><b>Portales para clientes</b></td><td>Un espacio donde tu cliente consulta su expediente y sube su documentación.</td></tr>
+</tbody></table>
+
+<h2>Cómo lo hacemos</h2>
+<ol class="steps-n">
+  <li><b>Análisis inicial.</b> Definimos juntos qué debe hacer la herramienta y con qué sistemas se conecta.</li>
+  <li><b>Entregas cortas.</b> Cada entrega deja algo que tu equipo ya puede usar y corregir.</li>
+  <li><b>Puesta en marcha acompañada.</b> Formamos a quien la va a usar y ajustamos con el uso real.</li>
+  <li><b>Operación.</b> Mantenimiento, mejoras y soporte con tiempos comprometidos.</li>
+</ol>
+
+<div class="callout"><b>El código es tuyo.</b> Cuentas, código y documentación quedan a tu nombre desde el primer día, y los datos se alojan en la Unión Europea. <a href="#/confianza/seguridad-y-datos">Seguridad y datos</a>.</div>
+
+<div class="faq">
+<h2>Preguntas</h2>
+<details><summary>¿Cuándo compensa un desarrollo a medida?</summary><p>Cuando tu proceso es lo que te diferencia y las herramientas estándar te obligan a trabajar a su manera. Si un programa del mercado resuelve bien tu caso, te lo decimos en el análisis inicial.</p></details>
+<details><summary>¿Se conecta con lo que ya usamos?</summary><p>Sí. Se integra con tu ERP, tu CRM, tu correo y tus hojas de cálculo para que la información se escriba una sola vez. <a href="#/servicios/integracion-erp-crm">Integración con ERP y CRM</a>.</p></details>
+<details><summary>¿Dónde entra la inteligencia artificial?</summary><p>Donde ahorra trabajo: completar fichas, resumir conversaciones, redactar borradores, clasificar documentos y avisar de lo que requiere atención.</p></details>
+</div>
+`
+},
+
+'servicios/formacion-ia': {
+  t: 'Formación en IA para equipos, bonificable',
+  d: 'Formación práctica en inteligencia artificial para equipos, bonificable a través de FUNDAE: uso diario de la IA, automatización de tareas, datos y AI Act.',
+  h1: 'Formación en IA para equipos',
+  sub: 'Formación práctica y bonificable para que tu equipo use la inteligencia artificial en su trabajo diario.',
+  crumb: [['Soluciones', 'servicios']],
+  rel: ['confianza/ai-act', 'servicios/agentes-ia'],
+  html: `
+<p class="lead">La mayoría de los equipos ya usa alguna herramienta de IA, cada persona a su manera. Esta formación pone orden: qué herramientas usar, para qué tareas y con qué cuidados, trabajando sobre los casos reales de tu empresa.</p>
+
+<h2>Qué aprende tu equipo</h2>
+<ul class="tick">
+  <li><b>IA en el trabajo diario.</b> Redactar, resumir, analizar documentos y preparar reuniones con asistentes de IA.</li>
+  <li><b>Pedir bien.</b> Cómo dar contexto y revisar las respuestas para obtener resultados fiables.</li>
+  <li><b>Automatizar tareas repetitivas.</b> Detectar qué se puede automatizar en cada puesto y cómo plantearlo.</li>
+  <li><b>Datos y confidencialidad.</b> Qué información se puede compartir con una herramienta de IA y cuál se queda dentro.</li>
+  <li><b>AI Act.</b> Qué pide la normativa europea a una empresa que usa inteligencia artificial.</li>
+</ul>
+
+<h2>Cómo es</h2>
+<ul class="tick">
+  <li>Contenido adaptado a tu sector y a las herramientas que ya usáis.</li>
+  <li>Ejercicios con documentos y casos de tu propia empresa.</li>
+  <li>Bonificable a través de FUNDAE.</li>
+</ul>
+
+<div class="callout"><b>La formación también es una obligación.</b> El artículo 4 del AI Act pide a las empresas que usan sistemas de IA que su personal tenga un nivel suficiente de conocimientos sobre ellos. <a href="#/confianza/ai-act">Qué te pide el AI Act</a>.</div>
+
+<div class="faq">
+<h2>Preguntas</h2>
+<details><summary>¿La formación es bonificable?</summary><p>Sí, es bonificable a través de FUNDAE. Te explicamos los pasos cuando hablemos de tu caso.</p></details>
+<details><summary>¿Para qué perfiles está pensada?</summary><p>Para equipos de administración, comercial, atención al cliente y dirección. El contenido se adapta al nivel de partida de cada grupo.</p></details>
+<details><summary>¿Hace falta experiencia previa con IA?</summary><p>Ninguna. Se empieza por lo básico y se avanza con ejercicios sobre el trabajo real de cada persona.</p></details>
+</div>
+`
+},
+
 /* ============ SECTORES ============ */
 
 'sectores': {
   t: 'Automatización con IA por sector',
-  d: 'Automatización con IA para asesorías y gestorías, correduría de seguros, industria y clínicas. Procesos concretos de cada sector, no plantillas.',
+  d: 'IA a medida para asesorías y gestorías, seguros, industria, clínicas y academias y centros de formación. Procesos concretos de cada sector, no plantillas.',
   h1: 'Sectores',
   sub: 'Páginas escritas con los procesos reales de cada sector. Si un sector no está aquí es porque todavía no tenemos método construido, y preferimos decirlo.',
   crumb: [],
@@ -279,6 +367,8 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <a class="card" href="#/sectores/asesorias-gestorias"><span class="k">Método construido</span><h3>Asesorías y gestorías</h3><p>Modelo 303, conciliación, alta de clientes, remesas de nóminas, A3 y Sage.</p></a>
   <a class="card" href="#/sectores/seguros"><span class="k">Método construido</span><h3>Seguros y correduría</h3><p>Pólizas, siniestros, vencimientos, comparativas y comunicación con compañías.</p></a>
   <a class="card" href="#/sectores/industria"><span class="k">Método construido</span><h3>Industria y fabricación</h3><p>Pedidos, albaranes, control de calidad, partes de producción y trazabilidad.</p></a>
+
+  <a class="card" href="#/campus-academias"><span class="k">Método construido</span><h3>Academias y centros de formación</h3><p>Campus online con tu temario, tus vídeos y tus test, altas y bajas automáticas y avisos a secretaría.</p></a>
   <a class="card" href="#/sectores/clinicas"><span class="k">En desarrollo</span><h3>Clínicas y laboratorios</h3><p>Citas, consentimientos, informes y dato de salud — con las cautelas que exige.</p></a>
 </div>
 <h2>¿Y si tu sector no está aquí?</h2>
@@ -307,7 +397,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <li><b>Asesoramiento regulado.</b> La máquina prepara, ordena y detecta anomalías; el profesional colegiado decide y firma. Nunca al revés.</li>
 </ul>
 
-<div class="callout"><b>La forma barata de averiguarlo</b> es el <a href="#/servicios/auditoria-ia">diagnóstico exprés</a>: tres días laborables y un solo proceso. Si sale que no merece la pena automatizarlo todavía, eso es exactamente lo que dirá el informe.</div>
+<div class="callout"><b>La forma de averiguarlo</b> es el <a href="#/servicios/auditoria-ia">análisis inicial</a> de un solo proceso. Si conviene esperar, la propuesta lo dirá.</div>
 `
 },
 
@@ -339,7 +429,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <div class="callout"><b>Verifactu.</b> Tus clientes van a venir preguntando. Una asesoría que llega con una respuesta montada —y con el proceso de facturación de sus clientes ya ordenado— convierte una obligación normativa en un servicio facturable.</div>
 
 <h2>Por dónde empezar</h2>
-<p>Por el registro de facturas de un solo cliente grande. Es el proceso con volumen más predecible, el retorno más fácil de medir y el menor riesgo si algo falla. <a href="#/servicios/auditoria-ia">Diagnóstico exprés</a>: tres días.</p>
+<p>Por el registro de facturas de un solo cliente grande. Es el proceso con volumen más predecible, el retorno más fácil de medir y el menor riesgo si algo falla. Empezamos por el <a href="#/servicios/auditoria-ia">análisis inicial</a>.</p>
 `
 },
 
@@ -473,7 +563,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <h2>Cuándo ninguna de las dos</h2>
 <p>Cuando el proceso es crítico, de alto volumen y va a vivir cinco años. Ahí un servicio a medida, con sus pruebas y su despliegue controlado, sale más barato a tres años que mantener un flujo no-code que se ha vuelto ilegible. Meter un proceso crítico en una herramienta visual solo porque se monta en dos tardes es una decisión que se paga después.</p>
 
-<div class="callout"><b>Cómo decidimos nosotros.</b> La herramienta se elige en la auditoría, con criterios escritos: volumen mensual, criticidad, sensibilidad del dato, quién lo mantendrá dentro de un año. No al revés. <a href="#/metodo">Ver el método</a>.</div>
+<div class="callout"><b>Cómo decidimos nosotros.</b> La herramienta se elige en el análisis inicial, con criterios escritos: volumen mensual, criticidad, sensibilidad del dato, quién lo mantendrá dentro de un año. No al revés. <a href="#/metodo">Ver el método</a>.</div>
 `
 },
 
@@ -544,12 +634,12 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   crumb: [['Comparativas', 'comparativas']],
   rel: ['metodo', 'contacto'],
   html: `
-<p class="lead">Un perfil senior de automatización en España cuesta entre 45.000 y 70.000 € anuales cargados, más entre dos y cuatro meses de búsqueda. Un contrato de operación con SLA cuesta una fracción de eso y se ajusta al volumen. El punto de corte está en torno a ocho o diez procesos en producción.</p>
+<p class="lead">Incorporar un perfil senior de automatización lleva entre dos y cuatro meses de búsqueda y supone un coste fijo todo el año. Un contrato de operación con SLA se ajusta al volumen. El punto de corte está en torno a ocho o diez procesos en producción.</p>
 
 <table class="tbl">
 <thead><tr><th></th><th>Equipo interno</th><th>Agencia con SLA</th><th>Freelance</th></tr></thead>
 <tbody>
-<tr><td>Coste anual</td><td>45.000-70.000 € cargados</td><td>Según volumen y SLA</td><td>Variable, 280-600 €/día</td></tr>
+<tr><td>Coste</td><td>Fijo: salario y cargas todo el año</td><td>Variable, según volumen y SLA</td><td>Variable, por días trabajados</td></tr>
 <tr><td>Tiempo hasta productivo</td><td>3-6 meses</td><td>Días</td><td>Días</td></tr>
 <tr><td>Conocimiento del negocio</td><td>El mejor, a medio plazo</td><td>Medio, documentado</td><td>Depende de la persona</td></tr>
 <tr><td>Si esa persona se va</td><td>Se para todo</td><td>Continuidad contractual</td><td>Se para todo</td></tr>
@@ -579,18 +669,18 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 /* ============ PÁGINAS SUELTAS ============ */
 
 'metodo': {
-  t: 'Método: auditoría, piloto, implantación y operación',
-  d: 'Cuatro fases con plazos y precios cerrados: auditoría en 8 días, piloto en 10, implantación en 4-8 semanas y operación con SLA activa en 48 h.',
-  h1: 'Método',
+  t: 'Cómo trabajamos: análisis, piloto y operación',
+  d: 'Cuatro fases: análisis inicial, piloto, implantación y operación con SLA. Cada una entrega algo que puedes usar.',
+  h1: 'Cómo trabajamos',
   sub: 'Cuatro fases. Cada una se puede parar. Ninguna empieza antes de que la anterior haya entregado algo utilizable.',
   crumb: [],
   rel: ['servicios/auditoria-ia', 'comparativas/agencia-vs-equipo-interno'],
   html: `
 <ol class="steps-n big">
-  <li><b>Auditoría — 8 días laborables.</b> Entrevistas, medición y un informe con procesos priorizados por retorno y riesgo. Precio cerrado. El importe se descuenta si sigues. <a href="#/servicios/auditoria-ia">Detalle</a>.</li>
-  <li><b>Piloto — 10 días laborables.</b> Un solo caso de uso en producción real, con tus datos sucios. Gestión de errores y formación incluidas. Precio cerrado.</li>
-  <li><b>Implantación — 4 a 8 semanas.</b> De tres a ocho procesos integrados con tus sistemas, panel de trazabilidad, documentación y traspaso. Facturación por hitos.</li>
-  <li><b>Operación con SLA — activa en 48 h.</b> Monitorización, incidencias con tiempos comprometidos, ajustes por cambios de API, control de coste e informe mensual. Cancelable con 30 días.</li>
+  <li><b>Análisis inicial.</b> Entendemos el proceso, lo medimos y entregamos una propuesta con los procesos priorizados por retorno y riesgo. <a href="#/servicios/auditoria-ia">Detalle</a>.</li>
+  <li><b>Piloto.</b> Un solo caso de uso en producción real, con tus datos sucios. Gestión de errores y formación incluidas.</li>
+  <li><b>Implantación.</b> De tres a ocho procesos integrados con tus sistemas, panel de trazabilidad, documentación y traspaso. Facturación por hitos.</li>
+  <li><b>Operación con SLA.</b> Monitorización, incidencias con tiempos comprometidos, ajustes por cambios de API, control de coste e informe mensual. Cancelable con 30 días.</li>
 </ol>
 
 <h2>Por qué en este orden</h2>
@@ -608,27 +698,33 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 },
 
 'casos': {
-  t: 'Casos de éxito',
-  d: 'Publicaremos cada caso con nombre, cifras y método cuando el cliente lo autorice. Todavía no hay ninguno publicado, y preferimos decirlo.',
-  h1: 'Casos',
-  sub: 'Todavía no hay casos publicados aquí.',
+  t: 'Proyectos de inteligencia artificial a medida',
+  d: 'Proyectos de Calibra en producción: el campus online de ENSAL, montado sobre Moodle en su propio dominio y con servidor en la Unión Europea.',
+  h1: 'Proyectos',
+  sub: 'Trabajo real, en producción y con usuarios reales.',
   crumb: [],
-  rel: ['metodo', 'sectores', 'contacto'],
+  rel: ['metodo', 'servicios', 'contacto'],
   html: `
-<p class="lead">Podríamos llenar esta página de logos genéricos y porcentajes redondos, como hace buena parte del sector. Preferimos decirlo: los primeros clientes están en marcha y cada caso se publicará con nombre, cifras y método cuando el cliente lo autorice.</p>
+<p class="lead">Aquí publicamos los proyectos que nuestros clientes nos autorizan a contar, con su nombre y con lo que se construyó.</p>
 
-<h2>El formato que usaremos</h2>
+<h2>El campus online de ENSAL</h2>
+<p><b>ENSAL</b> es un centro de formación con grupos de preparación de oposiciones. Quería un único lugar donde cada alumno encontrara las clases y el material de su grupo, y donde cada profesor pudiera subir lo suyo con facilidad.</p>
+
 <table class="tbl">
-<thead><tr><th>Bloque</th><th>Qué contendrá</th></tr></thead>
+<thead><tr><th>Bloque</th><th>Qué se hizo</th></tr></thead>
 <tbody>
-<tr><td>Cliente y sector</td><td>Nombre real, tamaño y sector. Con NDA: "asesoría de 40 empleados en Valencia", nunca "una empresa del sector servicios".</td></tr>
-<tr><td>Situación de partida</td><td>El proceso tal como estaba, con su volumen y su coste medidos antes de tocar nada.</td></tr>
-<tr><td>Qué se construyó</td><td>El diagrama del flujo real, los sistemas integrados y qué ocurre cuando falla.</td></tr>
-<tr><td>Resultado</td><td>Una métrica de negocio antes y después, con el periodo y el método de medición.</td></tr>
-<tr><td>Qué no salió bien</td><td>Lo que hubo que rehacer. Va en todos los casos.</td></tr>
+<tr><td>Qué construimos</td><td>Un campus sobre Moodle en el dominio de ENSAL y con su imagen, en un servidor propio y con almacenamiento para el vídeo en la Unión Europea.</td></tr>
+<tr><td>Cómo funciona</td><td>Cada grupo tiene su espacio y cada profesor ve solo los suyos. Las clases quedan ordenadas por fecha y los vídeos pregrabados se abren semana a semana. Los vídeos se ven dentro del campus y los PDF se descargan.</td></tr>
+<tr><td>Puesta en marcha</td><td>Por tandas: primero unos grupos y después el resto, con guías rápidas para alumnos, profesores y secretaría.</td></tr>
+<tr><td>Estado</td><td>En producción, con grupos reales.</td></tr>
 </tbody></table>
 
-<div class="callout">Si eres de los primeros y aceptas que publiquemos el caso con cifras, hay condiciones especiales en la implantación. <a href="#/contacto">Hablemos</a>.</div>
+<p class="note">Por respeto al cliente, esta página describe el proyecto sin mostrar el temario, los vídeos ni los datos de sus alumnos.</p>
+
+<div class="callout">¿Diriges una academia o un centro de formación? <a href="#/campus-academias">Así montamos tu campus</a>.</div>
+
+<h2>Próximos proyectos</h2>
+<p>Publicamos cada proyecto cuando el cliente lo autoriza. Mientras tanto, puedes ver <a href="#/metodo">cómo trabajamos</a> o <a href="#/contacto">contarnos el tuyo</a>.</p>
 `
 },
 
@@ -644,12 +740,12 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <p>En la Unión Europea, o en tu propia infraestructura si eliges despliegue autoalojado. Para cada proyecto se documenta qué dato sale de tus sistemas, hacia dónde y con qué base jurídica. Si algún componente implica transferencia internacional, aparece en el contrato de encargado de tratamiento y en la evaluación correspondiente — no en una nota al pie.</p>
 
 <h2>Modelos de lenguaje</h2>
-<p>Cuando un flujo usa un modelo de terceros, se contrata en la modalidad que no utiliza los datos para entrenamiento y se documenta. Cuando el dato es especialmente sensible, la alternativa es un modelo desplegado en infraestructura europea o en la tuya. Es una decisión de diseño que se toma en la auditoría, no un ajuste posterior.</p>
+<p>Cuando un flujo usa un modelo de terceros, se contrata en la modalidad que no utiliza los datos para entrenamiento y se documenta. Cuando el dato es especialmente sensible, la alternativa es un modelo desplegado en infraestructura europea o en la tuya. Es una decisión de diseño que se toma en el análisis inicial, no un ajuste posterior.</p>
 
 <h2>Accesos</h2>
 <ul class="tick">
   <li>Credenciales de servicio con permisos mínimos, nunca la cuenta personal de un empleado</li>
-  <li>Solo lectura durante la auditoría</li>
+  <li>Solo lectura durante el análisis inicial</li>
   <li>Registro de qué sistema accedió a qué y cuándo</li>
   <li>Revocación inmediata al cierre del proyecto, documentada</li>
 </ul>
@@ -745,7 +841,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 
 'contacto': {
   t: 'Contacto',
-  d: 'Cuéntanos qué proceso te está costando más. Respondemos el mismo día laborable con una primera lectura del caso.',
+  d: 'Cuéntanos tu proyecto. Respondemos el mismo día laborable con una primera lectura del caso.',
   h1: 'Contacto',
   sub: 'Respondemos el mismo día laborable con una primera lectura del caso.',
   crumb: [],

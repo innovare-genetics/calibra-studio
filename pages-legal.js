@@ -1,16 +1,14 @@
-/* Calibra — textos legales para ACTIVIDAD COMO PERSONA FÍSICA (autónoma).
+/* Calibra — textos legales. Titular: EIC CALIBRA, S.L.U.
 
-   PENDIENTE ANTES DE PUBLICAR: el artículo 10 de la LSSI-CE exige publicar el
-   NIF y un domicilio a efectos de notificaciones. Aquí no figuran por decisión
-   de la titular. Mientras no estén, la web NO cumple ese artículo (infracción
-   leve, hasta 30.000 €). Añádelos en el bloque 'Titular del sitio web'. */
+   PENDIENTE: cuando la sociedad esté inscrita, añadir los datos del Registro Mercantil
+   en el bloque 'Titular del sitio web' (artículo 10 de la LSSI-CE). */
 window.PAGES = Object.assign(window.PAGES || {}, {
 
 'aviso-legal': {
   t: 'Aviso legal',
   d: 'Información general del titular de calibraautomation.com conforme al artículo 10 de la LSSI-CE, condiciones de uso y propiedad intelectual.',
   h1: 'Aviso legal',
-  sub: 'Última actualización: 19 de septiembre de 2026',
+  sub: 'Última actualización: 21 de diciembre de 2026',
   crumb: [],
   rel: ['privacidad', 'cookies', 'contacto'],
   html: `
@@ -18,12 +16,13 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos:</p>
 <table class="tbl">
 <tbody>
-<tr><td><b>Titular</b></td><td>Nuria Jiménez — profesional autónoma (persona física)</td></tr>
+<tr><td><b>Titular</b></td><td>EIC CALIBRA, S.L.U.</td></tr>
 <tr><td><b>Correo electrónico</b></td><td><a href="mailto:info@calibraautomation.com">info@calibraautomation.com</a></td></tr>
 <tr><td><b>Nombre comercial</b></td><td>Calibra</td></tr>
 <tr><td><b>Sitio web</b></td><td>calibraautomation.com</td></tr>
-<tr><td><b>Actividad</b></td><td>Consultoría, desarrollo de software y automatización de procesos con inteligencia artificial, e investigación aplicada. Epígrafe 763 del IAE (programadores y analistas de informática), sección segunda — actividad profesional. CNAE 62.20</td></tr>
-<tr><td><b>Datos fiscales completos</b></td><td>El NIF y el domicilio a efectos de notificaciones se facilitan a petición escribiendo a info@calibraautomation.com</td></tr>
+<tr><td><b>Actividad</b></td><td>Consultoría, desarrollo de software y automatización de procesos con inteligencia artificial, e investigación aplicada.</td></tr>
+<tr><td><b>NIF</b></td><td>B32616872</td></tr>
+<tr><td><b>Domicilio</b></td><td>Calle Azafranal 17, 37001 Salamanca</td></tr>
 </tbody></table>
 
 <h2>2. Objeto y ámbito</h2>
@@ -45,8 +44,8 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <p>Las marcas, nombres comerciales y logotipos de terceros que aparecen en el sitio (nombres de software, plataformas y fabricantes) pertenecen a sus respectivos titulares y se citan únicamente a efectos informativos y descriptivos, sin que ello implique relación comercial, patrocinio ni recomendación por parte de dichos titulares.</p>
 
 <h2>5. Responsabilidad sobre los contenidos</h2>
-<p>La información publicada en este sitio, incluidos los artículos del blog, las comparativas de herramientas, los rangos de precios de mercado y las referencias normativas, tiene <b>carácter meramente informativo</b>. No constituye asesoramiento jurídico, fiscal ni profesional de ningún tipo, ni genera relación contractual alguna.</p>
-<p>Los contenidos se elaboran con diligencia y citando sus fuentes cuando proceden de terceros, pero pueden quedar desactualizados, en especial los referidos a normativa, plazos, precios de mercado y funcionalidades de software. Antes de tomar decisiones basadas en ellos, verifica la información en su fuente original o consulta con un profesional.</p>
+<p>La información publicada en este sitio, incluidos los artículos del blog, las comparativas de herramientas y las referencias normativas, tiene <b>carácter meramente informativo</b>. No constituye asesoramiento jurídico, fiscal ni profesional de ningún tipo, ni genera relación contractual alguna.</p>
+<p>Los contenidos se elaboran con diligencia y citando sus fuentes cuando proceden de terceros, pero pueden quedar desactualizados, en especial los referidos a normativa, plazos y funcionalidades de software. Antes de tomar decisiones basadas en ellos, verifica la información en su fuente original o consulta con un profesional.</p>
 <p>El titular no se responsabiliza de los daños derivados del uso de la información contenida en el sitio, ni de las interrupciones, errores u omisiones que pudieran producirse, dentro de los límites que permite la ley.</p>
 
 <h2>6. Enlaces</h2>
@@ -75,10 +74,11 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <h2>1. Responsable del tratamiento</h2>
 <table class="tbl">
 <tbody>
-<tr><td><b>Responsable</b></td><td>Nuria Jiménez — profesional autónoma</td></tr>
+<tr><td><b>Responsable</b></td><td>EIC CALIBRA, S.L.U.</td></tr>
 <tr><td><b>Nombre comercial</b></td><td>Calibra (calibraautomation.com)</td></tr>
 <tr><td><b>Contacto en materia de protección de datos</b></td><td><a href="mailto:info@calibraautomation.com">info@calibraautomation.com</a></td></tr>
-<tr><td><b>Datos fiscales y domicilio</b></td><td>Se facilitan a petición en la dirección anterior</td></tr>
+<tr><td><b>NIF</b></td><td>B32616872</td></tr>
+<tr><td><b>Domicilio</b></td><td>Calle Azafranal 17, 37001 Salamanca</td></tr>
 </tbody></table>
 <p class="note">No se ha designado delegado de protección de datos por no concurrir ninguno de los supuestos del artículo 37 del RGPD.</p>
 

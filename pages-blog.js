@@ -4,7 +4,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 
 'blog': {
   t: 'Blog: automatización con IA para empresas',
-  d: 'Artículos sobre automatización de procesos con IA en España: precios reales, AI Act, herramientas, flujos concretos y qué funciona de verdad.',
+  d: 'Artículos sobre automatización de procesos con IA en España: AI Act, herramientas, flujos concretos y qué funciona de verdad.',
   h1: 'Blog',
   sub: 'Lo que hemos aprendido montando esto, con números y sin promesas redondas.',
   crumb: [],
@@ -12,9 +12,9 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   html: `
 <div class="posts">
   <a class="post" href="#/blog/cuanto-cuesta-automatizar-proceso-ia">
-    <span class="k">Precios · 19 sep 2026</span>
-    <h3>Cuánto cuesta automatizar un proceso con IA en España</h3>
-    <p>Precios públicos reales de siete agencias españolas, tarifas de freelance en Malt y en qué tramo compite cada uno.</p>
+    <span class="k">Presupuesto · 19 sep 2026</span>
+    <h3>Cuánto cuesta automatizar un proceso con IA: de qué depende</h3>
+    <p>Los cinco factores que mueven un presupuesto y cómo pedirlo para poder comparar.</p>
   </a>
   <a class="post" href="#/blog/ai-act-articulo-50-pymes">
     <span class="k">Normativa · 12 sep 2026</span>
@@ -46,38 +46,18 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 },
 
 'blog/cuanto-cuesta-automatizar-proceso-ia': {
-  t: 'Cuánto cuesta automatizar un proceso con IA en España (2026)',
-  d: 'Precios reales publicados por agencias españolas en 2026: de 250 € un workflow básico a 40.000 € una implantación completa. Con las cifras y sus fuentes.',
-  h1: 'Cuánto cuesta automatizar un proceso con IA en España',
-  sub: 'Precios publicados, no estimaciones. Septiembre de 2026.',
+  t: 'Cuánto cuesta automatizar un proceso con IA',
+  d: 'El coste de automatizar un proceso con IA depende de cinco factores. Qué mueve un presupuesto, qué debe incluir una propuesta y cómo pedirla.',
+  h1: 'Cuánto cuesta automatizar un proceso con IA: de qué depende',
+  sub: 'Los cinco factores que mueven un presupuesto y cómo pedirlo.',
   crumb: [['Blog', 'blog']],
   date: '19 de septiembre de 2026',
   type: 'article',
   rel: ['comparativas/agencia-vs-equipo-interno', 'servicios/auditoria-ia'],
   html: `
-<p class="lead">En septiembre de 2026, automatizar un proceso administrativo en una pyme española cuesta entre 250 € (un flujo de dos o tres pasos) y 12.000 € (back-office documental completo con IA). El mantenimiento va de 90 a 500 € al mes. Estas cifras están publicadas por las propias agencias, no estimadas.</p>
+<p class="lead">El coste de automatizar un proceso con IA depende de cinco factores, y ninguno es el modelo de IA. Dos proyectos que por fuera parecen iguales pueden separarse mucho según los sistemas que haya que tocar, el estado de los datos y quién vaya a mantenerlo después. Esta guía explica qué mueve un presupuesto y cómo pedirlo para poder comparar.</p>
 
-<h2>Lo que publican las agencias españolas</h2>
-<table class="tbl">
-<thead><tr><th>Concepto</th><th>Rango publicado</th></tr></thead>
-<tbody>
-<tr><td>Workflow básico (1 proceso, 2-3 apps)</td><td>250 - 900 €</td></tr>
-<tr><td>Sistema multi-flujo con lógica y registro</td><td>990 - 3.900 €</td></tr>
-<tr><td>Chatbot o agente conversacional</td><td>1.900 - 6.000 €</td></tr>
-<tr><td>Agente de voz</td><td>desde 2.500 € + 0,30 €/min</td></tr>
-<tr><td>Back-office con IA (OCR, generación documental)</td><td>5.000 - 12.000 €</td></tr>
-<tr><td>Plataforma a medida</td><td>desde 9.000 €</td></tr>
-<tr><td>Mantenimiento mensual</td><td>90 - 500 €</td></tr>
-</tbody></table>
-<p class="note">Cifras publicadas por Varkia, RoviDev, Rakaty, SANCANTIA, NeuroFluxIA, AizuaLabs y Ciberfobia en sus propias webs. Solo siete de las quince agencias españolas que revisamos publican tarifas.</p>
-
-<h2>El dato que cambia la lectura</h2>
-<p>En Malt España hay más de 320 perfiles con etiqueta n8n, con tarifas reales entre 100 y 1.500 € al día y la mayoría entre 280 y 600. Un freelance senior a 450 €/día entrega en tres días lo mismo que una micro-agencia factura a 1.350 €. <b>En el tramo bajo, la agencia no tiene ventaja de precio.</b> Su única defensa es continuidad, SLA, responsabilidad contractual y cobertura cuando la persona se pone enferma.</p>
-
-<h2>Y el que lo complica</h2>
-<p>Según la encuesta de IONOS a unos 514 decisores de pyme española, el 35 % invertirá en IA en 2026 (frente al 22 % en 2025), pero el 37 % declara que gastaría entre 21 y 100 € al mes y solo el 8 % más de 200 €. Esa es la distancia entre lo que la pyme dice que quiere y lo que puede pagar mensualmente — y explica por qué han aparecido productos SaaS empaquetados a 149-349 € al mes.</p>
-
-<h2>Qué determina realmente el precio</h2>
+<h2>Los cinco factores que mueven un presupuesto</h2>
 <ol class="steps-n">
   <li><b>Cuántos sistemas hay que tocar.</b> Dos apps con API buena es un proyecto; un ERP local sin API es otro.</li>
   <li><b>El estado de tus datos.</b> Duplicados, formatos inconsistentes y maestros sin mantener multiplican el esfuerzo. Es el factor más subestimado.</li>
@@ -85,6 +65,16 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <li><b>La criticidad.</b> Un flujo que si falla retrasa un correo no se construye igual que uno que si falla descuadra la contabilidad.</li>
   <li><b>Quién lo mantiene después.</b> Un flujo que va a tocar alguien no técnico se diseña distinto, y cuesta más.</li>
 </ol>
+
+<h2>Qué debe incluir una propuesta</h2>
+<ul class="tick">
+  <li>El alcance por escrito: qué entra y qué queda fuera</li>
+  <li>Las fases y sus plazos</li>
+  <li>Qué pasa con las excepciones y los errores</li>
+  <li>La operación y el mantenimiento, separados de la construcción</li>
+  <li>A nombre de quién quedan las cuentas, el código y la documentación</li>
+  <li>Dónde se alojan los datos</li>
+</ul>
 
 <h2>Cómo pedir presupuesto sin perder el tiempo</h2>
 <ul class="tick">
@@ -95,7 +85,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <li>Pide ver un sistema suyo en producción, no una demo</li>
 </ul>
 
-<div class="callout">¿Quieres saber cuánto costaría en tu caso? <a href="#/contacto">Cuéntanos tu proceso</a> y te enviamos un presupuesto cerrado.</div>
+<div class="callout">¿Quieres saber cómo quedaría en tu caso? <a href="#/contacto">Cuéntanos tu proyecto</a> y te enviamos una propuesta con alcance y plazos.</div>
 `
 },
 

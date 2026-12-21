@@ -1,36 +1,29 @@
-<title>Calibra — Agencia de IA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-
+<title>Calibra — Inteligencia artificial a medida para empresas</title>
 <style>
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/michroma-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}
+
 :root{
-  color-scheme: dark;
-  --bg:#05060B; --panel:rgba(255,255,255,.028); --panel-2:rgba(255,255,255,.05);
-  --line:rgba(255,255,255,.085); --line-2:rgba(255,255,255,.16);
-  --ink:#F1F3FA; --ink-2:#AEB4CC; --muted:#757D9B;
-  --iris:#7C5CFF; --cyan:#25D8EE; --lime:#8CF56B;
-  --grad:linear-gradient(100deg,#8B6BFF 0%,#5C8CFF 42%,#25D8EE 100%);
-  --grad-soft:linear-gradient(100deg,rgba(139,107,255,.22),rgba(37,216,238,.18));
-  --display:'Sora','Trebuchet MS',system-ui,sans-serif;
-  --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme: light;
+  /* Papel: el cuerpo de la web. La tinta (cabecera, portada, pie) redefine estos mismos nombres al final de la hoja. */
+  --bg:#F2F3F7; --panel:#FFFFFF; --panel-2:#ECEEF3;
+  --line:#E1E4EB; --line-2:#C9CEDA;
+  --ink:#05060B; --ink-2:#3C4356; --muted:#667085;
+  --accent:#5A3FD6; --accent-tint:#ECE8FF; --on-accent:#FFFFFF; /* violeta de Calibra, oscurecido para que se lea sobre papel */
+  --iris:var(--accent); --cyan:var(--accent); --lime:#1E9E5A;
+  --grad:var(--accent); --grad-soft:var(--accent-tint);
+  --btn-bg:var(--ink); --btn-fg:#FFFFFF;
+  --display:'Geist','Helvetica Neue',Arial,sans-serif;
+  --body:'Geist','Helvetica Neue',Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --maxw:1180px; --gutter:clamp(18px,4.2vw,44px); --r:18px;
+  --maxw:1180px; --gutter:clamp(18px,4.2vw,44px); --r:14px;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 [hidden]{display:none !important} /* .btn fija display y anulaba el atributo hidden */
 body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased}
-body::before{
-  content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
-  background:radial-gradient(760px 500px at 12% -6%, rgba(124,92,255,.30), transparent 62%),
-             radial-gradient(680px 460px at 92% 4%, rgba(37,216,238,.17), transparent 60%),
-             radial-gradient(900px 700px at 50% 108%, rgba(124,92,255,.14), transparent 65%);
-}
-body::after{
-  content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.35; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");
-}
+
 main,header,footer{position:relative; z-index:1}
 h1,h2,h3{font-family:var(--display); font-weight:700; line-height:1.06; letter-spacing:-.035em; text-wrap:balance; margin:0}
 p{margin:0}
@@ -95,7 +88,7 @@ main a:not(.card):not(.post):not(.btn):hover{text-decoration-color:var(--cyan)}
 .burger{display:none; appearance:none; border:1px solid var(--line-2); background:var(--panel); border-radius:10px; width:38px; height:38px; cursor:pointer; color:var(--ink); flex:none}
 .burger span{display:block; width:16px; height:1.6px; background:currentColor; margin:3px auto; border-radius:2px}
 @media (max-width:1060px){.burger{display:block}}
-@media (max-width:560px){.nav-cta{display:none}}
+@media (max-width:560px){.nav .nav-cta{display:none}}
 body.landing .menu,body.landing .burger,body.landing .lang,body.landing .nav-cta,body.landing .fgrid{display:none}
 body.landing .fbot{margin-top:0; padding-top:0; border-top:0}
 button.btn{font-family:inherit} /* los <button> no heredan la tipografía por defecto */
@@ -354,6 +347,174 @@ footer{border-top:1px solid var(--line); padding-block:44px 52px; background:rgb
 .build{margin-top:24px; padding:16px 18px; border-radius:13px; border:1px solid rgba(255,196,84,.3); background:rgba(255,196,84,.06); font-size:13.5px; color:var(--ink-2)}
 .build b{color:#FFC454}
 
+/* ===== Rediseño de diciembre de 2026: papel y tinta =====
+   Cuerpo claro, cabecera, portada y pie en tinta, un solo color de acento y sin degradados.
+   Las reglas de arriba que aquí se anulan son las del diseño oscuro anterior. */
+.nav,.hero,footer,.band,.drawer,.ckwrap,.totop{
+  --bg:#05060B; --panel:rgba(255,255,255,.045); --panel-2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.11); --line-2:rgba(255,255,255,.2);
+  --ink:#F3F5FA; --ink-2:#B7BDCE; --muted:#8990A6;
+  --accent:#A996FF; --accent-tint:rgba(139,107,255,.16); --on-accent:#05060B; --lime:#7BE39B;
+  --iris:var(--accent); --cyan:var(--accent); --grad:var(--accent); --grad-soft:var(--accent-tint);
+  --btn-bg:#8B6BFF; --btn-fg:#05060B;
+  color:var(--ink); color-scheme:dark;
+}
+::selection{background:var(--accent); color:var(--on-accent)}
+h1,h2,h3{font-weight:600; letter-spacing:-.03em; line-height:1.08}
+main a:not(.card):not(.post):not(.btn){text-decoration-color:currentColor}
+.grad{background:none; color:inherit}
+.lab{font-family:var(--body); font-size:13.5px; letter-spacing:0; text-transform:none; font-weight:600}
+.sec-head .lab,.band .lab{display:none}
+.console-head .lab{font-family:var(--mono); font-size:11px; font-weight:400}
+
+/* cabecera y pie */
+.nav{background:var(--bg); backdrop-filter:none}
+.logo,.brand:hover .logo{filter:none}
+.menu a.top.active::after{display:none}
+.mega{background:#11131F; border-radius:12px; box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.lang button[aria-pressed="true"]{background:var(--panel-2); color:var(--ink)}
+.skip{background:var(--ink); color:#fff}
+.totop{background:var(--bg); font-size:0}
+.totop::before{content:''; display:block; width:9px; height:9px; margin:4px auto 0; border-left:1.6px solid; border-top:1.6px solid; transform:rotate(45deg)}
+.totop:hover{border-color:var(--ink); color:var(--ink)}
+.drawer{background:var(--bg); backdrop-filter:none}
+footer{background:var(--bg); border-top:0}
+.fgrid h4,.drawer h4{font-family:var(--body); font-size:13.5px; letter-spacing:0; text-transform:none; font-weight:600; color:var(--ink)}
+.fgrid a:hover{color:var(--ink)}
+.ck-b:hover{border-color:var(--ink); background:var(--panel-2)}
+
+/* botones */
+.btn{border-radius:10px; transition:transform .16s cubic-bezier(.16,1,.3,1), background .2s, border-color .2s}
+.btn-pri,.btn-pri:hover{background:var(--btn-bg); color:var(--btn-fg); box-shadow:none}
+.btn-pri:hover{background:color-mix(in srgb,var(--btn-bg) 84%,var(--accent))}
+.btn-sec{background:transparent; border-color:var(--line-2)}
+.btn-sec:hover{background:transparent; border-color:var(--ink)}
+
+/* portada */
+.hero{background:var(--bg); padding-block:clamp(56px,7vw,104px) 0}
+.hero h1{font-size:clamp(40px,5.2vw,74px); font-weight:600; letter-spacing:-.035em; margin-block:0 22px}
+.hero-lead{font-size:clamp(17px,1.45vw,19.5px); max-width:44ch}
+.strip{gap:8px 24px; margin-top:36px}
+.strip span{padding:0; border:0; background:none; font-family:var(--body); font-size:14.5px; letter-spacing:0; text-transform:none}
+.strip i{box-shadow:none}
+.mq{margin-top:clamp(48px,6vw,80px); border-bottom:0}
+.mq span{font-family:var(--body); font-size:15px; letter-spacing:0; text-transform:none; font-weight:500}
+
+/* escena 3D de la portada (hero3d.js); sin WebGL se queda el isotipo plano */
+.scene3d{position:relative; aspect-ratio:1/1; width:100%; max-height:560px; justify-self:center}
+#hero3d{position:absolute; inset:0; width:100%; height:100%}
+.mark3d{position:absolute; inset:24%; width:52%; height:52%; transition:opacity .4s}
+.scene3d.on .mark3d{opacity:0}
+@media (max-width:960px){.scene3d{max-width:340px}}
+
+/* secciones */
+section{padding-block:clamp(64px,8vw,120px)}
+section.alt{background:var(--panel)}
+.sec-head{max-width:62ch; margin-bottom:clamp(32px,4vw,56px)}
+.sec-head h2{font-size:clamp(30px,4vw,50px); margin-block:0 16px}
+.sec-head p{font-size:18px; max-width:58ch}
+.after{margin-top:26px; color:var(--ink-2)}
+
+/* listas con filete en lugar de rejillas de tarjetas */
+.cards{grid-template-columns:1fr; gap:0; border-top:1px solid var(--line-2)}
+.card{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:6px 36px; align-items:baseline; padding:26px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none}
+.card:hover{background:none; transform:none; border-color:var(--line)}
+.card .k{display:none}
+.card h3{font-size:22px; margin:0; transition:color .2s}
+.card:hover h3,.post:hover h3,.steps4 a:hover h3,.facts a:hover h3{color:var(--accent)}
+.card p{font-size:16px; grid-column:2}
+@media (max-width:700px){.card{grid-template-columns:1fr} .card p{grid-column:1}}
+/* rejillas con columnas propias (landings): cada elemento apila título y texto */
+.cards[style]{gap:0 36px} .cards[style] .card{display:block} .cards[style] .card h3{margin-bottom:10px}
+.posts{gap:0; border-top:1px solid var(--line-2)}
+.post{padding:24px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none}
+.post:hover{background:none}
+.post h3{transition:color .2s}
+.post .k{font-family:var(--body); font-size:13.5px; letter-spacing:0; text-transform:none}
+
+/* pantallas de ejemplo */
+.shots{display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:22px; align-items:start}
+@media (max-width:900px){.shots{grid-template-columns:1fr}}
+.shot{margin:0}
+.shot.phone > div{max-width:320px; margin-inline:auto; border:8px solid #0C0F1D; border-radius:34px}
+.shot.win > div::before{content:''; display:block; height:30px; border-bottom:1px solid var(--line); background:radial-gradient(circle at 16px 15px,#C9CEDA 4px,transparent 5px),radial-gradient(circle at 32px 15px,#C9CEDA 4px,transparent 5px),radial-gradient(circle at 48px 15px,#C9CEDA 4px,transparent 5px) var(--panel)}
+.shot > div{border:1px solid var(--line-2); border-radius:14px; background:var(--bg); overflow:hidden; box-shadow:0 1px 2px rgba(12,15,29,.05),0 18px 36px -22px rgba(12,15,29,.25)}
+.shot figcaption{margin-top:12px; font-size:13.5px; color:var(--muted)}
+.who{font-size:13px; font-weight:600; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel)}
+.chat{display:flex; flex-direction:column; gap:8px; padding-bottom:16px; font-size:14px}
+.msg{max-width:84%; margin-inline:14px; padding:9px 12px; border-radius:12px; line-height:1.42}
+.msg.in{align-self:flex-start; background:var(--panel); border:1px solid var(--line)}
+.msg.out{align-self:flex-end; background:var(--accent); color:var(--on-accent)}
+.msg.file{font-family:var(--mono); font-size:12px}
+.ui table{width:100%; border-collapse:collapse; font-size:14px}
+.ui td{padding:10px 16px; border-bottom:1px solid var(--line)}
+.ui td:last-child{text-align:right; font-weight:600; font-variant-numeric:tabular-nums}
+.ui ul{list-style:none; margin:0; padding:0; font-size:14px}
+.ui li{padding:11px 16px; border-bottom:1px solid var(--line)}
+.ui li:last-child{border-bottom:0}
+.ui li b{display:block; font-weight:600}
+.ui li span{color:var(--muted); font-size:13px}
+
+/* fases, ficha de proyecto y compromisos */
+.steps4{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--ink)}
+.steps4 a{display:block; padding:22px 28px 0 0}
+.steps4 small{font-size:13.5px; color:var(--muted)}
+.steps4 h3{font-size:22px; margin:8px 0 10px; transition:color .2s}
+.steps4 p{font-size:15.5px; color:var(--ink-2)}
+@media (max-width:900px){.steps4{grid-template-columns:1fr 1fr; row-gap:14px}}
+@media (max-width:560px){.steps4{grid-template-columns:1fr}}
+.feature{display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); align-items:start}
+@media (max-width:860px){.feature{grid-template-columns:1fr}}
+.feature h2{font-size:clamp(30px,4vw,50px); margin-bottom:18px}
+.feature p{font-size:18px; color:var(--ink-2); margin-bottom:26px; max-width:46ch}
+.sheet{margin:0; border-top:1px solid var(--ink)}
+.sheet div{display:grid; grid-template-columns:150px 1fr; gap:16px; padding:16px 0; border-bottom:1px solid var(--line)}
+.sheet dt{color:var(--muted); font-size:14.5px} .sheet dd{margin:0; font-weight:500}
+.facts{display:grid; grid-template-columns:1fr 1fr; gap:40px clamp(28px,5vw,72px)}
+@media (max-width:700px){.facts{grid-template-columns:1fr}}
+.facts a{display:block}
+.facts h3{font-size:22px; margin-bottom:8px; transition:color .2s}
+.facts p{color:var(--ink-2); max-width:44ch}
+
+/* páginas interiores */
+.crumb,.page-head .date{font-family:var(--body); font-size:13.5px; letter-spacing:0; text-transform:none}
+.crumb a:hover{color:var(--ink)}
+/* mismo titular que la portada: Michroma, que es ancha y pide menos cuerpo */
+.page-head h1{font-family:'Michroma',Arial,sans-serif; font-weight:400; letter-spacing:-.02em; line-height:1.18; font-size:clamp(24px,3.1vw,40px)}
+.body{max-width:70ch}
+.body p.lead{border-left:0; padding-left:0; font-size:20px; line-height:1.5}
+.body ul.tick li::before{width:6px; height:6px; top:11px; border-radius:50%}
+.body ol.steps-n li::before{content:counter(s); font-family:var(--body); font-size:13px; font-weight:600; color:var(--ink); border:0; background:var(--panel-2); border-radius:50%; width:26px; height:26px; padding:0; display:grid; place-items:center}
+.body table.tbl thead th{font-family:var(--body); font-size:13.5px; letter-spacing:0; text-transform:none; font-weight:600; color:var(--ink)}
+.body table.tbl tbody tr:hover{background:var(--panel)}
+.callout{background:var(--panel); border-color:var(--line); border-radius:12px}
+.faq summary::after{color:var(--ink)}
+.rel-grid a{border-radius:10px} .rel-grid a:hover{border-color:var(--ink)}
+.band{background:var(--bg); border:0; border-radius:20px; text-align:left; padding:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3.8vw,46px); margin-top:0 !important}
+.band p{margin:0 0 26px}
+.band .hero-cta{justify-content:flex-start}
+.pill{font-family:var(--body); font-size:13.5px; letter-spacing:0; text-transform:none; background:none}
+.pill .led{box-shadow:none; animation:none}
+
+/* calculadora y formularios */
+.glass{background:var(--panel); backdrop-filter:none; border-color:var(--line-2); box-shadow:0 1px 2px rgba(12,15,29,.05),0 18px 36px -22px rgba(12,15,29,.2)}
+.glass::before{display:none}
+.roi-out{background:var(--panel-2)}
+.big{background:none; color:var(--ink); font-weight:600; letter-spacing:-.04em}
+.field .fv{color:var(--ink)}
+.outrow b{font-family:var(--body); font-weight:600}
+input[type=range]{background:linear-gradient(90deg,var(--ink) var(--p,50%), var(--line-2) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{background:var(--ink); box-shadow:0 0 0 4px var(--panel)}
+input[type=range]::-moz-range-thumb{background:var(--ink); box-shadow:0 0 0 4px var(--panel)}
+.form label{font-family:var(--body); font-size:14px; letter-spacing:0; text-transform:none; font-weight:500; color:var(--ink-2)}
+.form input,.form select,.form textarea{background:var(--panel); border-radius:10px}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--accent); background:var(--panel)}
+.form select option{background:Canvas; color:CanvasText}
+.result{border-color:var(--line-2)}
+.result .bar{background:var(--panel-2)}
+.result pre{background:var(--panel)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
 </style>
 
@@ -367,13 +528,15 @@ footer{border-top:1px solid var(--line); padding-block:44px 52px; background:rgb
     <a class="brand" href="#/" aria-label="calibra — inicio"><svg class="logo" viewBox="0 0 1274.26 264"><use href="#logo-lockup"/></svg></a>
     <nav class="menu" id="menu">
       <div>
-        <button class="top" data-menu="m1" aria-expanded="false">Servicios</button>
+        <button class="top" data-menu="m1" aria-expanded="false">Soluciones</button>
         <div class="mega" id="m1">
-          <a href="#/servicios/auditoria-ia"><b>Auditoría de automatización</b><span>8 días laborables, precio cerrado</span></a>
-          <a href="#/servicios/automatizacion-procesos"><b>Automatización de procesos</b><span>Los saltos manuales entre sistemas</span></a>
+          <a href="#/servicios/agentes-ia"><b>Asistentes y agentes de IA</b><span>WhatsApp, web, correo y teléfono</span></a>
+          <a href="#/servicios/automatizacion-procesos"><b>Automatización de procesos</b><span>Tus sistemas, conectados entre sí</span></a>
           <a href="#/servicios/documentos-facturas"><b>Documentos y facturación</b><span>Facturas, albaranes, contratos</span></a>
-          <a href="#/servicios/agentes-ia"><b>Chatbots y agentes de IA</b><span>Web, WhatsApp y teléfono</span></a>
           <a href="#/servicios/integracion-erp-crm"><b>Integración con ERP y CRM</b><span>Sage, A3, Holded, Odoo, Dynamics</span></a>
+          <a href="#/servicios/software-a-medida"><b>Software a medida con IA</b><span>CRM, paneles y herramientas internas</span></a>
+          <a href="#/campus-academias"><b>Campus online</b><span>Academias y centros de formación</span></a>
+          <a href="#/servicios/formacion-ia"><b>Formación en IA para equipos</b><span>Práctica y bonificable</span></a>
         </div>
       </div>
       <div>
@@ -383,62 +546,56 @@ footer{border-top:1px solid var(--line); padding-block:44px 52px; background:rgb
           <a href="#/sectores/seguros"><b>Seguros y correduría</b><span>Pólizas, vencimientos, siniestros</span></a>
           <a href="#/sectores/industria"><b>Industria y fabricación</b><span>Pedidos, albaranes, trazabilidad</span></a>
           <a href="#/sectores/clinicas"><b>Clínicas y laboratorios</b><span>Con las cautelas del dato de salud</span></a>
+          <a href="#/campus-academias"><b>Academias y centros de formación</b><span>Campus online, altas y bajas, secretaría</span></a>
         </div>
       </div>
+      <div><a class="top" href="#/casos">Proyectos</a></div>
+      <div><a class="top" href="#/metodo">Cómo trabajamos</a></div>
       <div>
         <button class="top" data-menu="m3" aria-expanded="false">Recursos</button>
         <div class="mega" id="m3">
-          <a href="#/blog"><b>Blog</b><span>Precios reales, AI Act, flujos concretos</span></a>
+          <a href="#/blog"><b>Blog</b><span>AI Act, herramientas, flujos concretos</span></a>
           <a href="#/comparativas"><b>Comparativas</b><span>n8n vs Make, RPA vs IA, agencia vs interno</span></a>
           <a href="#/kit-digital"><b>Kit Digital y ayudas</b><span>Qué se financia y qué no</span></a>
           <a href="#/confianza/ai-act"><b>AI Act</b><span>Qué te obliga desde agosto de 2026</span></a>
           <a href="#/confianza/seguridad-y-datos"><b>Seguridad y datos</b><span>Dónde viven tus datos</span></a>
+          <a href="#/i-d"><b>I+D</b><span>Qué investigamos y por qué</span></a>
         </div>
       </div>
-      <div>
-        <button class="top" data-menu="m4" aria-expanded="false">I+D</button>
-        <div class="mega" id="m4">
-          <a href="#/i-d"><b>Líneas de investigación</b><span>Qué investigamos y por qué</span></a>
-          <a href="#/i-d/que-es-id"><b>Qué es I+D y qué no</b><span>Criterios de Frascati aplicados a la IA</span></a>
-          <a href="#/i-d/colabora"><b>Colabora</b><span>Universidades y centros tecnológicos</span></a>
-        </div>
-      </div>
-      <div><a class="top" href="#/metodo">Método</a></div>
-      <div><a class="top" href="#/casos">Casos</a></div>
     </nav>
     <div class="lang" role="group" aria-label="Idioma"><button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false">EN</button></div>
     <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
-    <a class="btn btn-pri nav-cta" href="#/contacto" data-i18n="nav.cta">Reservar auditoría</a>
+    <a class="btn btn-pri nav-cta" href="#/contacto" data-i18n="nav.cta">Cuéntanos tu proyecto</a>
   </div>
 </header>
 
 <div class="drawer" id="drawer">
   <button class="close" id="dclose" aria-label="Cerrar">×</button>
   <div style="max-width:520px; margin:0 auto">
-    <h4>Servicios</h4>
-    <a href="#/servicios/auditoria-ia">Auditoría de automatización</a>
+    <h4>Soluciones</h4>
+    <a href="#/servicios/agentes-ia">Asistentes y agentes de IA</a>
     <a href="#/servicios/automatizacion-procesos">Automatización de procesos</a>
     <a href="#/servicios/documentos-facturas">Documentos y facturación</a>
-    <a href="#/servicios/agentes-ia">Chatbots y agentes de IA</a>
     <a href="#/servicios/integracion-erp-crm">Integración con ERP y CRM</a>
+    <a href="#/servicios/software-a-medida">Software a medida con IA</a>
+    <a href="#/campus-academias">Campus online</a>
+    <a href="#/servicios/formacion-ia">Formación en IA para equipos</a>
     <h4>Sectores</h4>
     <a href="#/sectores/asesorias-gestorias">Asesorías y gestorías</a>
     <a href="#/sectores/seguros">Seguros y correduría</a>
     <a href="#/sectores/industria">Industria y fabricación</a>
     <a href="#/sectores/clinicas">Clínicas y laboratorios</a>
+    <a href="#/campus-academias">Academias y centros de formación</a>
     <h4>Recursos</h4>
     <a href="#/blog">Blog</a>
     <a href="#/comparativas">Comparativas</a>
     <a href="#/kit-digital">Kit Digital y ayudas</a>
     <a href="#/confianza/ai-act">AI Act</a>
     <a href="#/confianza/seguridad-y-datos">Seguridad y datos</a>
-    <h4>I+D</h4>
-    <a href="#/i-d">Líneas de investigación</a>
-    <a href="#/i-d/que-es-id">Qué es I+D y qué no</a>
-    <a href="#/i-d/colabora">Colabora</a>
+    <a href="#/i-d">I+D</a>
     <h4>Empresa</h4>
-    <a href="#/metodo">Método</a>
-    <a href="#/casos">Casos</a>
+    <a href="#/casos">Proyectos</a>
+    <a href="#/metodo">Cómo trabajamos</a>
     <a href="#/contacto">Contacto</a>
   </div>
 </div>
@@ -450,15 +607,18 @@ footer{border-top:1px solid var(--line); padding-block:44px 52px; background:rgb
     <div class="fgrid">
       <div>
         <svg class="logo logo-f" viewBox="0 0 1274.26 264" style="margin-bottom:14px"><use href="#logo-lockup"/></svg>
-        <p data-i18n="foot.who">Agencia de inteligencia artificial: chatbots, agentes de IA y automatización de procesos. Madrid, trabajando en remoto para toda España y la UE.</p><p style="margin-top:10px"><a href="mailto:info@calibraautomation.com" style="color:var(--cyan)">info@calibraautomation.com</a></p>
+        <p data-i18n="foot.who">Desarrollo de inteligencia artificial a medida para empresas: asistentes y agentes de IA, automatización de procesos y software a medida. Salamanca, trabajando en remoto para toda España y la UE.</p><p style="margin-top:10px"><a href="mailto:info@calibraautomation.com" style="color:var(--cyan)">info@calibraautomation.com</a></p>
       </div>
       <div>
-        <h4>Servicios</h4>
-        <a href="#/servicios/auditoria-ia">Auditoría</a>
+        <h4>Soluciones</h4>
+        <a href="#/servicios/agentes-ia">Asistentes y agentes de IA</a>
         <a href="#/servicios/automatizacion-procesos">Automatización de procesos</a>
         <a href="#/servicios/documentos-facturas">Documentos y facturación</a>
-        <a href="#/servicios/agentes-ia">Chatbots y agentes de IA</a>
         <a href="#/servicios/integracion-erp-crm">Integración ERP y CRM</a>
+        <a href="#/servicios/software-a-medida">Software a medida con IA</a>
+        <a href="#/campus-academias">Campus online</a>
+        <a href="#/servicios/formacion-ia">Formación en IA</a>
+        <a href="#/servicios/auditoria-ia">Análisis inicial</a>
       </div>
       <div>
         <h4>Sectores</h4>
@@ -466,6 +626,7 @@ footer{border-top:1px solid var(--line); padding-block:44px 52px; background:rgb
         <a href="#/sectores/seguros">Seguros</a>
         <a href="#/sectores/industria">Industria</a>
         <a href="#/sectores/clinicas">Clínicas y laboratorios</a>
+    <a href="#/campus-academias">Academias y centros de formación</a>
       </div>
       <div>
         <h4>Recursos</h4>
@@ -509,7 +670,7 @@ function linkify(h){
 var app=document.getElementById('app');
 var lang='es'; try{var s=localStorage.getItem('calibra-lang'); if(s==='en'||s==='es')lang=s;}catch(e){}
 
-var FORM = window.FRAG.FORM, HOME = window.HOME;
+var FORM = window.FRAG.FORM;
 
 /* ---------- widgets ---------- */
 function initGlass(){
@@ -539,34 +700,6 @@ function initPipe(){
   paint(); pipeTimer=setInterval(function(){i=i>=5?0:i+1;paint();},1300);
 }
 
-var fieldRaf=null;
-function initField(){
-  var cv=document.getElementById('field'); if(!cv) return;
-  var ctx=cv.getContext('2d'), pts=[], w=0,h=0, dpr=Math.min(devicePixelRatio||1,2), mouse={x:-9999,y:-9999};
-  function resize(){
-    var r=cv.getBoundingClientRect(); w=r.width; h=r.height;
-    cv.width=Math.floor(w*dpr); cv.height=Math.floor(h*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.max(26,Math.min(64,Math.round(w*h/17000))); pts=[];
-    for(var i=0;i<n;i++) pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24,r:Math.random()*1.6+.7});
-  }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    for(var i=0;i<pts.length;i++){var p=pts[i];
-      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<132){ctx.strokeStyle='rgba(146,124,255,'+((1-d/132)*.3).toFixed(3)+')';ctx.lineWidth=1;
-          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
-      var mx=p.x-mouse.x,my=p.y-mouse.y,lit=Math.sqrt(mx*mx+my*my)<150;
-      ctx.fillStyle=lit?'rgba(37,216,238,.95)':'rgba(178,162,255,.62)';
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(lit?1.7:1),0,Math.PI*2);ctx.fill();}
-  }
-  function step(){for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1;} draw(); fieldRaf=requestAnimationFrame(step);}
-  if(fieldRaf){cancelAnimationFrame(fieldRaf);fieldRaf=null;}
-  resize(); draw(); if(!reduce) fieldRaf=requestAnimationFrame(step);
-  window.onresize=function(){resize();draw();};
-  window.onmousemove=function(ev){var r=cv.getBoundingClientRect(); mouse.x=ev.clientX-r.left; mouse.y=ev.clientY-r.top;};
-}
-
 function initMq(){
   var mqt=document.getElementById('mqt'); if(!mqt) return;
   var S=['n8n','Make','Sage','A3 Wolters Kluwer','Holded','Odoo','Dynamics 365','HubSpot','WhatsApp Business API',
@@ -578,22 +711,19 @@ function nf(n,u){var s=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).
 function eur(n){return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(n));}
 
 function initRoi(){
-  var ids=['people','hours','cost','auto','inv'], r={};
+  var ids=['people','hours','auto'], r={};
   for(var k=0;k<ids.length;k++){r[ids[k]]=document.getElementById('r-'+ids[k]); if(!r[ids[k]])return;}
   function calc(){
     ids.forEach(function(k){var e=r[k]; e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%');});
-    var pe=+r.people.value, ho=+r.hours.value, co=+r.cost.value, au=+r.auto.value, inv=+r.inv.value;
+    var pe=+r.people.value, ho=+r.hours.value, au=+r.auto.value;
     document.getElementById('v-people').textContent=nf(pe);
     document.getElementById('v-hours').textContent=nf(ho,'h');
-    document.getElementById('v-cost').textContent=eur(co);
     document.getElementById('v-auto').textContent=au+' %';
-    document.getElementById('v-inv').textContent=eur(inv);
-    var hrs=pe*ho*46*(au/100), save=hrs*co, net=save-inv, m=save>0?inv/(save/12):0;
-    document.getElementById('o-save').textContent=eur(save);
+    var hrs=pe*ho*46*(au/100);
     document.getElementById('o-hours').textContent=nf(hrs,'h');
     document.getElementById('o-days').textContent=nf(hrs/8,'jornadas');
-    document.getElementById('o-net').textContent=eur(net);
-    document.getElementById('o-pay').textContent=(m>0&&m<120)?nf(Math.max(m,1),'meses'):'—';
+    document.getElementById('o-week').textContent=nf(hrs/46,'h');
+    document.getElementById('o-fte').textContent=(hrs/1840).toFixed(1).replace('.',','); /* 46 semanas × 40 h */
   }
   ids.forEach(function(k){r[k].oninput=calc;});
   calc();
@@ -693,8 +823,8 @@ function initForm(){
       '\nTamaño: '+g('f-size').options[g('f-size').selectedIndex].text+
       '\nÁrea: '+g('f-what').options[g('f-what').selectedIndex].text+
       '\n\nProceso:\n'+(g('f-msg').value.trim()||'—')+'\n\n— Enviado desde la web de Calibra';
-    g('out').textContent='Solicitud de diagnóstico\n\n'+body;
-    g('mailto').href='mailto:info@calibraautomation.com?subject='+encodeURIComponent('Solicitud de diagnóstico')+'&body='+encodeURIComponent(body);
+    g('out').textContent='Solicitud de proyecto\n\n'+body;
+    g('mailto').href='mailto:info@calibraautomation.com?subject='+encodeURIComponent('Solicitud de proyecto')+'&body='+encodeURIComponent(body);
     g('mailto').hidden=true;
     g('copy').hidden=true;
     g('out').hidden=true;
@@ -703,7 +833,7 @@ function initForm(){
     if(btn){btn.disabled=true; btn.textContent='Enviando…';}
 
     var fd=new FormData(f);
-    fd.append('subject','Solicitud de diagnóstico — '+name);
+    fd.append('subject','Solicitud de proyecto — '+name);
     fd.append('from_name',name);
     fd.append('replyto',mail);
     fd.append('message',body);
@@ -752,9 +882,10 @@ function setSeo(route,p){
   if(!canon){canon=document.createElement('link'); canon.rel='canonical'; document.head.appendChild(canon);}
   canon.href='https://calibra.example/'+(route==='home'?'':route+'/');
 
+  if(STATIC) return; /* el HTML generado ya lleva sus datos estructurados */
   var old=document.getElementById('ld-route'); if(old) old.remove();
   var g=[{"@type":"Organization","@id":"https://calibra.example/#org","name":"Calibra",
-          "url":"https://calibra.example/","sameAs":["https://www.linkedin.com/in/nuria-jimenez-nieto/"]}];
+          "url":"https://calibra.example/"}];
   if(p.type==='article'){
     g.push({"@type":"Article","headline":p.h1,"description":p.d,"datePublished":"2026-09-19",
             "dateModified":"2026-09-19","publisher":{"@id":"https://calibra.example/#org"},
@@ -782,10 +913,10 @@ function relBlock(list){
 }
 function ctaBand(){
   return '<div class="band"><span class="lab">Siguiente paso</span>' +
-    '<h2 style="margin-top:12px">¿Hablamos de tu proceso?</h2>' +
-    '<p>Diagnóstico exprés en tres días laborables. Respondemos el mismo día.</p>' +
-    '<div class="hero-cta"><a class="btn btn-pri" href="#/contacto">Escríbenos</a>' +
-    '<a class="btn btn-sec" href="#/servicios">Ver servicios</a></div></div>';
+    '<h2 style="margin-top:12px">¿Hablamos de tu proyecto?</h2>' +
+    '<p>Cuéntanos qué necesitas y te respondemos el mismo día laborable.</p>' +
+    '<div class="hero-cta"><a class="btn btn-pri" href="#/contacto">Cuéntanos tu proyecto</a>' +
+    '<a class="btn btn-sec" href="#/servicios">Ver soluciones</a></div></div>';
 }
 
 /* Ruta desde el hash (modo SPA) o desde la URL real (modo estático generado
@@ -800,20 +931,12 @@ function render(){
   var route=getRoute();
   if(route==='') route='home';
   closeMenus();
-  if(fieldRaf){cancelAnimationFrame(fieldRaf); fieldRaf=null;}
   if(pipeTimer){clearInterval(pipeTimer); pipeTimer=null;}
   window.onresize=null; window.onmousemove=null;
   var landing=!!(P[route]&&P[route].landing);
   document.body.classList.toggle('landing',landing);
 
-  if(route==='home'){
-    app.innerHTML=linkify(HOME);
-    setSeo('home',{t:'Automatización de procesos con IA para empresas',
-      d:'Automatizamos el trabajo repetitivo de tu empresa con trazabilidad, SLA y datos en la UE. Diagnóstico exprés en tres días, piloto en 10 días laborables.',
-      h1:'Calibra', crumb:[]});
-    initField(); initPipe(); initMq(); initRoi(); initForm(); initGlass();
-    markActive('home'); window.scrollTo(0,0); onScroll(); return;
-  }
+  if(route==='home'){ location.replace(STATIC?'/':'home.html'); return; } // la portada es home.html
 
   var p=P[route];
   if(!p){
@@ -831,7 +954,7 @@ function render(){
 
   app.innerHTML=linkify('<section class="page"><div class="wrap">'+(landing?'':crumb)+notice+
     '<div class="page-head"><h1>'+p.h1+'</h1>'+(p.sub?'<p class="sub">'+p.sub+'</p>':'')+
-    (p.date?'<p class="date">Publicado el '+p.date+' · revisado el 19 de septiembre de 2026</p>':'')+'</div>'+
+    (p.date?'<p class="date">Publicado el '+p.date+' · revisado el 21 de diciembre de 2026 · Equipo de Calibra</p>':'')+'</div>'+
     '<div class="body">'+body+'</div>'+(landing?'':relBlock(p.rel)+ctaBand())+'</div></section>');
 
   setSeo(route,p);
@@ -886,7 +1009,7 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true});
 totop.onclick=function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
 
-var NAVMAP={'m1':'servicios','m2':'sectores','m3':['blog','comparativas','kit-digital','confianza'],'m4':'i-d'};
+var NAVMAP={'m1':['servicios','campus-academias'],'m2':'sectores','m3':['blog','comparativas','kit-digital','confianza','i-d']};
 function markActive(route){
   document.querySelectorAll('.menu .top').forEach(function(b){b.classList.remove('active');});
   document.querySelectorAll('.menu a.top').forEach(function(a){
