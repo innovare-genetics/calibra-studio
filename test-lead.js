@@ -63,7 +63,7 @@ const academia = [
   { id: 'l-alumnos', label: 'Alumnos activos, aproximadamente', value: '300', required: true, type: 'number' },
   { id: 'l-profes', label: 'Profesores', value: '30', type: 'number' },
   { id: 'l-altas', label: 'Quién da de alta a los alumnos hoy', value: 'Secretaría, a mano', required: true },
-  { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Para los grupos de febrero', required: true },
+  { id: 'l-when', label: 'Cuándo lo quieres funcionando', value: 'Cuanto antes', required: true },
   { id: 'l-presu', label: 'Inversión inicial prevista para el campus', value: 'Entre 1.000 y 3.000 €', required: true },
   { id: 'l-soft', label: '¿Tenéis ya plataforma? ¿Cuál?', value: '' }
 ];
@@ -71,7 +71,7 @@ const attrsAcad = { 'data-asunto': 'Academia', 'data-origen': 'la landing de aca
 
 let r = run(academia, {}, attrsAcad);
 assert.ok(r.posted, 'academias: no ha enviado con todos los campos');
-assert.strictEqual(r.sent.subject, 'Academia — Academia Sol — Para los grupos de febrero');
+assert.strictEqual(r.sent.subject, 'Academia — Academia Sol — Cuanto antes');
 assert.match(r.sent.message, /Quién da de alta a los alumnos hoy: Secretaría, a mano/);
 assert.match(r.sent.message, /Alumnos activos, aproximadamente: 300/);
 assert.match(r.sent.message, /Inversión inicial prevista para el campus: Entre 1\.000 y 3\.000 €/);
@@ -96,7 +96,7 @@ assert.strictEqual(r.flujo.o.mode, 'no-cors');
 const q = new URLSearchParams(r.flujo.o.body.toString());
 assert.deepStrictEqual(
   ['nombre', 'academia', 'telefono', 'correo', 'alumnos', 'profesores', 'altas', 'cuando', 'inversion', 'plataforma', 'anuncio'].map(k => q.get(k)),
-  ['Ana', 'Academia Sol', '656905649', 'ana@sol.es', '300', '30', 'Secretaría, a mano', 'Para los grupos de febrero', 'Entre 1.000 y 3.000 €', '', 'v1-clases']);
+  ['Ana', 'Academia Sol', '656905649', 'ana@sol.es', '300', '30', 'Secretaría, a mano', 'Cuanto antes', 'Entre 1.000 y 3.000 €', '', 'v1-clases']);
 delete global.location;
 assert.strictEqual(run(academia, {}, attrsAcad).flujo, null, 'academias: sin data-flujo no debe llamar a Calibra');
 

@@ -269,7 +269,7 @@ P['campus-academias'] = {
   '<option>Ya va automático</option></select></div>' +
   '<div><label for="l-when">Cuándo lo quieres funcionando</label><select id="l-when" required>' +
   '<option value="">Elige una opción</option>' +
-  '<option>Para los grupos de febrero</option>' +
+  '<option>Cuanto antes</option>' +
   '<option>Antes de verano</option>' +
   '<option>Para septiembre</option>' +
   '<option>Todavía estoy comparando</option></select></div>' +
