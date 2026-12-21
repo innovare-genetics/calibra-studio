@@ -254,7 +254,7 @@ P['campus-academias'] = {
 
   '<h2 id="plan">El campus de tu academia o centro</h2>' +
   '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y el calendario.</p>' +
-  '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias" data-gracias="/gracias-academias/">' + W3F +
+  '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="Academia" data-origen="la landing de academias" data-gracias="/gracias-academias/" data-flujo="https://app.calibraautomation.com/api/v1/webhooks/zTVwYrNuyjkBFrlIZ1hio">' + W3F +
   '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
   '<div><label for="l-org">Academia o centro</label><input id="l-org" autocomplete="organization" required></div>' +
   '<div><label for="l-tel">Teléfono móvil</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
