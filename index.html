@@ -657,6 +657,15 @@ function initLead(){
     fd.append('from_name',val['l-name']||'');
     fd.append('replyto',val['l-mail']||'');
     fd.append('message',body);
+    /* Calibra puntua la solicitud y avisa. Va aparte del correo: si falla, el correo llega igual.
+       Formulario clasico y no-cors para que el navegador lo envie sin consulta previa. */
+    var flujo=f.getAttribute('data-flujo');
+    if(flujo){
+      var m={nombre:'l-name',academia:'l-org',telefono:'l-tel',correo:'l-mail',alumnos:'l-alumnos',profesores:'l-profes',altas:'l-altas',cuando:'l-when',inversion:'l-presu',plataforma:'l-soft'};
+      var p=new URLSearchParams(); for(var k in m) p.append(k,val[m[k]]||'');
+      p.append('anuncio',utm?decodeURIComponent(utm[1]):'');
+      try{fetch(flujo,{method:'POST',mode:'no-cors',keepalive:true,body:p}).catch(function(){});}catch(e){}
+    }
     function done(ok){
       var gr=ok&&f.getAttribute('data-gracias'); if(gr){location.href=gr;return;}
       g('l-msg').textContent=ok?'Recibido. Te llamamos el mismo d\u00eda laborable al tel\u00e9fono que nos has dejado.':'No hemos podido enviarlo. \u00c1brelo en tu correo y env\u00edanoslo desde ah\u00ed.';

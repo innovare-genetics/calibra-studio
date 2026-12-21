@@ -44,11 +44,14 @@ function run(campos, extras, attrs) {
   global.document = { getElementById: id => el[id] || null };
   global.reduce = false;
   global.FormData = class { constructor() {} append(k, v) { sent[k] = v; } };
-  let posted = false;
-  global.fetch = () => { posted = true; return Promise.resolve({ json: () => ({ success: true }) }); };
+  let posted = false, flujo = null;
+  global.fetch = (url, o) => {
+    if (!/web3forms/.test(url)) { flujo = { url, o }; return Promise.resolve({}); }
+    posted = true; return Promise.resolve({ json: () => ({ success: true }) });
+  };
   new Function(src + 'return initLead;')()();
   form.onsubmit({ preventDefault() {} });
-  return { el, sent, posted };
+  return { el, sent, posted, flujo };
 }
 
 /* ---------- landing de academias: sin calculadora ---------- */
@@ -83,6 +86,19 @@ global.location = { search: '?utm_source=meta&utm_content=03-garantia' };
 r = run(academia, {}, attrsAcad);
 assert.match(r.sent.message, /Enviado desde la landing de academias \u00b7 anuncio 03-garantia/);
 delete global.location;
+
+/* con data-flujo, la solicitud llega también a Calibra con los nombres que espera el flujo */
+global.location = { search: '?utm_content=v1-clases' };
+r = run(academia, {}, Object.assign({ 'data-flujo': 'https://calibra.test/hook' }, attrsAcad));
+assert.ok(r.posted && r.flujo, 'academias: con data-flujo no ha avisado a Calibra');
+assert.strictEqual(r.flujo.url, 'https://calibra.test/hook');
+assert.strictEqual(r.flujo.o.mode, 'no-cors');
+const q = new URLSearchParams(r.flujo.o.body.toString());
+assert.deepStrictEqual(
+  ['nombre', 'academia', 'telefono', 'correo', 'alumnos', 'profesores', 'altas', 'cuando', 'inversion', 'plataforma', 'anuncio'].map(k => q.get(k)),
+  ['Ana', 'Academia Sol', '656905649', 'ana@sol.es', '300', '30', 'Secretaría, a mano', 'Para los grupos de febrero', 'Entre 1.000 y 3.000 €', '', 'v1-clases']);
+delete global.location;
+assert.strictEqual(run(academia, {}, attrsAcad).flujo, null, 'academias: sin data-flujo no debe llamar a Calibra');
 
 /* obligatorios: ninguno se puede saltar */
 for (const falta of ['l-name', 'l-org', 'l-alumnos', 'l-altas', 'l-when']) {
