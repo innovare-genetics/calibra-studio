@@ -94,8 +94,8 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <td>12 meses desde el último contacto si no hay relación contractual</td>
 </tr>
 <tr>
-  <td><b>Solicitud de campus para academias</b></td>
-  <td>Nombre, academia, teléfono móvil, correo electrónico y las respuestas del formulario</td>
+  <td><b>Solicitud de campus para academias y centros de formación</b></td>
+  <td>Nombre, academia o centro, teléfono móvil, correo electrónico y las respuestas del formulario</td>
   <td>Llamarte y escribirte por WhatsApp para atender la solicitud, confirmar la llamada y enviarte la información previa a ella</td>
   <td>Aplicación de medidas precontractuales a petición del interesado (art. 6.1.b RGPD)</td>
   <td>12 meses desde el último contacto si no hay relación contractual</td>
