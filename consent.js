@@ -87,7 +87,7 @@ function loadAds(){
     window.fbq('init',META_PIXEL);
     window.fbq('track','PageView');
     /* shortcut: al recargar la página de gracias se cuenta otra solicitud; si molesta en los informes, deduplicar con un id de evento */
-    if(location.pathname.indexOf('/gracias-academias') === 0) window.fbq('track','Lead');
+    if(location.pathname.indexOf('/gracias-') === 0) window.fbq('track','Lead');
   }catch(e){}
 }
 

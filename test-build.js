@@ -18,10 +18,10 @@ for (const r of movidas) assert(fs.readFileSync(path.join(DIST, r, 'index.html')
 assert(fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').includes('(via|ref)='), 'la portada no reenvía los enlaces de socios a la plataforma');
 
 /* Regla de la web: sin precios propios ni auditoría de pago.
-   Importes en euros solo en las ayudas públicas del Kit Digital y en la pregunta de inversión del formulario de academias. */
-const CON_EUROS = ['kit-digital', 'campus-academias'];
+   Importes en euros solo en las ayudas públicas del Kit Digital y en la pregunta de inversión de los formularios de academias y del asistente. */
+const CON_EUROS = ['kit-digital', 'campus-academias', 'asistente-despachos'];
 const PROHIBIDO = /precio cerrado, 8 días|se cobra|cobráis|se descuenta|Reservar auditoría|Reservar diagnóstico|diagnóstico exprés/i;
-const FUNNEL = ['campus-academias', 'gracias-academias', 'calculadora-clinicas']; // landings de anuncios, con su propio texto
+const FUNNEL = ['campus-academias', 'gracias-academias', 'calculadora-clinicas', 'asistente-despachos', 'gracias-asistente', 'desarrollo-a-medida', 'gracias-desarrollo']; // landings de anuncios, con su propio texto
 
 for (const file of pages) {
   const route = path.relative(DIST, path.dirname(file)) || 'home';
@@ -49,7 +49,7 @@ for (const r of ['servicios/diseno-web', 'servicios/campus-online', 'sectores/ac
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8'), route = path.relative(DIST, path.dirname(file));
   assert(!/ilustrativ/i.test(html), route + ': una pantalla de ejemplo va rotulada como ilustrativa');
-  if (route && !/^(campus-academias|calculadora-clinicas|gracias-academias)$/.test(route)) assert(html.includes('class="ph') && html.includes('id="kit-css"'), route + ': no usa la plantilla nueva');
+  if (route && !FUNNEL.includes(route)) assert(html.includes('class="ph') && html.includes('id="kit-css"'), route + ': no usa la plantilla nueva');
   assert(!html.includes('{{VIZ:'), route + ': quedó una pantalla sin resolver');
 }
 
