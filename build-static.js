@@ -28,7 +28,7 @@ const OUT = path.join(SRC, 'dist');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* Fechas reales, no la del build: REVISADO se cambia a mano cuando se revisa el contenido. */
-const REVISADO = '2026-12-21';
+const REVISADO = '2026-12-22';
 /* Fecha de publicación de cada página (primer commit). Las páginas nuevas se apuntan aquí. */
 const PUBLICADO = {
   'campus-academias': '2026-12-02', 'calculadora-clinicas': '2026-11-23', 'gracias-academias': '2026-12-15',
@@ -62,7 +62,7 @@ const toMd = html => html
 const sandbox = { window: {}, document: { querySelectorAll: () => [], getElementById: () => null } };
 sandbox.window.PAGES = {};
 vm.createContext(sandbox);
-for (const f of ['pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js']) {
+for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js']) {
   vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), sandbox, { filename: f });
 }
 const PAGES = sandbox.window.PAGES;
@@ -198,6 +198,8 @@ function page(route, p, bodyHtml) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${seoHead(route, p)}
 ${head.slice(head.indexOf('<style>')).replace(/url\(fonts\//g, 'url(/fonts/')}
+<style id="kit-css">${sandbox.window.VIZ_CSS}</style>
+<script data-entrada>${sandbox.window.VIZ_HEAD}</script>
 </head>
 <body${p.landing ? ' class="landing"' : ''}>
 ${fixLinks(sprite + chrome)}
@@ -232,12 +234,10 @@ for (const route of routes) {
     p = PAGES[route];
     const notice = '';
     const body = (p.html || '').replace('{{FORM}}', '<div style="max-width:760px">' + FRAG.FORM + '</div>');
-    bodyHtml = fixLinks(
-      '<section class="page"><div class="wrap">' + (p.landing ? '' : crumbHtml(p)) + notice +
-      '<div class="page-head"><h1>' + p.h1 + '</h1>' + (p.sub ? '<p class="sub">' + p.sub + '</p>' : '') +
-      (p.date ? '<p class="date">Publicado el ' + p.date + ' · revisado el ' + fechaEs(REVISADO) + ' · Equipo de Calibra</p>' : '') +
-      '</div><div class="body">' + body + '</div>' + (p.landing ? '' : relHtml(p.rel) + ctaHtml()) + '</div></section>'
-    );
+    const fecha = p.date ? '<p class="date">Publicado el ' + p.date + ' · revisado el ' + fechaEs(REVISADO) + ' · Equipo de Calibra</p>' : '';
+    bodyHtml = fixLinks('<section class="page"><div class="wrap">' + notice + (p.landing
+      ? '<div class="page-head"><h1>' + p.h1 + '</h1>' + (p.sub ? '<p class="sub">' + p.sub + '</p>' : '') + fecha + '</div><div class="body">' + body + '</div>'
+      : sandbox.window.LAYOUT(p, { route, crumb: crumbHtml(p), date: fecha, body, base: '/' }) + relHtml(p.rel) + ctaHtml()) + '</div></section>');
   }
   const dir = route === 'home' ? OUT : path.join(OUT, route);
   fs.mkdirSync(dir, { recursive: true });
@@ -247,7 +247,7 @@ for (const route of routes) {
 }
 
 /* assets */
-for (const f of ['pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js', 'consent.js', 'llms.txt']) {
+for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js', 'consent.js', 'llms.txt']) {
   if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 }
 fs.cpSync(path.join(SRC, 'marca'), path.join(OUT, 'marca'), { recursive: true });

@@ -41,6 +41,15 @@ for (const file of pages) {
 }
 assert(/Content-Signal:/.test(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8')), 'robots.txt sin Content-Signal');
 assert(fs.readFileSync(path.join(DIST, 'aviso-legal', 'index.html'), 'utf8').includes('B32616872'), 'el aviso legal no lleva el NIF del titular');
+/* Páginas interiores: las tres páginas nuevas existen, todas llevan la cabecera nueva salvo las de anuncios, y ninguna pantalla de ejemplo va rotulada como ilustrativa. */
+for (const r of ['servicios/diseno-web', 'servicios/campus-online', 'sectores/academias']) assert(fs.existsSync(path.join(DIST, r, 'index.html')), 'falta la página ' + r);
+for (const file of pages) {
+  const html = fs.readFileSync(file, 'utf8'), route = path.relative(DIST, path.dirname(file));
+  assert(!/ilustrativ/i.test(html), route + ': una pantalla de ejemplo va rotulada como ilustrativa');
+  if (route && !/^(campus-academias|calculadora-clinicas|gracias-academias)$/.test(route)) assert(html.includes('class="ph') && html.includes('id="kit-css"'), route + ': no usa la plantilla nueva');
+  assert(!html.includes('{{VIZ:'), route + ': quedó una pantalla sin resolver');
+}
+
 /* Portada (home.html): robot 3D con su librería y su imagen, formulario conectado, datos del titular, sin restos de la plantilla ni plazos. */
 const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 assert(fs.existsSync(path.join(DIST, 'vendor', 'three.module.min.js')) && fs.existsSync(path.join(DIST, 'media', 'kolpu', 'robot-calibra.webp')), 'falta el robot de la portada o su librería');

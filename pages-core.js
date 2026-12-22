@@ -7,52 +7,39 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 
 'servicios': {
   t: 'Soluciones de inteligencia artificial a medida',
-  d: 'Asistentes y agentes de IA, automatización de procesos y documentos, software a medida, campus online y formación para equipos, con plazos comprometidos.',
+  d: 'Asistentes y agentes de IA, automatización de procesos y documentos, software a medida, diseño web, campus online y formación para equipos.',
   h1: 'Soluciones',
-  sub: 'Cinco líneas de trabajo. Todas empiezan por entender tu caso y terminan con un equipo que responde de que siga funcionando.',
+  sub: 'Seis líneas de trabajo. Todas empiezan por entender tu caso y terminan con un equipo que responde de que siga funcionando.',
   crumb: [],
   rel: ['metodo', 'casos'],
   html: `
 <p class="lead">Calibra diseña, construye y mantiene inteligencia artificial a medida para empresas: sistemas que atienden a tus clientes, mueven la información entre tus programas y le quitan a tu equipo el trabajo que repite cada día.</p>
-
-<h2>Las cinco líneas</h2>
 <div class="cards">
-  <a class="card" href="#/servicios/agentes-ia">
-    <span class="k">01</span><h3>Asistentes y agentes de IA</h3>
-    <p>Atienden por WhatsApp, web, correo y teléfono con los datos de tu empresa: responden, recogen la información y pasan el caso a una persona cuando toca.</p>
-  </a>
-  <a class="card" href="#/servicios/automatizacion-procesos">
-    <span class="k">02</span><h3>Automatización de procesos y documentos</h3>
-    <p>El pedido que llega por correo entra solo en el ERP. Las facturas se leen, se validan y se registran. Tus sistemas quedan conectados entre sí.</p>
-  </a>
-  <a class="card" href="#/servicios/software-a-medida">
-    <span class="k">03</span><h3>Software a medida con IA</h3>
-    <p>CRM, paneles y herramientas internas hechos para tu forma de trabajar, con la IA dentro desde el primer día.</p>
-  </a>
-  <a class="card" href="#/campus-academias">
-    <span class="k">04</span><h3>Campus online</h3>
-    <p>Para academias y centros de formación: el campus en tu dominio, con tu temario, tus vídeos y tus test ya dentro.</p>
-  </a>
-  <a class="card" href="#/servicios/formacion-ia">
-    <span class="k">05</span><h3>Formación en IA para equipos</h3>
-    <p>Formación práctica y bonificable para que tu equipo use la IA en su trabajo diario.</p>
-  </a>
+  <a class="card" href="#/servicios/agentes-ia">{{VIZ:agentes}}<span class="k">01</span><h3>Asistentes y agentes de IA</h3><p>Atienden por WhatsApp, web, correo y teléfono con los datos de tu empresa: responden, recogen la información y pasan el caso a una persona cuando toca.</p></a>
+  <a class="card" href="#/servicios/automatizacion-procesos">{{VIZ:auto}}<span class="k">02</span><h3>Automatización de procesos y documentos</h3><p>El pedido que llega por correo entra solo en el ERP. Las facturas se leen, se validan y se registran. Tus sistemas quedan conectados entre sí.</p></a>
+  <a class="card" href="#/servicios/software-a-medida">{{VIZ:panel}}<span class="k">03</span><h3>Software a medida con IA</h3><p>CRM, paneles y herramientas internas hechos para tu forma de trabajar, con la IA dentro desde el primer día.</p></a>
+  <a class="card" href="#/servicios/diseno-web">{{VIZ:web}}<span class="k">04</span><h3>Diseño web de última generación</h3><p>Webs con animación y 3D que cargan rápido y están preparadas para Google y para las respuestas de la IA.</p></a>
+  <a class="card" href="#/servicios/campus-online">{{VIZ:campus}}<span class="k">05</span><h3>Campus online</h3><p>Para academias y centros de formación: el campus en tu dominio, con tu temario, tus vídeos y tus test ya dentro.</p></a>
+  <a class="card" href="#/servicios/formacion-ia">{{VIZ:asistente}}<span class="k">06</span><h3>Formación en IA para equipos</h3><p>Formación práctica y bonificable para que tu equipo use la IA en su trabajo diario.</p></a>
 </div>
 
 <h2>Dentro de la automatización</h2>
 <div class="cards">
-  <a class="card" href="#/servicios/documentos-facturas">
-    <span class="k">Documentos</span><h3>Documentos y facturación</h3>
-    <p>Facturas, albaranes, pedidos y contratos leídos, validados y registrados sin teclear.</p>
-  </a>
-  <a class="card" href="#/servicios/integracion-erp-crm">
-    <span class="k">Integración</span><h3>Integración con ERP y CRM</h3>
-    <p>Sage, A3, Holded, Odoo, Dynamics, HubSpot. Sincronización real entre tus sistemas.</p>
-  </a>
+  <a class="card" href="#/servicios/documentos-facturas">{{VIZ:docs}}<span class="k">Documentos</span><h3>Documentos y facturación</h3><p>Facturas, albaranes, pedidos y contratos leídos, validados y registrados sin teclear.</p></a>
+  <a class="card" href="#/servicios/integracion-erp-crm">{{VIZ:logos}}<span class="k">Integración</span><h3>Integración con ERP y CRM</h3><p>Sage, A3, Holded, Odoo, Dynamics, HubSpot. Sincronización real entre tus sistemas.</p></a>
 </div>
 
 <h2>Por dónde se empieza</h2>
 <p>Todo proyecto empieza por un <a href="#/servicios/auditoria-ia">análisis inicial</a>: entendemos el proceso, lo medimos y te entregamos una propuesta con alcance y plazos.</p>
+{{VIZ:analisis}}
+
+<h2>Lo que va por escrito</h2>
+<ul class="tick">
+  <li><b>Datos en la UE.</b> Alojamiento en la Unión Europea u opción autoalojada. Tus datos se quedan fuera del entrenamiento de modelos de terceros.</li>
+  <li><b>Todo a tu nombre.</b> Cuentas, código y documentación tuyos desde el primer día.</li>
+  <li><b>SLA por escrito.</b> Monitorización e incidencias con tiempos de respuesta comprometidos en contrato.</li>
+  <li><b>Conforme al AI Act.</b> Cada entrega sale con la declaración de IA puesta y con la documentación de tus obligaciones.</li>
+</ul>
 `
 },
 
@@ -100,7 +87,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   crumb: [['Soluciones', 'servicios']],
   rel: ['servicios/integracion-erp-crm', 'comparativas/rpa-vs-ia'],
   html: `
-<p class="lead">Un flujo de automatización sencillo se monta en días. Uno complejo, con varios sistemas y reglas de negocio, lleva unas semanas. Lo que marca el esfuerzo es cuántos sistemas hay que tocar y en qué estado están los datos.</p>
+<p class="lead">Automatizamos los saltos manuales entre tus programas: lo que hoy se copia, se pega, se comprueba y se reenvía. Lo que marca el esfuerzo es cuántos sistemas hay que tocar y en qué estado están los datos.</p>
 
 <h2>Los procesos que más se repiten</h2>
 <table class="tbl">
@@ -182,7 +169,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 'servicios/agentes-ia': {
   t: 'Chatbots y agentes de IA para empresas | WhatsApp, web y teléfono',
   d: 'Desarrollo de chatbots y agentes de IA para empresas: web, WhatsApp y teléfono. Conectados a tus datos, con escalado a persona, trazabilidad y conformes al artículo 50 del AI Act.',
-  h1: 'Chatbots y agentes de IA',
+  h1: 'Chatbots, asistentes y agentes de IA',
   sub: 'Un chatbot que sabe de tu empresa, sabe cuándo callarse y sabe a quién pasarle la conversación.',
   crumb: [['Soluciones', 'servicios']],
   rel: ['blog/agentes-ia-vs-automatizacion-determinista', 'confianza/ai-act'],
@@ -202,6 +189,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <p>Casi todo el mundo pide lo tercero y necesita lo primero. Empezar por un chatbot de preguntas frecuentes bien hecho, medir cuántas conversaciones resuelve de verdad y crecer desde ahí es más barato y sale mejor que montar el agente completo de entrada.</p>
 
 <h2>Dónde ponemos el chatbot</h2>
+{{VIZ:chat}}
 <ul class="tick">
 <li><b>En tu web</b>, como ventana de chat. Es lo más rápido de poner en producción.</li>
 <li><b>En WhatsApp</b>, con la API oficial de WhatsApp Business. Es donde está tu cliente en España.</li>
@@ -364,12 +352,12 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   rel: ['servicios', 'casos', 'contacto'],
   html: `
 <div class="cards">
-  <a class="card" href="#/sectores/asesorias-gestorias"><span class="k">Método construido</span><h3>Asesorías y gestorías</h3><p>Modelo 303, conciliación, alta de clientes, remesas de nóminas, A3 y Sage.</p></a>
-  <a class="card" href="#/sectores/seguros"><span class="k">Método construido</span><h3>Seguros y correduría</h3><p>Pólizas, siniestros, vencimientos, comparativas y comunicación con compañías.</p></a>
-  <a class="card" href="#/sectores/industria"><span class="k">Método construido</span><h3>Industria y fabricación</h3><p>Pedidos, albaranes, control de calidad, partes de producción y trazabilidad.</p></a>
+  <a class="card" href="#/sectores/asesorias-gestorias">{{VIZ:docs}}<span class="k">Método construido</span><h3>Asesorías y gestorías</h3><p>Modelo 303, conciliación, alta de clientes, remesas de nóminas, A3 y Sage.</p></a>
+  <a class="card" href="#/sectores/seguros">{{VIZ:asistente}}<span class="k">Método construido</span><h3>Seguros y correduría</h3><p>Pólizas, siniestros, vencimientos, comparativas y comunicación con compañías.</p></a>
+  <a class="card" href="#/sectores/industria">{{VIZ:panel}}<span class="k">Método construido</span><h3>Industria y fabricación</h3><p>Pedidos, albaranes, control de calidad, partes de producción y trazabilidad.</p></a>
 
-  <a class="card" href="#/campus-academias"><span class="k">Método construido</span><h3>Academias y centros de formación</h3><p>Campus online con tu temario, tus vídeos y tus test, altas y bajas automáticas y avisos a secretaría.</p></a>
-  <a class="card" href="#/sectores/clinicas"><span class="k">En desarrollo</span><h3>Clínicas y laboratorios</h3><p>Citas, consentimientos, informes y dato de salud — con las cautelas que exige.</p></a>
+  <a class="card" href="#/sectores/academias">{{VIZ:campus}}<span class="k">Método construido</span><h3>Academias y centros de formación</h3><p>Campus online con tu temario, tus vídeos y tus test, altas y bajas automáticas y avisos a secretaría.</p></a>
+  <a class="card" href="#/sectores/clinicas">{{VIZ:chat}}<span class="k">En desarrollo</span><h3>Clínicas y laboratorios</h3><p>Citas, consentimientos, informes y dato de salud — con las cautelas que exige.</p></a>
 </div>
 <h2>¿Y si tu sector no está aquí?</h2>
 <p>Trabajamos en cualquiera. Y no es una frase de folleto: es que <b>la automatización no se organiza por sectores, se organiza por procesos</b>, y los procesos se repiten. Una correduría de seguros, un taller mecánico y una editorial no se parecen en nada — pero las tres reciben documentos por correo, las tres persiguen a sus clientes para que envíen lo que falta y las tres montan a mano el mismo informe cada mes.</p>
@@ -676,7 +664,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   crumb: [],
   rel: ['servicios/auditoria-ia', 'comparativas/agencia-vs-equipo-interno'],
   html: `
-<ol class="steps-n big">
+<ol class="steps-n">
   <li><b>Análisis inicial.</b> Entendemos el proceso, lo medimos y entregamos una propuesta con los procesos priorizados por retorno y riesgo. <a href="#/servicios/auditoria-ia">Detalle</a>.</li>
   <li><b>Piloto.</b> Un solo caso de uso en producción real, con tus datos sucios. Gestión de errores y formación incluidas.</li>
   <li><b>Implantación.</b> De tres a ocho procesos integrados con tus sistemas, panel de trazabilidad, documentación y traspaso. Facturación por hitos.</li>
@@ -685,6 +673,24 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 
 <h2>Por qué en este orden</h2>
 <p>Porque el modo contrario —construir primero y medir después— es el que produce el dato más incómodo del sector: la mayoría de las implantaciones de IA nunca llegan a producción estable. No fallan por falta de tecnología. Fallan porque se automatizó el proceso equivocado, porque nadie previó las excepciones o porque al romperse no había nadie al otro lado.</p>
+
+<h2>Qué recibes en cada fase</h2>
+<table class="tbl">
+<thead><tr><th>Fase</th><th>Lo que te queda</th></tr></thead>
+<tbody>
+<tr><td>Análisis inicial</td><td>Propuesta con alcance y plazos.</td></tr>
+<tr><td>Piloto</td><td>El primer caso en marcha, probado por quien lo va a usar.</td></tr>
+<tr><td>Implantación</td><td>Los procesos integrados, panel de trazabilidad y documentación.</td></tr>
+<tr><td>Operación con SLA</td><td>Informe mensual y un equipo que responde cuando algo cambia.</td></tr>
+</tbody></table>
+
+<h2>Lo que va por escrito</h2>
+<ul class="tick">
+  <li><b>Datos en la UE.</b> Alojamiento en la Unión Europea u opción autoalojada. Tus datos se quedan fuera del entrenamiento de modelos de terceros.</li>
+  <li><b>Todo a tu nombre.</b> Cuentas, código y documentación tuyos desde el primer día.</li>
+  <li><b>SLA por escrito.</b> Monitorización e incidencias con tiempos de respuesta comprometidos en contrato.</li>
+  <li><b>Conforme al AI Act.</b> Cada entrega sale con la declaración de IA puesta y con la documentación de tus obligaciones.</li>
+</ul>
 
 <h2>Lo que pedimos a tu lado</h2>
 <ul class="tick">
@@ -721,7 +727,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 
 <p class="note">Por respeto al cliente, esta página describe el proyecto sin mostrar el temario, los vídeos ni los datos de sus alumnos.</p>
 
-<div class="callout">¿Diriges una academia o un centro de formación? <a href="#/campus-academias">Así montamos tu campus</a>.</div>
+<div class="callout">¿Diriges una academia o un centro de formación? <a href="#/servicios/campus-online">Así montamos tu campus</a>.</div>
 
 <h2>Próximos proyectos</h2>
 <p>Publicamos cada proyecto cuando el cliente lo autoriza. Mientras tanto, puedes ver <a href="#/metodo">cómo trabajamos</a> o <a href="#/contacto">contarnos el tuyo</a>.</p>
@@ -839,6 +845,129 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 `
 },
 
+'servicios/diseno-web': {
+  t: 'Diseño web de última generación para empresas',
+  d: 'Diseñamos y construimos webs con animación y 3D, rápidas, claras y preparadas para Google y para las respuestas de la IA. En tu dominio y a tu nombre.',
+  h1: 'Diseño web de última generación',
+  sub: 'Webs con animación y 3D que cargan rápido, se entienden a la primera y están preparadas para Google y para las respuestas de la IA.',
+  crumb: [['Soluciones', 'servicios']],
+  rel: ['servicios/software-a-medida', 'servicios/agentes-ia', 'metodo'],
+  html: `
+<p class="lead">Tu web es lo primero que ve un cliente antes de escribirte. La diseñamos a medida para tu marca, con el mismo cuidado que ponemos en esta: movimiento donde ayuda a entender, textos claros y una estructura que los buscadores y los asistentes de IA saben leer.</p>
+
+<h2>Qué incluye</h2>
+<ul class="tick">
+  <li><b>Diseño a medida.</b> Tipografía, color y composición pensados para tu marca, sin plantillas reconocibles.</li>
+  <li><b>Animación y 3D.</b> Movimiento al desplazarse, escenas 3D en tiempo real y pantallas que explican tu producto sin necesidad de un vídeo.</li>
+  <li><b>Rápida en el móvil.</b> Imágenes y tipografías optimizadas y servidas desde tu propia web.</li>
+  <li><b>Preparada para Google y para la IA.</b> Datos estructurados, respuestas directas y una copia de cada página que los asistentes saben leer.</li>
+  <li><b>Textos que se entienden.</b> Escribimos contigo qué haces, para quién y cuál es el siguiente paso.</li>
+  <li><b>Legal y cookies.</b> Aviso legal, privacidad y un aviso de cookies que no carga nada antes de que el visitante decida.</li>
+  <li><b>Formularios conectados.</b> Cada solicitud llega a tu correo o a tu CRM, sin copiar nada a mano.</li>
+  <li><b>A tu nombre.</b> Dominio, alojamiento y código tuyos desde el primer día.</li>
+</ul>
+
+<h2>Tres estilos, un mismo nivel</h2>
+<p>El diseño cambia con cada marca. El nivel de acabado, no.</p>
+<div class="vzs">{{VIZ:web-a}}{{VIZ:web-b}}{{VIZ:web-c}}</div>
+
+<h2>Cómo hacemos una web</h2>
+<ol class="steps-n">
+  <li><b>Entendemos tu negocio.</b> Qué vendes, a quién y qué tiene que pasar cuando alguien entra.</li>
+  <li><b>Dirección de diseño.</b> Te enseñamos el estilo sobre tu propio contenido antes de construir.</li>
+  <li><b>Construcción.</b> Todas las páginas, en ordenador y en móvil, con tus textos y tus imágenes.</li>
+  <li><b>Publicación y mantenimiento.</b> La publicamos en tu dominio y la mantenemos al día.</li>
+</ol>
+
+<h2>Y si quieres ir más allá</h2>
+<p>La web puede ser la puerta de entrada a todo lo demás: un <a href="#/servicios/agentes-ia">asistente</a> que atiende a quien llega, formularios que alimentan tu <a href="#/servicios/software-a-medida">CRM</a> o un <a href="#/servicios/campus-online">campus</a> para tus alumnos.</p>
+
+<h2>Preguntas</h2>
+<div class="faq">
+  <details><summary>¿La web queda a mi nombre?</summary><p>Sí. El dominio, el alojamiento y el código quedan a tu nombre desde el primer día.</p></details>
+  <details><summary>Ya tengo web, ¿se puede rehacer?</summary><p>Sí. Conservamos tu dominio y lo que ya funciona —textos, posicionamiento y enlaces— y rehacemos el diseño y la estructura.</p></details>
+  <details><summary>¿Quién cambia los textos después?</summary><p>Nosotros, dentro del mantenimiento: nos dices qué cambia y lo dejamos publicado.</p></details>
+  <details><summary>¿Qué es aparecer en las respuestas de la IA?</summary><p>Cada vez más gente pregunta a un asistente en lugar de buscar. Preparamos la web para que esos asistentes entiendan qué haces y puedan citarte: datos estructurados, respuestas directas y una versión de cada página pensada para ellos.</p></details>
+</div>
+`
+},
+
+'servicios/campus-online': {
+  t: 'Campus online para academias y centros de formación',
+  d: 'Montamos tu campus en tu dominio, con tu temario, tus vídeos y tus test dentro, y lo mantenemos vivo: clases colocadas solas, altas y bajas automáticas. Datos en la UE.',
+  h1: 'Campus online',
+  sub: 'El campus de tu academia en tu dominio, con tu material ya dentro y con el trabajo de cada mes automatizado.',
+  crumb: [['Soluciones', 'servicios']],
+  rel: ['casos', 'sectores/academias', 'servicios/formacion-ia'],
+  html: `
+<p class="lead">Montar un campus es fácil; lo difícil es que siga vivo a los tres meses. Por eso no entregamos una plataforma vacía: subimos tu material, formamos a tu equipo y automatizamos lo que hoy hace una persona a mano.</p>
+
+<h2>Qué montamos</h2>
+<ul class="tick">
+  <li><b>En tu dominio y con tu imagen.</b> Con tu logo y tus colores, sobre Moodle, la plataforma que usan universidades de medio mundo.</li>
+  <li><b>Servidor propio en la Unión Europea.</b> Solo para tu academia o centro, con almacenamiento para el vídeo.</li>
+  <li><b>Tus grupos y tus profesores creados.</b> Y tu listado de alumnos importado.</li>
+  <li><b>Tu material ya dentro.</b> El temario, los vídeos y los test que ya tienes, subidos y ordenados por grupo.</li>
+  <li><b>Permisos como los quieres.</b> Cada profesor ve solo sus grupos y cada alumno solo lo suyo. Los vídeos se ven dentro del campus y los PDF se descargan.</li>
+  <li><b>Test y simulacros.</b> Con corrección automática y tus reglas de puntuación.</li>
+  <li><b>Guías rápidas.</b> Para alumnos, profesores y secretaría, con tu nombre.</li>
+  <li><b>Formación en directo.</b> Una sesión para secretaría y otra para los profesores.</li>
+</ul>
+
+<h2>Lo que pasa solo cada mes</h2>
+<ol class="steps-n">
+  <li><b>Las clases se colocan solas.</b> El profesor deja la grabación en su carpeta y aparece en su grupo, con su fecha y su título.</li>
+  <li><b>Altas y bajas automáticas.</b> A partir de tu hoja de cobros: el alumno nuevo entra y quien deja de pagar pierde el acceso.</li>
+  <li><b>Aviso del alumno que se enfría.</b> Secretaría sabe a tiempo quién lleva semanas sin entrar.</li>
+  <li><b>Pregrabados y recordatorios.</b> Los vídeos se abren semana a semana y al profesor con la clase pendiente le llega un aviso.</li>
+</ol>
+
+<h2>En producción</h2>
+<p>El campus de ENSAL, un centro de formación con grupos de preparación de oposiciones, funciona hoy con grupos reales. <a href="#/casos">Ver el proyecto</a>.</p>
+
+<h2>Tuyo de principio a fin</h2>
+<p>El material y los datos de tus alumnos son tuyos y se quedan en la Unión Europea. Moodle es software libre: si un día lo dejas, te llevas una copia completa del campus y otro proveedor puede continuar. Antes de tocar un dato de un alumno firmamos el contrato de encargado de tratamiento.</p>
+
+<h2>Preguntas</h2>
+<div class="faq">
+  <details><summary>Ya tenemos plataforma</summary><p>Mejor: la conservas. Lo que montamos encima es la parte que hoy hace una persona a mano: subir y colocar el material, dar altas y bajas, avisar.</p></details>
+  <details><summary>¿Se manejarán mis profesores?</summary><p>Sí. Al profesor le pedimos una sola cosa: dejar la grabación en su carpeta, con el nombre acordado. El resto pasa solo, y la guía rápida cabe en una cara.</p></details>
+  <details><summary>¿De quién son los vídeos y los datos de los alumnos?</summary><p>Tuyos. Se quedan en la Unión Europea, en un servidor solo para tu academia o centro, y si lo dejas te llevas una copia completa.</p></details>
+  <details><summary>¿Y si queremos dejarlo?</summary><p>Treinta días de aviso. Te entregamos una copia completa del campus y otro proveedor puede continuar.</p></details>
+</div>
+`
+},
+
+'sectores/academias': {
+  t: 'IA y campus online para academias y centros de formación',
+  d: 'Campus online con tu temario, altas y bajas automáticas, avisos a secretaría y asistentes que responden a tus alumnos. Para academias y centros de formación.',
+  h1: 'Academias y centros de formación',
+  sub: 'Donde el trabajo de cada mes —subir clases, dar altas y bajas, avisar— recae en secretaría.',
+  crumb: [['Sectores', 'sectores']],
+  rel: ['servicios/campus-online', 'casos', 'servicios/agentes-ia'],
+  html: `
+<p class="lead">Las clases grabadas están repartidas entre discos duros, el ordenador de cada profesor y alguna nube. Las altas y las bajas las hace una persona a mano. Y el alumno que dejó de pagar hace dos meses sigue entrando.</p>
+
+<h2>Los procesos que automatizamos aquí</h2>
+<table class="tbl">
+<thead><tr><th>Proceso</th><th>Hoy</th><th>Qué cambia</th></tr></thead>
+<tbody>
+<tr><td>Subida de clases</td><td>Cada profesor sube la suya, cuando puede</td><td>Deja la grabación en su carpeta y aparece en su grupo, con fecha y título</td></tr>
+<tr><td>Altas y bajas</td><td>Una persona cruza la hoja de cobros a mano</td><td>El alumno nuevo entra y quien deja de pagar pierde el acceso</td></tr>
+<tr><td>Seguimiento</td><td>Nadie ve quién ha dejado de entrar</td><td>Aviso a secretaría del alumno que lleva semanas ausente</td></tr>
+<tr><td>Material</td><td>Repartido entre discos, nubes y portátiles</td><td>Temario, vídeos y test ordenados por grupo en un solo sitio</td></tr>
+<tr><td>Test y simulacros</td><td>Corrección a mano</td><td>Corrección automática con tus reglas de puntuación</td></tr>
+<tr><td>Dudas de los alumnos</td><td>Correos y mensajes a secretaría</td><td>Un asistente responde con tu información y pasa a una persona cuando toca</td></tr>
+</tbody></table>
+
+<h2>El campus, por dentro</h2>
+<p>En tu dominio y con tu imagen, sobre Moodle, con servidor propio en la Unión Europea y con tu material ya subido. <a href="#/servicios/campus-online">Cómo es el campus</a> · <a href="#/casos">El proyecto de ENSAL</a>.</p>
+
+<h2>Para quién encaja</h2>
+<p>Funciona si tu academia o centro graba clases o reparte material, tiene al menos unos 50 alumnos y una persona en secretaría. Si das solo clases presenciales, te conviene otra solución y te lo diremos.</p>
+`
+},
+
 'contacto': {
   t: 'Contacto',
   d: 'Cuéntanos tu proyecto. Respondemos el mismo día laborable con una primera lectura del caso.',
@@ -846,7 +975,20 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   sub: 'Respondemos el mismo día laborable con una primera lectura del caso.',
   crumb: [],
   rel: ['servicios/auditoria-ia', 'metodo'],
-  html: '{{FORM}}'
+  html: `<h2>Cuéntanos tu proyecto</h2>
+{{FORM}}
+
+<h2>Qué pasa después</h2>
+<ol class="steps-n">
+  <li><b>Nos cuentas tu caso.</b> Por este formulario o por correo.</li>
+  <li><b>Respondemos el mismo día laborable.</b> Con una primera lectura de tu caso.</li>
+  <li><b>Lo vemos juntos.</b> Una reunión para entender el proceso, los sistemas y el volumen.</li>
+  <li><b>Te entregamos la propuesta.</b> Por escrito, con alcance y plazos, para que la compartas con tu equipo.</li>
+</ol>
+
+<h2>También por correo</h2>
+<p>Escríbenos a <a href="mailto:info@calibraautomation.com">info@calibraautomation.com</a>. Calibra trabaja desde Salamanca, en remoto, para toda España y la Unión Europea.</p>
+`
 }
 
 });

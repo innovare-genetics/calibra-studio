@@ -247,10 +247,10 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <tr><td>5</td><td>Precomprobaciones de modelo 303</td><td>10-25</td><td>Media</td></tr>
 <tr><td>6</td><td>Alta de cliente nuevo</td><td>5-15</td><td>Baja</td></tr>
 </tbody></table>
-<p class="note">Rangos observados en procesos de este tipo, no medias del sector. La cifra de tu despacho sale de medir, y medir cuesta ocho días.</p>
+<p class="note">Rangos observados en procesos de este tipo, no medias del sector. La cifra de tu despacho sale de medir, en el análisis inicial.</p>
 
 <h2>Por qué el registro de facturas va primero</h2>
-<p>Porque tiene volumen predecible, retorno fácil de medir y riesgo acotado: si algo no cuadra, va a bandeja y lo mira una persona. Empezar por aquí también resuelve el problema político de cualquier automatización — el equipo ve el beneficio en la primera semana, en su propio trabajo.</p>
+<p>Porque tiene volumen predecible, retorno fácil de medir y riesgo acotado: si algo no cuadra, va a bandeja y lo mira una persona. Empezar por aquí también resuelve el problema político de cualquier automatización — el equipo ve el beneficio enseguida, en su propio trabajo.</p>
 
 <h2>La reclamación de pendientes, el proceso invisible</h2>
 <p>Nadie lo cuenta como trabajo, pero perseguir a doscientos clientes cada trimestre para que envíen lo que falta consume a una persona entera en los picos. Un flujo que sabe qué ha llegado de cada cliente y qué no, y que envía el recordatorio con el listado exacto, elimina casi todo ese trabajo y además mejora la sensación de servicio.</p>

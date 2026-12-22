@@ -330,4 +330,36 @@ P['gracias-academias'] = {
 };
 
 window.FRAG = {FORM:FORM, ROI:ROI};
+
+/* ---------- Plantilla de las páginas interiores ----------
+   La usan el navegador (index.html) y build-static.js, para que el HTML generado y el que se pinta en el cliente sean el mismo.
+   Cabecera oscura con titular, botones y una pantalla de ejemplo (p.viz), y el cuerpo partido en un bloque por cada <h2>. */
+var VIZ_DE = {
+  'servicios/agentes-ia': 'agentes', 'servicios/automatizacion-procesos': 'auto', 'servicios/documentos-facturas': 'docs', 'servicios/integracion-erp-crm': 'logos',
+  'servicios/software-a-medida': 'panel', 'servicios/formacion-ia': 'asistente', 'servicios/auditoria-ia': 'analisis', 'servicios/diseno-web': 'web', 'servicios/campus-online': 'campus',
+  'sectores/asesorias-gestorias': 'docs', 'sectores/seguros': 'asistente', 'sectores/industria': 'panel', 'sectores/clinicas': 'chat', 'sectores/academias': 'campus',
+  'casos': 'campus', 'metodo': 'piloto', 'comparativas/n8n-vs-make': 'auto', 'comparativas/n8n-vs-zapier': 'auto', 'comparativas/rpa-vs-ia': 'agentes', 'comparativas/agencia-vs-equipo-interno': 'informe',
+  'blog/flujo-facturas-proveedor': 'docs', 'blog/agentes-ia-vs-automatizacion-determinista': 'agentes', 'blog/automatizar-asesoria-fiscal': 'docs', 'blog/cuanto-cuesta-automatizar-proceso-ia': 'analisis'
+};
+window.LAYOUT = function (p, o) {
+  var V = window.VIZ || {};
+  p = Object.assign({ viz: VIZ_DE[o.route] }, p);
+  function viz(k, cls) { return V[k] ? '<div class="vz' + (cls || '') + '" aria-hidden="true">' + V[k].replace(/src="media\//g, 'src="' + o.base + 'media/') + '</div>' : ''; }
+  var body = o.body.replace(/\{\{VIZ:([a-z0-9-]+)\}\}/g, function (_, k) { return viz(k); });
+  var parts = [], depth = 0, last = 0, m, re = /<(\/?)(?:div|section|table|ul|ol|details|form|article|aside|a)\b[^>]*>|<h2\b/g;
+  while ((m = re.exec(body))) {
+    if (m[0] === '<h2') { if (depth === 0) { parts.push(body.slice(last, m.index)); last = m.index; } }
+    else depth += m[1] ? -1 : 1;
+  }
+  parts.push(body.slice(last));
+  var intro = parts.shift(), prose = !!p.date || /^(aviso-legal|privacidad|cookies)$/.test(o.route);   // artículos y textos legales: una sola columna de lectura
+  var secs = parts.map(function (s, i) {
+    var c = s.indexOf('</h2>') + 5;
+    return '<section class="sec' + (prose ? ' sec-p' : i % 4 === 2 ? ' dk' : '') + '" data-rv><div class="sec-h">' + s.slice(0, c) + '</div><div class="sec-b body">' + s.slice(c) + '</div></section>';
+  }).join('');
+  var acts = prose || o.route === 'contacto' ? '' : '<div class="acts"><a class="btn btn-pri" href="#/contacto">Cuéntanos tu proyecto</a>' +
+    (o.route.indexOf('servicios') === 0 ? '<a class="btn btn-sec" href="#/metodo">Cómo trabajamos</a>' : '<a class="btn btn-sec" href="#/servicios">Ver soluciones</a>') + '</div>';
+  return '<div class="ph' + (V[p.viz] ? '' : ' solo') + '"><div class="ph-t">' + o.crumb + '<h1>' + p.h1 + '</h1>' + (p.sub ? '<p class="sub">' + p.sub + '</p>' : '') + (o.date || '') + acts + '</div>' +
+    viz(p.viz, ' ph-v') + '</div>' + (intro.trim() ? '<div class="intro body' + (prose ? ' intro-p' : '') + '" data-rv>' + intro + '</div>' : '') + secs;
+};
 })();

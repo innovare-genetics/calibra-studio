@@ -88,7 +88,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <tbody>
 <tr>
   <td><b>Formulario de contacto</b></td>
-  <td>Nombre, correo electrónico profesional, tamaño de la empresa, área de interés y el texto que escribas</td>
+  <td>Nombre, correo electrónico profesional, empresa, tamaño de la empresa, área de interés y el texto que escribas</td>
   <td>Atender tu consulta y, en su caso, elaborar y enviarte una propuesta</td>
   <td>Aplicación de medidas precontractuales a petición del interesado (art. 6.1.b RGPD)</td>
   <td>12 meses desde el último contacto si no hay relación contractual</td>
