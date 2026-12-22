@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro escuela de idiomas, web de ejemplo</title>
+<meta name="claude:search" content="Web de ejemplo de una escuela de idiomas ficticia llamada Faro, hecha por Calibra Automation Studio como muestra de su pack Completa. Ocho páginas en español: inicio con un globo en 3D, catálogo de cursos con filtros, prueba de nivel de inglés, método, profesores, tarifas de muestra, formación para empresas y reserva de clase de prueba con días y horas. Diseño en amarillo, azul marino y rojo tomate. Demo de diseño web para academia.">
+<meta name="robots" content="noindex">
+<style>@font-face{font-family:'Syne';src:url(../_lib/syne-latin-wght-normal.woff2) format('woff2');font-weight:400 800;font-style:normal;font-display:swap}@font-face{font-family:'DM Sans';src:url(../_lib/dm-sans-latin-opsz-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>
+:root{ /* Plan: ocho páginas por pestañas; globo 3D que gira al idioma elegido; bloques planos de color y tipografía grande */
+  --paper:#FAF8F1; --card:#FFFFFF; --navy:#131A3A; --ink-2:#565B7C; --line:#E2DED0; --sun:#FFD23F; --tomato:#EE5429; --sky:#DDE6FF;
+  --display:"Syne","Segoe UI",system-ui,sans-serif; --body:"DM Sans","Segoe UI",system-ui,sans-serif; color-scheme:light}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--navy);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;margin:0;text-wrap:balance;letter-spacing:-.035em}
+p{margin:0} a{color:inherit} img,canvas{max-width:100%;display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:14px;border:0;font:700 15px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}
+.btn-pri{background:var(--navy);color:#fff;box-shadow:4px 4px 0 var(--tomato)} .btn-pri:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tomato)}
+.btn-sec{background:var(--card);color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)} .btn-sec:hover{background:var(--sun)}
+.eyebrow{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;background:var(--navy);color:var(--sun);padding:7px 10px;border-radius:8px}
+.h1{font-size:clamp(44px,7vw,96px)} .h2{font-size:clamp(30px,4.2vw,52px)} .page{padding:52px 0 88px} [hidden]{display:none!important}
+.lead{font-size:19px;color:var(--ink-2);max-width:32em}
+.ph{margin:0;border-radius:24px;overflow:hidden;background:var(--sky);min-width:0} .ph img{width:100%;height:100%;object-fit:cover}
+.chip{border:2px solid var(--navy);background:var(--card);border-radius:999px;padding:9px 15px;font:700 14px/1 var(--body);color:var(--navy);cursor:pointer;transition:background .15s}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--sun)}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--navy);color:#D9DDF2;font:500 13px/1.3 var(--body);padding:9px 16px;text-align:center} .demo b{color:var(--sun)}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,248,241,.9);backdrop-filter:blur(12px);border-bottom:2px solid var(--navy)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:9px;font:800 26px/1 var(--display);letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.logo i{width:14px;height:26px;border-radius:5px 5px 3px 3px;background:var(--tomato);box-shadow:0 -7px 0 -1px var(--sun)}
+.tabs{display:flex;gap:2px;font-weight:600;font-size:14.5px}
+.tabs a{text-decoration:none;color:var(--ink-2);padding:9px 11px;border-radius:10px;white-space:nowrap} .tabs a:hover{color:var(--navy)} .tabs a[aria-current="page"]{background:var(--sun);color:var(--navy)}
+.top .btn{padding:12px 16px}
+@media (max-width:1020px){.top .wrap{flex-wrap:wrap;gap:8px}.tabs{order:3;width:100%;overflow-x:auto;padding-bottom:2px}}
+</style>
+<div class="demo"><b>Ejemplo de diseño</b> · Calibra Automation Studio · Marca, personas, datos y precios ficticios</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><i aria-hidden="true"></i>faro</a>
+  <nav class="tabs" aria-label="Páginas"><a href="#inicio">Inicio</a><a href="#cursos">Cursos</a><a href="#nivel">Prueba de nivel</a><a href="#metodo">Método</a><a href="#equipo">Profesores</a><a href="#tarifas">Tarifas</a><a href="#empresas">Empresas</a></nav>
+  <a class="btn btn-pri" href="#reserva">Clase de prueba</a>
+</div></header>
+<main>
+
+<!-- ============ INICIO ============ -->
+<style>
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero .h1{margin:20px 0 22px} .hero .h1 span{background:var(--sun);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.globe{position:relative;aspect-ratio:1/1;border-radius:36px;background:var(--navy);overflow:hidden;min-width:0;box-shadow:8px 8px 0 var(--sun)}
+#globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.langs{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.langs .chip{border-color:rgba(255,255,255,.5);background:rgba(19,26,58,.6);color:#fff;backdrop-filter:blur(6px);padding:8px 12px;font-size:13px}
+.langs .chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.gnote{position:absolute;left:18px;top:16px;z-index:2;color:#AEB6E0;font:500 12px/1.3 var(--body);letter-spacing:.05em}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:64px 0}
+.nums div{padding:22px;border-radius:20px;background:var(--card);border:2px solid var(--navy)} .nums div:nth-child(2){background:var(--sun)} .nums div:nth-child(4){background:var(--navy);color:#fff}
+.nums b{display:block;font:800 40px/1 var(--display);letter-spacing:-.04em;margin-bottom:8px;font-variant-numeric:tabular-nums} .nums span{font-size:15px;font-weight:500}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.split .ph{height:430px} .box{border-radius:24px;padding:30px;background:var(--tomato);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.box h2{font-size:clamp(28px,3.2vw,40px)} .box .btn{background:#fff;color:var(--navy);box-shadow:4px 4px 0 var(--navy);align-self:flex-start}
+.cap{margin-top:12px;font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.globe{max-width:460px;width:100%;margin-inline:auto}.nums{grid-template-columns:1fr 1fr;margin:44px 0}.split{grid-template-columns:1fr}.split .ph{height:auto;aspect-ratio:16/10}}
+</style>
+<section class="page" id="p-inicio"><div class="wrap">
+  <div class="hero">
+    <div><span class="eyebrow">Escuela de idiomas</span>
+      <h1 class="h1">Habla el idioma <span>antes</span> de sabértelo todo.</h1>
+      <p class="lead">Grupos de ocho personas como máximo, profesores nativos y clases en las que se habla desde el primer día. Presencial y online.</p>
+      <div class="cta"><a class="btn btn-pri" href="#reserva">Reservar clase de prueba</a><a class="btn btn-sec" href="#nivel">Hacer la prueba de nivel</a></div></div>
+    <div class="globe" id="gbox"><span class="gnote">Elige un idioma · arrastra para girar</span>
+      <canvas id="globe" role="img" aria-label="Globo terráqueo en tres dimensiones con los idiomas de la escuela señalados"></canvas>
+      <div class="langs" role="group" aria-label="Idioma" id="glangs"></div></div>
+  </div>
+  <div class="nums">
+    <div><b>5</b><span>idiomas, del A2 al C1</span></div><div><b>8</b><span>personas por grupo, como máximo</span></div>
+    <div><b>10</b><span>cursos abiertos este trimestre</span></div><div><b>Gratis</b><span>la primera clase de prueba</span></div>
+  </div>
+  <div class="split">
+    <figure class="ph"><img src="img/aula.jpg" width="1280" height="720" alt="Grupo de adultos hablando por parejas en un aula con su profesora"></figure>
+    <div class="box"><h2>¿Qué nivel tienes? Lo sabes en tres minutos.</h2><p>Seis preguntas de inglés y te decimos en qué grupo encajas.</p><a class="btn" href="#nivel">Empezar la prueba</a></div>
+  </div>
+  <p class="cap">Imágenes de muestra generadas con inteligencia artificial. Cifras de ejemplo.</p>
+</div></section>
+
+<!-- ============ CURSOS ============ -->
+<style>
+.phead{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:34px} .phead .h1{margin-top:18px;font-size:clamp(40px,6vw,80px)}
+.filters{display:grid;gap:12px;padding:20px;border-radius:22px;background:var(--card);border:2px solid var(--navy);margin-bottom:22px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .frow b{min-width:96px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.count{font-weight:600;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.course{display:grid;grid-template-columns:1fr auto;gap:10px 18px;padding:22px;border-radius:22px;background:var(--card);border:2px solid var(--line);align-items:start;transition:border-color .2s,transform .2s}
+.course:hover{border-color:var(--navy);transform:translateY(-3px)}
+.course .tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap} .tag{padding:5px 9px;border-radius:7px;font:700 12px/1 var(--body);background:var(--sky)} .tag.lv{background:var(--sun)} .tag.on{background:var(--navy);color:#fff} .eu{font-family:var(--body);font-weight:700;letter-spacing:0}
+.course h3{font-size:24px;letter-spacing:-.03em} .course p{grid-column:1;color:var(--ink-2);font-size:15.5px}
+.course .pr{grid-row:2/4;grid-column:2;text-align:right;font:800 30px/1 var(--display);font-variant-numeric:tabular-nums} .course .pr small{display:block;font:500 13px/1.3 var(--body);color:var(--ink-2);letter-spacing:0}
+.course .btn{grid-column:1/-1;padding:12px;box-shadow:none;background:var(--paper);color:var(--navy);border:2px solid var(--navy)} .course .btn:hover{background:var(--sun)}
+.none{padding:30px;border-radius:22px;background:var(--sky);font-weight:600}
+@media (max-width:900px){.phead{grid-template-columns:1fr;gap:16px}.cards{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-cursos" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Cursos</span><h1 class="h1">Encuentra tu grupo.</h1></div><p class="lead">Filtra por idioma, nivel y modalidad. Cada grupo tiene un máximo de ocho personas.</p></div>
+  <div class="filters">
+    <div class="frow"><b>Idioma</b><span id="f-lang" class="frow" role="group" aria-label="Idioma"></span></div>
+    <div class="frow"><b>Nivel</b><span id="f-nivel" class="frow" role="group" aria-label="Nivel"></span></div>
+    <div class="frow"><b>Modalidad</b><span id="f-modo" class="frow" role="group" aria-label="Modalidad"></span></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<!-- ============ PRUEBA DE NIVEL ============ -->
+<style>
+.quiz{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.q{padding:22px;border-radius:22px;background:var(--card);border:2px solid var(--line);margin-bottom:12px}
+.q p{font:700 20px/1.3 var(--body);margin-bottom:14px} .q p em{font-style:normal;color:var(--tomato)} .q .frow{gap:8px}
+.res{position:sticky;top:110px;padding:28px;border-radius:26px;background:var(--navy);color:#fff}
+.res b{display:block;font:800 84px/1 var(--display);color:var(--sun);letter-spacing:-.05em;margin:10px 0 8px} .res p{color:#C6CCEE} .res .btn{margin-top:22px;background:var(--sun);color:var(--navy);box-shadow:none}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin:18px 0 8px} .bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+@media (max-width:900px){.quiz{grid-template-columns:1fr}.res{position:static}}
+</style>
+<section class="page" id="p-nivel" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Prueba de nivel · inglés</span><h1 class="h1">Seis preguntas.</h1></div><p class="lead">Elige la opción correcta en cada frase. El resultado aparece a la derecha y es orientativo.</p></div>
+  <div class="quiz"><div id="quiz"></div>
+    <aside class="res" aria-live="polite"><span class="eyebrow" style="background:var(--tomato);color:#fff">Tu resultado</span><b id="r-level">A2</b><p id="r-text">Contesta las seis preguntas.</p>
+      <div class="bar"><i id="r-bar" style="width:0"></i></div><p id="r-n">0 de 6 contestadas</p><a class="btn" id="r-go" href="#cursos">Ver cursos de mi nivel</a></aside></div>
+</div></section>
+
+<!-- ============ MÉTODO ============ -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.step{padding:26px;border-radius:24px;border:2px solid var(--navy);background:var(--card)} .step:nth-child(2){background:var(--sun)} .step:nth-child(3){background:var(--sky)}
+.step b{font:800 54px/1 var(--display);letter-spacing:-.05em} .step h3{font-size:26px;margin:14px 0 10px} .step p{font-size:16px}
+.wide{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px} .wide .ph{height:380px} .wide .txt{padding:30px;border-radius:24px;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:16px} .wide .txt p{color:#C6CCEE}
+@media (max-width:900px){.steps,.wide{grid-template-columns:1fr}.wide .ph{height:auto;aspect-ratio:4/3}}
+</style>
+<section class="page" id="p-metodo" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Método</span><h1 class="h1">Se aprende hablando.</h1></div><p class="lead">Cada clase tiene la misma estructura, para que sepas siempre qué toca.</p></div>
+  <div class="steps">
+    <div class="step"><b>60 %</b><h3>Conversación</h3><p>Más de la mitad de cada clase la pasas hablando, por parejas y en grupo.</p></div>
+    <div class="step"><b>25 %</b><h3>Lo nuevo</h3><p>Gramática y vocabulario que usas ese mismo día en una situación real.</p></div>
+    <div class="step"><b>15 %</b><h3>Repaso</h3><p>Corrección de errores de la semana y una tarea corta para casa.</p></div>
+  </div>
+  <div class="wide"><figure class="ph"><img src="img/online.jpg" width="1200" height="900" loading="lazy" alt="Alumna siguiendo una clase online con su profesor en el portátil"></figure>
+    <div class="txt"><h2 class="h2">Online, con el mismo grupo y el mismo profesor.</h2><p>Si un día no llegas al aula, te conectas a tu clase. Las sesiones quedan grabadas una semana.</p></div></div>
+</div></section>
+
+<!-- ============ PROFESORES ============ -->
+<style>
+.team{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:26px;overflow:hidden;border:2px solid var(--navy);background:var(--card)}
+.person .ph{border-radius:0;min-height:340px} .person div{padding:26px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.person h3{font-size:30px} .person .role{font:700 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--tomato)} .person p{font-size:15.5px;color:var(--ink-2)}
+@media (max-width:900px){.team{grid-template-columns:1fr}.person{grid-template-columns:1fr}.person .ph{aspect-ratio:4/4}}
+</style>
+<section class="page" id="p-equipo" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Profesores</span><h1 class="h1">Nativos y titulados.</h1></div><p class="lead">Tu profesor es el mismo durante todo el curso y te conoce por tu nombre.</p></div>
+  <div class="team">
+    <article class="person"><figure class="ph"><img src="img/profesora.jpg" width="864" height="1152" alt="Retrato de la profesora de inglés"></figure><div><span class="role">Inglés · B2 y C1</span><h3>Maisie Holloway</h3><p>De Bristol. Prepara los exámenes oficiales y lleva los grupos avanzados.</p></div></article>
+    <article class="person"><figure class="ph"><img src="img/profesor.jpg" width="864" height="1152" loading="lazy" alt="Retrato del profesor de francés"></figure><div><span class="role">Francés · A2 y B1</span><h3>Théo Marchand</h3><p>De Lyon. Lleva los grupos de francés y la formación para empresas.</p></div></article>
+  </div>
+</div></section>
+
+<!-- ============ TARIFAS ============ -->
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{padding:28px;border-radius:26px;border:2px solid var(--navy);background:var(--card);display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:var(--navy);color:#fff;box-shadow:8px 8px 0 var(--sun)} .plan.hot li{border-color:rgba(255,255,255,.2)} .plan.hot .btn{background:var(--sun);color:var(--navy);box-shadow:none}
+.plan h3{font-size:26px} .plan .p{font:800 56px/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums} .plan .p small{font:500 15px/1 var(--body);letter-spacing:0}
+.plan ul{list-style:none;margin:0;padding:0;font-size:15.5px} .plan li{padding:10px 0;border-top:1px solid var(--line)}
+.plan .btn{margin-top:auto}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-tarifas" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Tarifas</span><h1 class="h1">Tres formas de venir.</h1></div><p class="lead">Matrícula incluida. Puedes cambiar de modalidad cuando quieras. <strong>Precios de muestra.</strong></p></div>
+  <div class="plans">
+    <div class="plan"><h3>Grupo</h3><p class="p">79 <span class="eu">€</span> <small>al mes</small></p><ul><li>3 horas a la semana</li><li>Máximo 8 personas</li><li>Presencial u online</li></ul><a class="btn btn-sec" href="#cursos">Ver grupos</a></div>
+    <div class="plan hot"><h3>Grupo + conversación</h3><p class="p">99 <span class="eu">€</span> <small>al mes</small></p><ul><li>3 horas de grupo</li><li>1 hora de conversación los viernes</li><li>Simulacro de examen cada trimestre</li></ul><a class="btn" href="#reserva">Reservar clase de prueba</a></div>
+    <div class="plan"><h3>Individual</h3><p class="p">32 <span class="eu">€</span> <small>la hora</small></p><ul><li>Horario a tu medida</li><li>Plan según tu objetivo</li><li>Bonos de 10 horas</li></ul><a class="btn btn-sec" href="#reserva">Pedir hora</a></div>
+  </div>
+</div></section>
+
+<!-- ============ EMPRESAS ============ -->
+<style>
+.b2b{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.b2b .big{padding:36px;border-radius:28px;background:var(--sun);border:2px solid var(--navy);display:flex;flex-direction:column;gap:18px}
+.list{display:grid;gap:12px} .list div{padding:20px 22px;border-radius:20px;background:var(--card);border:2px solid var(--line)} .list h3{font-size:22px;margin-bottom:6px} .list p{font-size:15.5px;color:var(--ink-2)}
+@media (max-width:900px){.b2b{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-empresas" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Empresas</span><h1 class="h1">Idiomas para tu equipo.</h1></div><p class="lead">Clases en vuestra oficina o por videollamada, con informe de asistencia y progreso.</p></div>
+  <div class="b2b">
+    <div class="big"><h2 class="h2">Prueba de nivel a toda la plantilla en una mañana.</h2><p>Formamos los grupos por nivel y horario y os enviamos una propuesta cerrada.</p><a class="btn btn-pri" href="#reserva" style="align-self:flex-start">Pedir propuesta</a></div>
+    <div class="list">
+      <div><h3>Inglés de negocios</h3><p>Reuniones, presentaciones y correo, con casos de vuestro sector.</p></div>
+      <div><h3>Formación bonificable</h3><p>Preparamos la documentación para la bonificación de la formación.</p></div>
+      <div><h3>Informe mensual</h3><p>Asistencia y avance de cada persona, para recursos humanos.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ RESERVA ============ -->
+<style>
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.panel{padding:26px;border-radius:26px;background:var(--card);border:2px solid var(--navy)}
+.panel h2{font-size:22px;margin-bottom:14px;letter-spacing:-.02em}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:22px}
+.day{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;font:600 13px/1.2 var(--body);color:var(--ink-2)} .day b{display:block;font:800 24px/1.1 var(--display);color:var(--navy)}
+.day[aria-pressed="true"]{background:var(--sun);border-color:var(--navy);color:var(--navy)}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.slot{border:2px solid var(--navy);background:var(--card);border-radius:12px;padding:13px 4px;font:700 15px/1 var(--body);cursor:pointer;font-variant-numeric:tabular-nums;color:var(--navy)}
+.slot[aria-pressed="true"]{background:var(--navy);color:var(--sun)} .slot:disabled{border-color:var(--line);color:#A9AABB;text-decoration:line-through;cursor:not-allowed;background:var(--paper)}
+form{display:grid;gap:14px} label{display:block;font:700 13px/1 var(--body);margin-bottom:8px}
+input,select{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font:400 16px/1.3 var(--body);color:var(--navy)}
+input:focus,select:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px var(--sky)}
+.pick{padding:14px 16px;border-radius:14px;background:var(--sky);font-weight:600} .ok{padding:14px 16px;border-radius:14px;background:var(--sun);font-weight:600;font-size:15px}
+.foot{border-top:2px solid var(--navy);padding:20px 0 40px;font-size:14px;color:var(--ink-2)} .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:900px){.book{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)}.slots{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="page" id="p-reserva" hidden><div class="wrap">
+  <div class="phead"><div><span class="eyebrow">Clase de prueba</span><h1 class="h1">Elige día y hora.</h1></div><p class="lead">La primera clase es gratuita. Vienes, pruebas el grupo y decides.</p></div>
+  <div class="book">
+    <div class="panel"><h2>1 · Día</h2><div class="days" id="days" role="group" aria-label="Día"></div><h2>2 · Hora</h2><div class="slots" id="slots" role="group" aria-label="Hora"></div></div>
+    <div class="panel"><h2>3 · Tus datos</h2>
+      <form id="f-res" novalidate>
+        <p class="pick" id="pick" aria-live="polite">Elige un día y una hora.</p>
+        <div><label for="r-nombre">Nombre</label><input id="r-nombre" autocomplete="name" required></div>
+        <div><label for="r-tel">Teléfono</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div><label for="r-curso">Curso</label><select id="r-curso"></select></div>
+        <button class="btn btn-pri" type="submit">Reservar clase de prueba</button>
+        <p class="ok" id="r-ok" hidden></p>
+      </form></div>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Faro escuela de idiomas · marca ficticia · Calle del Ejemplo, 3 · 900 000 000</span><span>Ejemplo de diseño de Calibra Automation Studio · Pack Completa, ocho páginas</span></div></footer>
+
+<script src="../_lib/three.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var LANGS={ingles:{n:'Inglés',lat:40.7,lon:-74},frances:{n:'Francés',lat:48.9,lon:2.3},aleman:{n:'Alemán',lat:52.5,lon:13.4},italiano:{n:'Italiano',lat:41.9,lon:12.5},portugues:{n:'Portugués',lat:-23.5,lon:-46.6}};
+  var C=[
+    ['ingles','A2','Presencial','Inglés desde la base','Martes y jueves, 10:00 a 11:30',75],['ingles','B1','Presencial','Inglés para desenvolverte','Lunes y miércoles, 19:00 a 20:30',79],
+    ['ingles','B2','Presencial','First (B2) en un curso','Martes y jueves, 19:00 a 20:30',85],['ingles','C1','Online','Advanced (C1) intensivo','Lunes, miércoles y viernes, 7:30 a 8:30',95],
+    ['frances','A2','Presencial','Francés desde cero','Lunes y miércoles, 18:00 a 19:30',79],['frances','B1','Online','Francés para el trabajo','Martes y jueves, 20:00 a 21:00',72],
+    ['aleman','A2','Online','Alemán paso a paso','Lunes y miércoles, 20:00 a 21:00',72],['aleman','B1','Presencial','Alemán intermedio','Viernes, 17:00 a 20:00',79],
+    ['italiano','A2','Presencial','Italiano para viajar','Sábados, 10:30 a 13:00',69],['portugues','A2','Online','Portugués exprés','Martes y jueves, 8:00 a 9:00',69]];
+  var Q=[
+    ['She ___ to work by bus every day.',['go','goes','going'],1],['I ___ here since 2019.',['live','have lived','am living'],1],
+    ['If I ___ more time, I would travel more.',['have','had','would have'],1],['The report ___ by the team last week.',['wrote','was written','has written'],1],
+    ['I wish I ___ that earlier.',['know','had known','would know'],1],['Hardly ___ arrived when the meeting started.',['we had','had we','did we'],1]];
+  var HOURS=['10:00','12:30','17:00','18:30','20:00'];
+  /* Estado de la página: filtros, respuestas de la prueba, reserva y campos del formulario */
+  var S={lang:'todos',nivel:'todos',modo:'todos',quiz:{},day:-1,slot:'',curso:'',f:{}};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+  function chips(el,key,opts){ $(el).innerHTML=opts.map(function(o){return '<button type="button" class="chip" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(S[key]===o[0])+'">'+o[1]+'</button>'}).join('') }
+  function drawFilters(){
+    var L=[['todos','Todos']].concat(Object.keys(LANGS).map(function(k){return [k,LANGS[k].n]}));
+    chips('f-lang','lang',L); chips('glangs','lang',L.slice(1));
+    chips('f-nivel','nivel',[['todos','Todos'],['A2','A2'],['B1','B1'],['B2','B2'],['C1','C1']]);
+    chips('f-modo','modo',[['todos','Todas'],['Presencial','Presencial'],['Online','Online']]);
+  }
+  function drawCourses(){
+    var list=C.filter(function(c){return (S.lang==='todos'||c[0]===S.lang)&&(S.nivel==='todos'||c[1]===S.nivel)&&(S.modo==='todos'||c[2]===S.modo)});
+    $('count').textContent=list.length===1?'1 curso':list.length+' cursos';
+    $('cards').innerHTML=list.length?list.map(function(c){var t=LANGS[c[0]].n+' '+c[1]+' · '+c[3];
+      return '<article class="course"><div class="tags"><span class="tag">'+LANGS[c[0]].n+'</span><span class="tag lv">'+c[1]+'</span><span class="tag'+(c[2]==='Online'?' on':'')+'">'+c[2]+'</span></div><h3>'+c[3]+'</h3><div class="pr">'+c[5]+' <span class="eu">€</span><small>al mes</small></div><p>'+c[4]+'</p><a class="btn" href="#reserva" data-curso="'+esc(t)+'">Reservar clase de prueba</a></article>'}).join('')
+      :'<p class="none">Con esos filtros no hay grupo abierto este trimestre. Prueba otra modalidad o pide una clase individual.</p>';
+  }
+  function drawQuiz(){
+    $('quiz').innerHTML=Q.map(function(q,i){return '<div class="q"><p>'+(i+1)+'. '+esc(q[0]).replace('___','<em>_____</em>')+'</p><div class="frow" role="group" aria-label="Pregunta '+(i+1)+'">'+q[1].map(function(o,j){return '<button type="button" class="chip" data-q="'+i+'" data-a="'+j+'" aria-pressed="'+(S.quiz[i]===j)+'">'+o+'</button>'}).join('')+'</div></div>'}).join('');
+    var n=Object.keys(S.quiz).length, ok=0; Q.forEach(function(q,i){ if(S.quiz[i]===q[2])ok++ });
+    var lv=ok>=6?'C1':ok>=4?'B2':ok>=2?'B1':'A2';
+    $('r-bar').style.width=(n/Q.length*100)+'%'; $('r-n').textContent=n+' de '+Q.length+' contestadas';
+    $('r-level').textContent=n<Q.length?'…':lv; $('r-text').textContent=n<Q.length?'Contesta las seis preguntas.':'Has acertado '+ok+' de 6. Tu grupo orientativo es '+lv+'.';
+    $('r-go').dataset.lv=n<Q.length?'':lv;
+  }
+  var DAYS=[]; (function(){var d=new Date(), wd=['dom','lun','mar','mié','jue','vie','sáb']; while(DAYS.length<6){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1); if(d.getDay()!==0)DAYS.push({w:wd[d.getDay()],n:d.getDate(),t:wd[d.getDay()]+' '+d.getDate()})}})();
+  function drawBook(){
+    $('days').innerHTML=DAYS.map(function(d,i){return '<button type="button" class="day" data-day="'+i+'" aria-pressed="'+(S.day===i)+'">'+d.w+'<b>'+d.n+'</b></button>'}).join('');
+    $('slots').innerHTML=HOURS.map(function(h,j){var full=S.day>=0&&(S.day*2+j)%4===0; return '<button type="button" class="slot" data-slot="'+h+'"'+(S.day<0||full?' disabled':'')+' aria-pressed="'+(S.slot===h&&!full)+'">'+h+'</button>'}).join('');
+    $('pick').textContent=S.day>=0&&S.slot?'Clase de prueba el '+DAYS[S.day].t+' a las '+S.slot+'.':'Elige un día y una hora.';
+    var opts=['Todavía no lo sé'].concat(C.map(function(c){return LANGS[c[0]].n+' '+c[1]+' · '+c[3]}));
+    $('r-curso').innerHTML=opts.map(function(o){return '<option'+(o===S.curso?' selected':'')+'>'+esc(o)+'</option>'}).join('');
+  }
+  function drawAll(){drawFilters();drawCourses();drawQuiz();drawBook(); ['r-nombre','r-tel'].forEach(function(i){ if(S.f[i]!=null)$(i).value=S.f[i] }); spin()}
+
+  document.addEventListener('click',function(e){var b=e.target.closest('button,a'); if(!b)return;
+    if(b.dataset.k){S[b.dataset.k]=b.dataset.v; drawFilters(); drawCourses(); spin()}
+    else if(b.dataset.q){S.quiz[+b.dataset.q]=+b.dataset.a; drawQuiz()}
+    else if(b.dataset.day){S.day=+b.dataset.day; S.slot=''; drawBook()}
+    else if(b.dataset.slot){S.slot=b.dataset.slot; drawBook()}
+    else if(b.dataset.curso){S.curso=b.dataset.curso; drawBook()}
+    else if(b.id==='r-go'&&b.dataset.lv){S.nivel=b.dataset.lv; S.lang='ingles'; S.modo='todos'; drawFilters(); drawCourses(); spin()}
+  });
+  document.addEventListener('input',function(e){ if(e.target.id==='r-curso')S.curso=e.target.value; else if(e.target.id)S.f[e.target.id]=e.target.value });
+  $('f-res').addEventListener('submit',function(e){e.preventDefault(); var n=$('r-nombre'), t=$('r-tel'), ok=$('r-ok');
+    if(S.day<0||!S.slot){ok.hidden=false; ok.textContent='Elige primero un día y una hora.'; return}
+    if(!n.value.trim()){n.focus();return} if(!t.value.trim()){t.focus();return}
+    ok.hidden=false; ok.textContent='Reserva de ejemplo hecha para el '+DAYS[S.day].t+' a las '+S.slot+'. En la web real, la escuela la recibe al momento y te llega un recordatorio por WhatsApp.';
+    S.f={}; S.day=-1; S.slot=''; e.target.reset(); drawBook() });
+
+  /* Ocho páginas en una: la dirección #pagina decide cuál se ve */
+  var PAGES=['inicio','cursos','nivel','metodo','equipo','tarifas','empresas','reserva'];
+  function go(first){ var h=(location.hash||'#inicio').slice(1); if(PAGES.indexOf(h)<0)h='inicio';
+    PAGES.forEach(function(p){$('p-'+p).hidden=p!==h});
+    document.querySelectorAll('.tabs a').forEach(function(a){ if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current') });
+    if(first!==true)scrollTo(0,0) }
+  addEventListener('hashchange',go);
+
+  /* Globo 3D de puntos con un faro por idioma; gira hasta el idioma elegido */
+  var spin=function(){};
+  try{ if(window.THREE){
+    var box=$('gbox'), cv=$('globe');
+    var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    var scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(34,1,.1,50); cam.position.set(0,.5,8.6); cam.lookAt(0,-.25,0);
+    var g=new THREE.Group(); scene.add(g); var R=2.2;
+    function xyz(lat,lon,r){var ph=(90-lat)*Math.PI/180, th=(lon+180)*Math.PI/180; return new THREE.Vector3(-r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th))}
+    var N=1500, pos=new Float32Array(N*3); for(var i=0;i<N;i++){var y=1-2*(i+.5)/N, rr=Math.sqrt(1-y*y), a=i*2.399963; pos[i*3]=Math.cos(a)*rr*R; pos[i*3+1]=y*R; pos[i*3+2]=Math.sin(a)*rr*R}
+    var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    g.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xA9B8FF,size:.05,sizeAttenuation:true})));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(R*.985,48,32),new THREE.MeshBasicMaterial({color:0x1C2760})));
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(R*1.07,48,32),new THREE.MeshBasicMaterial({color:0x4A61E0,transparent:true,opacity:.22,side:THREE.BackSide})));
+    var home=xyz(40.4,-3.7,R), pins={};
+    Object.keys(LANGS).forEach(function(k){var L=LANGS[k], p=xyz(L.lat,L.lon,R);
+      var m=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial({color:0xFFD23F})); m.position.copy(p); g.add(m);
+      var halo=new THREE.Mesh(new THREE.RingGeometry(.11,.135,32),new THREE.MeshBasicMaterial({color:0xFFD23F,side:THREE.DoubleSide,transparent:true,opacity:.8})); halo.position.copy(p.clone().multiplyScalar(1.005)); halo.lookAt(p.clone().multiplyScalar(2)); g.add(halo);
+      var mid=home.clone().add(p).multiplyScalar(.5).normalize().multiplyScalar(R*1.18), curve=new THREE.QuadraticBezierCurve3(home,mid,p);
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(30)),new THREE.LineBasicMaterial({color:0xEE5429})));
+      pins[k]={m:m,halo:halo,p:p}});
+    var h0=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0xEE5429})); h0.position.copy(home); g.add(h0);
+    function face(p){return Math.atan2(-p.x,p.z)}
+    var rot=face(home), rotT=rot, drag=null, seen=true, t0=performance.now();
+    spin=function(){ rotT=face(S.lang!=='todos'&&pins[S.lang]?pins[S.lang].p:home); if(reduce)for(var i=0;i<60;i++)frame(t0) };
+    function size(){var w=box.clientWidth,h=box.clientHeight; if(!w||!h)return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix()}
+    function frame(now){var t=(now-t0)/1000; rot+=(rotT+(reduce||drag?0:Math.sin(t*.4)*.12)-rot)*.07; g.rotation.y=rot; g.rotation.x=.38;
+      Object.keys(pins).forEach(function(k){var on=S.lang===k, s=on?1.9+Math.sin(t*4)*.25:1; pins[k].m.scale.setScalar(on?1.6:1); pins[k].halo.scale.setScalar(s); pins[k].halo.material.opacity=on?1:.55});
+      renderer.render(scene,cam)}
+    function loop(now){ if(seen&&!$('p-inicio').hidden)frame(now); if(!reduce)requestAnimationFrame(loop) }
+    box.addEventListener('pointerdown',function(e){ if(e.target.closest('button'))return; drag={x:e.clientX,r:rotT} });
+    addEventListener('pointermove',function(e){ if(drag)rotT=drag.r+(e.clientX-drag.x)*.01 }); addEventListener('pointerup',function(){drag=null});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting},{threshold:.01}).observe(box);
+    if('ResizeObserver' in window)new ResizeObserver(function(){size(); if(reduce)frame(t0)}).observe(box); else addEventListener('resize',size);
+    size(); if(reduce)frame(t0); else requestAnimationFrame(loop);
+  }}catch(e){}
+
+  /* Arranque: recupera el estado si la página se recarga con una versión nueva */
+  function start(d){ if(d&&typeof d==='object')Object.keys(S).forEach(function(k){ if(d[k]!=null)S[k]=d[k] }); drawAll(); go(true) }
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot)hot.snapshot(function(){return S});
+  if(hot&&hot.ready)hot.ready(start); else start(hot&&hot.data||{});
+})();
+</script>
+</body>
+</html>
