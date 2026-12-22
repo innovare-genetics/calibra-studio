@@ -179,7 +179,7 @@ P['calculadora-clinicas'] = {
    y objeciones. Sin precios (regla de la web) y sin garantia (retirada el 17-dic-2026):
    no promete matriculas ni devoluciones. El formulario no lleva JS propio:
    initLead arma el correo con las etiquetas de este mismo formulario. */
-var VSL_ACADEMIAS = '';   // URL del video de la pagina (4:5). Vacio: la pagina sale sin video.
+var VSL_ACADEMIAS = '/media/campus-academias.mp4#t=0.1';   // URL del video de la pagina (4:5). Vacio: la pagina sale sin video.
 P['campus-academias'] = {
   t:'Campus online llave en mano para academias y centros de formación',
   d:'Montamos tu campus y subimos tu temario, tus vídeos y tus test. Entregado en dos semanas, con todo ya dentro.',
@@ -299,8 +299,8 @@ P['campus-academias'] = {
 
 /* Pagina de gracias de la landing de academias: a ella salta el formulario (data-gracias). Su
    trabajo es que la academia llegue a la llamada sabiendo que va a pasar y con el caso visto. */
-var VSL_GRACIAS = '';   // URL del video corto de gracias (4:5). Vacio: la pagina sale sin video.
-var VSL_RECORRIDO = ''; // URL del recorrido del campus por dentro (4:5). Vacio: no sale ni su titulo.
+var VSL_GRACIAS = '/media/gracias-academias.mp4#t=0.1';   // URL del video corto de gracias (4:5). Vacio: la pagina sale sin video.
+var VSL_RECORRIDO = '/media/recorrido-campus.mp4#t=0.1'; // URL del recorrido del campus por dentro (4:5). Vacio: no sale ni su titulo.
 P['gracias-academias'] = {
   t:'Solicitud recibida',
   d:'Hemos recibido tu solicitud. Te llamamos hoy.',
