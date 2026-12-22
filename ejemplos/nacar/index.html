@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nácar medicina estética, web de ejemplo</title>
+<meta name="claude:search" content="Web de ejemplo de una clínica de medicina estética ficticia llamada Nácar, hecha por Calibra Automation Studio como muestra de su pack Profesional. Cinco páginas en español: inicio con una perla en 3D, tratamientos con filtro, equipo, tarifas de muestra y contacto con formulario. Diseño claro en tonos perla y ciruela con tipografía de serifa. Demo de diseño web para clínica estética.">
+<meta name="robots" content="noindex">
+<style>@font-face{font-family:'Instrument Serif';src:url(../_lib/instrument-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Instrument Serif';src:url(../_lib/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Hanken Grotesk';src:url(../_lib/hanken-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>
+:root{ /* Plan: cinco páginas por pestañas; perla 3D irisada como emblema; composición editorial asimétrica sobre fondo perla */
+  --pearl:#F6F2F5; --shell:#ECE3EA; --ink:#241829; --ink-2:#6A5870; --line:#DBCEDA; --plum:#6B2B58; --plum-2:#4E1D40; --iris:linear-gradient(120deg,#CDBBF4,#F8CFC6 48%,#C2E9DD);
+  --display:"Instrument Serif","Times New Roman",serif; --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif; color-scheme:light}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--pearl);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em} h1 i,h2 i{color:var(--plum)}
+p{margin:0} a{color:inherit} img,canvas{max-width:100%;display:block}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;border:0;font:600 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn-pri{background:var(--plum);color:#fff} .btn-pri:hover{background:var(--plum-2);transform:translateY(-2px)}
+.btn-sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)} .btn-sec:hover{background:var(--ink);color:#fff}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--plum)}
+.h2{font-size:clamp(38px,5.4vw,68px)} .page{padding:64px 0 96px} [hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--ink);color:#E4D9E6;font:500 13px/1.3 var(--body);padding:9px 16px;text-align:center} .demo b{color:#F8CFC6;font-weight:600}
+.top{position:sticky;top:0;z-index:20;background:rgba(246,242,245,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font:400 30px/1 var(--display);text-decoration:none;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--iris);box-shadow:inset -3px -4px 6px rgba(107,43,88,.25),0 0 0 1px rgba(36,24,41,.08)}
+.tabs{display:flex;gap:4px;font-weight:500;font-size:15px}
+.tabs a{text-decoration:none;color:var(--ink-2);padding:9px 14px;border-radius:999px;white-space:nowrap} .tabs a:hover{color:var(--ink)} .tabs a[aria-current="page"]{background:var(--ink);color:#fff}
+.top .btn{padding:12px 18px}
+@media (max-width:900px){.top .wrap{flex-wrap:wrap;gap:10px}.tabs{order:3;width:100%;overflow-x:auto;padding-bottom:2px}.top .btn{padding:11px 16px}}
+</style>
+<div class="demo"><b>Ejemplo de diseño</b> · Calibra Automation Studio · Marca, personas, datos y precios ficticios</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><i aria-hidden="true"></i>Nácar</a>
+  <nav class="tabs" aria-label="Páginas"><a href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#equipo">Equipo</a><a href="#tarifas">Tarifas</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn btn-pri" href="#contacto">Pedir valoración</a>
+</div></header>
+
+<!-- ============ INICIO ============ -->
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(54px,8.4vw,124px);margin:20px 0 24px}
+.lead{font-size:20px;color:var(--ink-2);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.orb{position:relative;aspect-ratio:1/1.02;border-radius:50% 50% 46% 54%/52% 48% 52% 48%;background:var(--iris);overflow:hidden;min-width:0;box-shadow:inset 0 0 80px rgba(255,255,255,.7),0 50px 90px -50px rgba(107,43,88,.55)}
+.orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,rgba(255,255,255,.55) 28%,rgba(205,187,244,.5) 58%,rgba(107,43,88,.35));filter:blur(.5px)}
+#pearl{position:absolute;inset:0;width:100%;height:100%}
+.note{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;text-align:center;z-index:2;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border-radius:18px;padding:14px 18px;font-size:14px;line-height:1.35;box-shadow:0 14px 30px -18px rgba(36,24,41,.5)}
+.note b{display:block;font:400 22px/1.1 var(--display)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:72px 0;border-block:1px solid var(--line)}
+.facts div{padding:26px 26px 26px 0} .facts div+div{border-left:1px solid var(--line);padding-left:26px}
+.facts b{display:block;font:400 26px/1.1 var(--display);margin-bottom:6px} .facts span{color:var(--ink-2);font-size:15.5px}
+.feat{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.feat p.sub{color:var(--ink-2);margin:18px 0 26px;max-width:24em}
+.trow{display:grid;grid-template-columns:54px 1fr auto;gap:8px 18px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.trow:first-child{border-top:1.5px solid var(--ink)} .trow em{font:italic 400 22px/1 var(--display);color:var(--plum)}
+.trow h3{font-size:32px} .trow small{font-size:14px;color:var(--ink-2);white-space:nowrap} .trow p{grid-column:2/4;color:var(--ink-2);font-size:16px}
+.trow:hover h3{color:var(--plum)}
+.duo{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;margin-top:84px}
+.duo figure,.ph{margin:0;border-radius:28px;overflow:hidden;background:var(--shell);min-width:0;position:relative}
+.duo img,.ph img{width:100%;height:100%;object-fit:cover}
+.duo figure{height:420px}
+.cap{margin-top:12px;font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.orb{max-width:440px;margin-inline:auto;width:100%}.facts{grid-template-columns:1fr;margin:52px 0}.facts div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}.feat{grid-template-columns:1fr;gap:26px}.trow h3{font-size:26px}.duo{grid-template-columns:1fr;margin-top:56px}.duo figure{height:auto;aspect-ratio:16/11}}
+</style>
+<main>
+<section class="page" id="p-inicio"><div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Medicina estética</p>
+      <h1>Tu piel, con su <i>mejor luz</i>.</h1>
+      <p class="lead">Tratamientos médicos con valoración previa, resultado natural y revisión incluida. Una doctora te acompaña de principio a fin.</p>
+      <div class="cta"><a class="btn btn-pri" href="#contacto">Pedir valoración</a><a class="btn btn-sec" href="#tratamientos">Ver tratamientos</a></div>
+    </div>
+    <div class="orb" id="orb"><canvas id="pearl" role="img" aria-label="Perla irisada en tres dimensiones, emblema de la clínica"></canvas>
+      <div class="note"><b>Primera valoración</b>30 minutos con la doctora</div></div>
+  </div>
+  <div class="facts">
+    <div><b>Valoración médica primero</b><span>Estudiamos tu piel y te explicamos las opciones antes de cualquier tratamiento.</span></div>
+    <div><b>Resultado natural</b><span>Buscamos que te veas descansada y que sigas siendo tú.</span></div>
+    <div><b>Revisión incluida</b><span>A las dos semanas vemos juntas cómo ha quedado.</span></div>
+  </div>
+  <div class="feat">
+    <div><p class="eyebrow">Lo más pedido</p><h2 class="h2" style="margin-top:16px">Tres motivos por los que <i>nos visitan</i>.</h2>
+      <p class="sub">Cada tratamiento empieza con una valoración y termina con una revisión.</p><a class="btn btn-sec" href="#tratamientos">Todos los tratamientos</a></div>
+    <div>
+      <a class="trow" href="#tratamientos"><em>01</em><h3>Arrugas de expresión</h3><small>30 min</small><p>Frente, entrecejo y contorno de ojos con un gesto relajado.</p></a>
+      <a class="trow" href="#tratamientos"><em>02</em><h3>Hidratación profunda</h3><small>45 min</small><p>Luminosidad y elasticidad para piel apagada o deshidratada.</p></a>
+      <a class="trow" href="#tratamientos"><em>03</em><h3>Manchas con láser</h3><small>30 min</small><p>Tono uniforme en rostro, escote y manos.</p></a>
+    </div>
+  </div>
+  <div class="duo">
+    <figure><img src="img/recepcion.jpg" width="1280" height="720" alt="Recepción de la clínica con mostrador curvo y luz natural"></figure>
+    <figure><img src="img/detalle.jpg" width="800" height="800" loading="lazy" alt="Bandeja de cerámica con frascos de cuidado de la piel y una concha de nácar"></figure>
+  </div>
+  <p class="cap">Imágenes de muestra generadas con inteligencia artificial.</p>
+</div></section>
+
+<!-- ============ TRATAMIENTOS ============ -->
+<style>
+.phead{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:40px}
+.phead h1{font-size:clamp(46px,6.6vw,92px);margin-top:16px} .phead p{color:var(--ink-2);font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:10px 18px;font:600 14px/1 var(--body);color:var(--ink-2);cursor:pointer;transition:all .2s}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.tlist .trow{grid-template-columns:1fr auto}.tlist .trow p{grid-column:1/3}.tlist .trow span{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--plum);grid-column:1/3}
+.tlist small b{font:400 24px/1 var(--display);color:var(--ink);margin-left:10px}
+.tall{position:sticky;top:120px;height:560px}
+@media (max-width:900px){.phead,.tgrid{grid-template-columns:1fr;gap:22px}.tall{position:static;height:auto;aspect-ratio:4/5}}
+</style>
+<section class="page" id="p-tratamientos" hidden><div class="wrap">
+  <div class="phead"><div><p class="eyebrow">Tratamientos</p><h1>Rostro, piel y <i>cuerpo</i>.</h1></div>
+    <p>Elige una zona. La duración es orientativa y el precio de muestra es «desde»: lo cerramos en la valoración.</p></div>
+  <div class="tgrid">
+    <div>
+      <div class="chips" role="group" aria-label="Filtrar tratamientos"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="rostro" aria-pressed="false">Rostro</button><button type="button" data-f="piel" aria-pressed="false">Piel</button><button type="button" data-f="cuerpo" aria-pressed="false">Cuerpo</button></div>
+      <div class="tlist" id="tlist"></div>
+    </div>
+    <figure class="ph tall"><img src="img/tratamiento.jpg" width="864" height="1152" alt="Profesional con guantes valorando la piel del rostro de una paciente"></figure>
+  </div>
+</div></section>
+
+<!-- ============ EQUIPO ============ -->
+<style>
+.team{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.person{display:grid;grid-template-columns:1fr;gap:18px}
+.person .ph{aspect-ratio:4/5} .person h3{font-size:40px} .person .role{font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--plum);margin:8px 0 12px}
+.person p{color:var(--ink-2);max-width:30em}
+.person:nth-child(2){margin-top:72px}
+.quote{margin:84px 0 0;padding:44px;border-radius:32px;background:var(--iris);font:italic 400 clamp(28px,3.6vw,44px)/1.15 var(--display);color:var(--ink)}
+@media (max-width:900px){.team{grid-template-columns:1fr}.person:nth-child(2){margin-top:0}.quote{padding:28px;margin-top:52px}}
+</style>
+<section class="page" id="p-equipo" hidden><div class="wrap">
+  <div class="phead"><div><p class="eyebrow">Equipo</p><h1>Dos manos <i>expertas</i>.</h1></div><p>Te atiende siempre la misma persona, de la valoración a la revisión.</p></div>
+  <div class="team">
+    <article class="person"><figure class="ph"><img src="img/doctora.jpg" width="864" height="1152" alt="Retrato de la doctora de la clínica con bata blanca"></figure>
+      <div><h3>Dra. Alba Requena</h3><p class="role">Médica estética · Dirección médica</p><p>Valora cada caso y realiza los tratamientos médicos. Colegiada n.º 00/0000 (dato de ejemplo).</p></div></article>
+    <article class="person"><figure class="ph"><img src="img/enfermera.jpg" width="864" height="1152" loading="lazy" alt="Retrato de la enfermera de la clínica"></figure>
+      <div><h3>Noa Beltrán</h3><p class="role">Enfermera · Láser y cuidado de la piel</p><p>Lleva los tratamientos de láser y el seguimiento después de cada sesión.</p></div></article>
+  </div>
+  <p class="quote">Preferimos proponerte un tratamiento menos y que vuelvas contenta.</p>
+</div></section>
+
+<!-- ============ TARIFAS ============ -->
+<style>
+.rates{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rates th,.rates td{text-align:left;padding:20px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.rates thead th{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);border-bottom:1.5px solid var(--ink)}
+.rates tbody th{font:400 28px/1.1 var(--display)} .rates td:last-child{text-align:right;font:400 30px/1 var(--display);white-space:nowrap} .rates td.d{color:var(--ink-2);font-size:15px}
+.tag{display:inline-block;margin-top:22px;padding:7px 13px;border-radius:999px;background:var(--shell);font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.first{display:grid;grid-template-columns:auto 1fr auto;gap:10px 28px;align-items:center;margin:0 0 44px;padding:26px 30px;border-radius:26px;background:var(--ink);color:#fff}
+.first b{font:400 56px/1 var(--display)} .first h3{font-size:30px} .first p{color:#CDBFD0;font-size:15.5px}
+@media (max-width:900px){.rates td.d{display:none}.rates tbody th{font-size:22px}.rates td:last-child{font-size:24px}.first{grid-template-columns:1fr;padding:24px}}
+</style>
+<section class="page" id="p-tarifas" hidden><div class="wrap">
+  <div class="phead"><div><p class="eyebrow">Tarifas</p><h1>Precios <i>a la vista</i>.</h1></div><p>El presupuesto cerrado te lo damos por escrito en la valoración.</p></div>
+  <div class="first"><b>40 €</b><div><h3>Primera valoración</h3><p>30 minutos con la doctora. Se descuenta del primer tratamiento.</p></div><a class="btn btn-pri" href="#contacto" style="background:#fff;color:var(--ink)">Pedir valoración</a></div>
+  <table class="rates"><thead><tr><th scope="col">Tratamiento</th><th scope="col" class="d">Duración</th><th scope="col" style="text-align:right">Desde</th></tr></thead><tbody id="rates"></tbody></table>
+  <span class="tag">Precios de muestra</span>
+</div></section>
+
+<!-- ============ CONTACTO ============ -->
+<style>
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.info dl{margin:28px 0 0;display:grid;gap:18px} .info dt{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--plum);margin-bottom:6px} .info dd{margin:0;font-size:18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;padding:30px;border-radius:30px;box-shadow:0 30px 60px -40px rgba(36,24,41,.45)}
+form .full{grid-column:1/-1} label{display:block;font:600 13px/1 var(--body);margin-bottom:8px}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--pearl);font:400 16px/1.3 var(--body);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 4px rgba(107,43,88,.14)}
+textarea{min-height:92px;resize:vertical} form .btn{width:100%;justify-content:center}
+.ok{grid-column:1/-1;padding:14px 16px;border-radius:14px;background:var(--shell);color:var(--plum-2);font-weight:500;font-size:15px}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--ink-2)} .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:40;max-width:min(92vw,420px);padding:14px 18px;border-radius:16px;background:var(--ink);color:#fff;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:30px}form{grid-template-columns:1fr;padding:20px}}
+</style>
+<section class="page" id="p-contacto" hidden><div class="wrap">
+  <div class="contact">
+    <div class="info"><p class="eyebrow">Contacto</p><h1 style="font-size:clamp(46px,6.2vw,84px);margin-top:16px">Pide tu <i>valoración</i>.</h1>
+      <dl><div><dt>Horario</dt><dd>Lunes a viernes, de 10:00 a 20:00</dd></div><div><dt>Dónde</dt><dd>Avenida del Ejemplo, 8, 1.º · Tu ciudad</dd></div><div><dt>Teléfono</dt><dd>900 000 000</dd></div></dl>
+      <button class="btn btn-sec" type="button" data-wa style="margin-top:28px">Escribir por WhatsApp</button></div>
+    <form id="f-val" novalidate>
+      <div><label for="v-nombre">Nombre</label><input id="v-nombre" autocomplete="name" required></div>
+      <div><label for="v-tel">Teléfono</label><input id="v-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      <div><label for="v-trat">Qué te interesa</label><select id="v-trat"></select></div>
+      <div><label for="v-cuando">Cuándo prefieres</label><select id="v-cuando"><option>Por la mañana</option><option>A mediodía</option><option>Por la tarde</option></select></div>
+      <div class="full"><label for="v-msg">Cuéntanos qué te gustaría mejorar</label><textarea id="v-msg"></textarea></div>
+      <div class="full"><button class="btn btn-pri" type="submit">Pedir valoración</button></div>
+      <p class="ok" id="v-ok" hidden>Solicitud de ejemplo recibida. En la web real, la clínica la recibe al momento en su correo y en su WhatsApp.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Nácar medicina estética · marca ficticia</span><span>Ejemplo de diseño de Calibra Automation Studio · Pack Profesional, cinco páginas</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../_lib/three.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Tratamientos: una sola lista alimenta la página de tratamientos, las tarifas y el formulario */
+  var T=[
+    {n:'Arrugas de expresión',z:'rostro',d:'30 min',p:180,t:'Frente, entrecejo y contorno de ojos con un gesto relajado.'},
+    {n:'Relleno de labios',z:'rostro',d:'45 min',p:290,t:'Volumen y perfilado a tu medida, con resultado natural.'},
+    {n:'Ojeras',z:'rostro',d:'30 min',p:260,t:'Mirada descansada tratando el surco y el tono.'},
+    {n:'Hidratación profunda',z:'piel',d:'45 min',p:150,t:'Luminosidad y elasticidad para piel apagada o deshidratada.'},
+    {n:'Peeling médico',z:'piel',d:'40 min',p:90,t:'Renueva la superficie de la piel y afina el poro.'},
+    {n:'Manchas con láser',z:'piel',d:'30 min',p:120,t:'Tono uniforme en rostro, escote y manos.'},
+    {n:'Depilación láser',z:'cuerpo',d:'20 a 60 min',p:45,t:'Por zonas, con valoración del tipo de piel y de vello.'},
+    {n:'Flacidez corporal',z:'cuerpo',d:'50 min',p:110,t:'Firmeza en brazos, abdomen y piernas por sesiones.'}
+  ];
+  var ZN={rostro:'Rostro',piel:'Piel',cuerpo:'Cuerpo'}, filtro='todos';
+  function drawList(){
+    $('tlist').innerHTML=T.filter(function(x){return filtro==='todos'||x.z===filtro}).map(function(x){
+      return '<div class="trow"><span>'+ZN[x.z]+'</span><h3>'+x.n+'</h3><small>'+x.d+'<b>'+x.p+' €</b></small><p>'+x.t+'</p></div>'}).join('');
+    document.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===filtro?'true':'false')});
+  }
+  document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filtro=b.dataset.f;drawList()})});
+  drawList();
+  $('rates').innerHTML=T.map(function(x){return '<tr><th scope="row">'+x.n+'</th><td class="d">'+x.d+'</td><td>'+x.p+' €</td></tr>'}).join('');
+  $('v-trat').innerHTML='<option>Primera valoración</option>'+T.map(function(x){return '<option>'+x.n+'</option>'}).join('');
+
+  /* Cinco páginas en una: la dirección #pagina decide cuál se ve */
+  var PAGES=['inicio','tratamientos','equipo','tarifas','contacto'];
+  function go(first){
+    var h=(location.hash||'#inicio').slice(1); if(PAGES.indexOf(h)<0)h='inicio';
+    PAGES.forEach(function(p){$('p-'+p).hidden=p!==h});
+    document.querySelectorAll('.tabs a').forEach(function(a){ if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current') });
+    if(first!==true)scrollTo(0,0);
+  }
+  addEventListener('hashchange',go); go(true);
+
+  /* Perla 3D: esfera con barniz que refleja un degradado irisado. Sin WebGL queda la perla dibujada con CSS */
+  try{ if(window.THREE){
+    var orb=$('orb'), cv=$('pearl');
+    var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1;
+    var scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,50); cam.position.set(0,0,7.2);
+    var c=document.createElement('canvas'); c.width=512; c.height=256; var x=c.getContext('2d');
+    var g=x.createLinearGradient(0,0,512,0); [[0,'#A98AEF'],[.2,'#FFFFFF'],[.4,'#F59C8C'],[.6,'#7FD3BB'],[.8,'#FFFFFF'],[1,'#A98AEF']].forEach(function(s){g.addColorStop(s[0],s[1])});
+    x.fillStyle=g; x.fillRect(0,0,512,256); var v=x.createLinearGradient(0,0,0,256); v.addColorStop(0,'rgba(255,255,255,.55)'); v.addColorStop(.4,'rgba(255,255,255,0)'); v.addColorStop(1,'rgba(78,29,64,.8)'); x.fillStyle=v; x.fillRect(0,0,512,256);
+    var tex=new THREE.CanvasTexture(c); tex.mapping=THREE.EquirectangularReflectionMapping; tex.encoding=THREE.sRGBEncoding;
+    var env=new THREE.PMREMGenerator(renderer).fromEquirectangular(tex).texture; scene.environment=env;
+    scene.add(new THREE.AmbientLight(0xffffff,.35)); var k=new THREE.DirectionalLight(0xffffff,.9); k.position.set(-3,4,5); scene.add(k);
+    var grp=new THREE.Group(); scene.add(grp);
+    function pearl(r,col){return new THREE.Mesh(new THREE.SphereGeometry(r,64,48),new THREE.MeshPhysicalMaterial({color:col,roughness:.2,metalness:.38,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.2}))}
+    var big=pearl(1.32,0xF1ECF5); grp.add(big);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.012,10,160),new THREE.MeshStandardMaterial({color:0x6B2B58,roughness:.4,metalness:.6})); ring.rotation.x=1.15; grp.add(ring);
+    var s1=pearl(.24,0xF5E6EE), s2=pearl(.14,0xE9E0FA); grp.add(s1); grp.add(s2);
+    var tx=0, ty=0, rx=0, ry=0, seen=true, t0=performance.now();
+    function size(){var w=orb.clientWidth,h=orb.clientHeight; if(!w||!h)return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix()}
+    function frame(now){var t=(now-t0)/1000; rx+=(ty-rx)*.06; ry+=(tx-ry)*.06;
+      big.rotation.y=t*.25; grp.rotation.set(rx*.5,ry*.7,0); big.position.y=reduce?0:Math.sin(t*.9)*.06;
+      s1.position.set(Math.cos(t*.5)*1.9,Math.sin(t*.5)*1.9*Math.cos(1.15),Math.sin(t*.5)*1.9*Math.sin(1.15));
+      s2.position.set(Math.cos(t*.5+2.4)*1.9,Math.sin(t*.5+2.4)*1.9*Math.cos(1.15),Math.sin(t*.5+2.4)*1.9*Math.sin(1.15));
+      renderer.render(scene,cam)}
+    function loop(now){ if(seen&&!$('p-inicio').hidden)frame(now); if(!reduce)requestAnimationFrame(loop) }
+    addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse')return; tx=(e.clientX/innerWidth-.5); ty=(e.clientY/innerHeight-.5) });
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting},{threshold:.01}).observe(orb);
+    if('ResizeObserver' in window)new ResizeObserver(function(){size(); if(reduce)frame(t0)}).observe(orb); else addEventListener('resize',size);
+    size(); orb.classList.add('gl'); if(reduce)frame(t0); else requestAnimationFrame(loop);
+  }}catch(e){}
+
+  /* WhatsApp y formulario: es un ejemplo, así que se explica qué pasaría en la web real */
+  var toast=$('toast'), tt;
+  document.querySelectorAll('[data-wa]').forEach(function(b){b.addEventListener('click',function(){toast.textContent='En la web real, este botón abre WhatsApp con el número de la clínica.';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},4200)})});
+  $('f-val').addEventListener('submit',function(e){e.preventDefault();
+    var n=$('v-nombre'), t=$('v-tel'); if(!n.value.trim()){n.focus();return} if(!t.value.trim()){t.focus();return}
+    $('v-ok').hidden=false; e.target.reset() });
+})();
+</script>
+<style>.orb.gl::before{display:none}</style>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -34,6 +34,7 @@ const REVISADO = '2026-12-22';
 const PUBLICADO = {
   'campus-academias': '2026-12-02', 'calculadora-clinicas': '2026-11-23', 'gracias-academias': '2026-12-15',
   'asistente-despachos': '2026-12-22', 'gracias-asistente': '2026-12-22', 'desarrollo-a-medida': '2026-12-22', 'gracias-desarrollo': '2026-12-22',
+  'webs-a-precio-cerrado': '2026-12-22', 'gracias-webs': '2026-12-22',
   'servicios/software-a-medida': '2026-12-21', 'servicios/formacion-ia': '2026-12-21'
 };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -256,6 +257,7 @@ for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.
 fs.cpSync(path.join(SRC, 'marca'), path.join(OUT, 'marca'), { recursive: true });
 fs.cpSync(path.join(SRC, 'vendor'), path.join(OUT, 'vendor'), { recursive: true }); // three.js, para el robot de la portada
 fs.cpSync(path.join(SRC, 'media'), path.join(OUT, 'media'), { recursive: true });
+fs.cpSync(path.join(SRC, 'ejemplos'), path.join(OUT, 'ejemplos'), { recursive: true }); // webs de ejemplo, cada una con su HTML propio
 fs.cpSync(path.join(SRC, 'fonts'), path.join(OUT, 'fonts'), { recursive: true }); // tipografías propias (Geist, Michroma, JetBrains Mono; licencia OFL)
 
 /* el script del router vive inline en index.html: lo extraemos a app.js */

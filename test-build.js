@@ -9,7 +9,7 @@ const movidas = fs.readFileSync(path.join(__dirname, 'plataforma.txt'), 'utf8').
 const pages = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {
-    if (f.isDirectory()) walk(path.join(d, f.name));
+    if (f.isDirectory()) { if (f.name !== 'ejemplos') walk(path.join(d, f.name)); }
     else if (f.name === 'index.html' && !movidas.includes(path.relative(DIST, d) + '/')) pages.push(path.join(d, f.name));
   }
 })(DIST);
@@ -18,10 +18,10 @@ for (const r of movidas) assert(fs.readFileSync(path.join(DIST, r, 'index.html')
 assert(fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').includes('(via|ref)='), 'la portada no reenvía los enlaces de socios a la plataforma');
 
 /* Regla de la web: sin precios propios ni auditoría de pago.
-   Importes en euros solo en las ayudas públicas del Kit Digital y en la pregunta de inversión de los formularios de academias y del asistente. */
-const CON_EUROS = ['kit-digital', 'campus-academias', 'asistente-despachos'];
+   Importes en euros solo en las ayudas públicas del Kit Digital y en la pregunta de inversión de los formularios de academias y del asistente, y en la página de webs a precio cerrado. */
+const CON_EUROS = ['kit-digital', 'campus-academias', 'asistente-despachos', 'webs-a-precio-cerrado'];
 const PROHIBIDO = /precio cerrado, 8 días|se cobra|cobráis|se descuenta|Reservar auditoría|Reservar diagnóstico|diagnóstico exprés/i;
-const FUNNEL = ['campus-academias', 'gracias-academias', 'calculadora-clinicas', 'asistente-despachos', 'gracias-asistente', 'desarrollo-a-medida', 'gracias-desarrollo']; // landings de anuncios, con su propio texto
+const FUNNEL = ['campus-academias', 'gracias-academias', 'calculadora-clinicas', 'asistente-despachos', 'gracias-asistente', 'desarrollo-a-medida', 'gracias-desarrollo', 'webs-a-precio-cerrado', 'gracias-webs']; // landings de anuncios, con su propio texto
 
 for (const file of pages) {
   const route = path.relative(DIST, path.dirname(file)) || 'home';
@@ -65,4 +65,10 @@ const claves = new Set();
 assert(claves.size === 1, 'hay formularios con claves de Web3Forms distintas: ' + [...claves].join(', '));
 assert(!/kolpusites|kortex|Semanas \d|\d semanas|30 minutos|\[email@/i.test(home), 'quedan restos de la plantilla o plazos en la portada: ' + (home.match(/kolpusites|kortex|Semanas \d|\d semanas|30 minutos|\[email@/i) || [])[0]);
 assert(JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].some(n => n['@type'] === 'FAQPage'), 'la portada no lleva FAQPage');
+/* Webs de ejemplo: fuera de buscadores, rotuladas como ejemplo y sin llamadas a otros servidores. */
+for (const m of fs.readFileSync(path.join(DIST, 'webs-a-precio-cerrado', 'index.html'), 'utf8').matchAll(/href="\/ejemplos\/([a-z]+)\/"/g)) {
+  const ej = fs.readFileSync(path.join(DIST, 'ejemplos', m[1], 'index.html'), 'utf8');
+  assert(ej.includes('content="noindex"') && ej.includes('Ejemplo de diseño') && !/(src|href)="https?:/.test(ej), m[1] + ': ejemplo sin rotular, indexable o con recursos externos');
+  assert(fs.existsSync(path.join(DIST, 'ejemplos', m[1], 'portada.jpg')), m[1] + ': falta la portada');
+}
 console.log('sitio generado: ok (' + pages.length + ' páginas)');

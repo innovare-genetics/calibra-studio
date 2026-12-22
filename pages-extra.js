@@ -529,6 +529,80 @@ P['gracias-desarrollo'] = {
   '<p>Reúne ejemplos de cómo lo haces hoy: una hoja, un correo, un documento. Con eso preparamos un presupuesto más ajustado.</p>' + PIE
 };
 
+/* Webs a precio cerrado: la única página de la web con precios propios (decisión del 21-dic-2026). Embudo corto, de una llamada.
+   Los ejemplos viven en /ejemplos/, con marcas inventadas y su franja de «Ejemplo de diseño». */
+var VSL_WEBS = '';
+function ejemplo(slug, pack, nombre, que){ return '<a class="card" href="/ejemplos/' + slug + '/" target="_blank" rel="noopener"><img src="/ejemplos/' + slug + '/portada.jpg" width="800" height="538" loading="lazy" alt="Portada de la web de ejemplo ' + nombre + '" style="display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px"><h3>' + nombre + '</h3><p><b>Pack ' + pack + '.</b> ' + que + '</p></a>'; }
+P['webs-a-precio-cerrado'] = {
+  t:'Webs de diseño a precio cerrado, desde 350 €',
+  d:'Tu web de diseño, a precio cerrado y lista en días. Tres packs desde 350 € más IVA, con mantenimiento incluido en la cuota.',
+  h1:'Tu web de diseño, a precio cerrado y lista en días',
+  sub:'Desde 350 € + IVA. Diseño propio para tu negocio, adaptada al móvil y con alguien que la mantiene.',
+  crumb:[], landing:true,
+  html:
+  sellos(['Precio cerrado y a la vista', 'Lista en 5 a 10 días laborables', 'La web y el dominio son tuyos']) +
+  video(VSL_WEBS) +
+  '<p class="lead"><b>Antes de llamarte, te buscan.</b> Lo que encuentran decide si te escriben a ti o al siguiente. Te hacemos una web que se ve tan bien como trabajas, con el precio cerrado desde el primer día.</p>' +
+  boton('Quiero mi web') +
+
+  '<h2>Míralas por dentro</h2>' +
+  '<p>Tres webs de ejemplo, una por pack. Ábrelas y pruébalas en tu móvil: son diseños nuestros con marcas inventadas.</p>' +
+  '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
+  ejemplo('talo', 'Esencial', 'Talo, fisioterapia', 'Una página con una columna en 3D, tarifas, horario y petición de cita.') +
+  ejemplo('nacar', 'Profesional', 'Nácar, medicina estética', 'Cinco páginas, tratamientos con filtro, equipo y tarifas.') +
+  ejemplo('faro', 'Completa', 'Faro, escuela de idiomas', 'Ocho páginas, catálogo de cursos, prueba de nivel y reserva con día y hora.') + '</div>' +
+
+  '<h2>Tres packs, tres precios</h2>' +
+  fichas([
+    ['Esencial', 'Esencial · 350 €', '<b>29 € al mes.</b> Una página con hasta 6 secciones, formulario y botón de WhatsApp. 1 ronda de cambios. Lista en 5 días laborables.'],
+    ['Profesional', 'Profesional · 650 €', '<b>39 € al mes.</b> Hasta 5 páginas, una ficha por servicio, galería o blog y preparada para que te encuentren en tu zona. 2 rondas de cambios. Lista en 7 días laborables.'],
+    ['Completa', 'Completa · 1.000 €', '<b>59 € al mes.</b> Hasta 10 páginas, reservas o catálogo, textos trabajados y medición de visitas. 3 rondas de cambios. Lista en 10 días laborables.']]) +
+  '<p class="disc">Precios sin IVA. La cuota tiene una permanencia de 12 meses. Los días cuentan desde que tenemos tus textos, tus fotos y tu cuestionario.</p>' +
+
+  '<h2>Qué cubre la cuota</h2>' +
+  lista(['Alojamiento, dominio y certificado de seguridad', 'Copias de seguridad y vigilancia', 'Cambios pequeños de texto e imágenes, hasta 30 minutos al mes', 'Soporte por correo y WhatsApp']) +
+
+  '<h2>Cómo va</h2>' +
+  fichas([
+    ['01', 'Hablamos 15 minutos', 'Te llamamos el mismo día laborable y confirmamos el pack que te conviene.'],
+    ['02', 'Nos pasas lo tuyo', 'Un cuestionario corto con tus textos, fotos, colores y webs que te gustan. Pagas la mitad del alta.'],
+    ['03', 'Ves tu web', 'Te enseñamos el diseño funcionando y haces tus cambios.'],
+    ['04', 'Se publica', 'Pagas la otra mitad y nos quedamos cuidándola.']]) +
+  boton('Quiero mi web') +
+
+  '<h2 id="plan">Cuéntanos cómo es tu negocio</h2>' +
+  '<p>Te llamamos el mismo día laborable.</p>' +
+  solicitud({ asunto:'Web', origen:'la landing de webs', gracias:'/gracias-webs/', empresa:'Negocio', boton:'Quiero mi web', campos:
+    '<div><label for="l-sector">A qué os dedicáis</label><input id="l-sector" placeholder="Ej.: peluquería, reformas, clínica…" required></div>' +
+    elige('l-pack', 'Qué pack te interesa', ['Esencial, 350 €', 'Profesional, 650 €', 'Completa, 1.000 €', 'Ayudadme a elegir']) +
+    elige('l-when', 'Cuándo la quieres', ['Cuanto antes', 'En uno o dos meses', 'Más adelante']) +
+    '<div><label for="l-web">¿Tenéis ya web o dominio?</label><input id="l-web" placeholder="Ej.: tunegocio.es, o ninguno"></div>' }) +
+
+  '<h2>Preguntas frecuentes</h2>' +
+  preguntas([
+    ['¿Hay algún coste más?', 'El alta de tu pack y su cuota mensual, más IVA. Si pides algo fuera del pack, como una tienda online, un logotipo o páginas de más, te damos el precio antes de hacerlo.'],
+    ['¿Usáis plantillas?', 'Cada web se diseña con tus colores, tus fotos y tus textos. Los ejemplos enseñan el nivel de acabado que vas a tener.'],
+    ['¿Qué pasa a los 12 meses?', 'La cuota sigue mes a mes y la cancelas con 30 días de aviso. Si te vas, te llevas una copia de tu web y tu dominio.'],
+    ['¿Quién escribe los textos?', 'Nosotros, a partir de un cuestionario corto. Tú los revisas antes de publicar.'],
+    ['Ya tengo web, ¿la aprovecháis?', 'Aprovechamos lo que sirva: el dominio, las fotos y los textos. El diseño es nuevo.'],
+    ['¿Puedo empezar por el pack pequeño y ampliar?', 'Sí. Te damos el precio de la ampliación antes de empezarla.']]) +
+  boton('Quiero mi web') + PIE
+};
+P['gracias-webs'] = {
+  t:'Solicitud de tu web recibida',
+  d:'Hemos recibido tu solicitud. Te llamamos hoy.',
+  h1:'Solicitud recibida. Te llamamos hoy.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora.',
+  crumb:[], landing:true, noindex:true,
+  html:
+  fichas([
+    ['Hoy · 15 minutos', 'Una llamada', 'Vemos qué necesitas y confirmamos el pack.'],
+    ['Después', 'Tu cuestionario', 'Te enviamos las preguntas y el enlace para pagar la mitad del alta.'],
+    ['En unos días', 'Tu web, para verla', 'Te enseñamos el diseño funcionando y haces tus cambios.']]) +
+  '<h2>Ve adelantando</h2>' +
+  '<p>Elige tres webs que te gusten y reúne tu logotipo y tus mejores fotos. Con eso empezamos.</p>' + PIE
+};
+
 window.FRAG = {FORM:FORM, ROI:ROI};
 
 /* ---------- Plantilla de las páginas interiores ----------
