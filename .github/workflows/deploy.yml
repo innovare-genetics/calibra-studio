@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: '20'
       - name: Generar las paginas estaticas
-        run: node build-static.js --dominio https://studio.calibraautomation.com
+        run: node build-static.js --dominio https://www.calibraautomation.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

@@ -10,7 +10,7 @@
 
    Uso:
      node build-static.js                → genera ./dist
-     node build-static.js --dominio https://calibraautomation.com
+     node build-static.js --dominio https://www.calibraautomation.com
 
    Después sube ./dist a tu hosting. Funciona en cualquier sitio estático
    (Netlify, Vercel, Cloudflare Pages, S3, un Apache de toda la vida).
@@ -22,9 +22,10 @@ const vm = require('vm');
 
 const args = process.argv.slice(2);
 const di = args.indexOf('--dominio');
-const DOMAIN = (di > -1 && args[di + 1] ? args[di + 1] : 'https://calibraautomation.com').replace(/\/$/, '');
+const DOMAIN = (di > -1 && args[di + 1] ? args[di + 1] : 'https://www.calibraautomation.com').replace(/\/$/, '');
 const SRC = __dirname;
 const OUT = path.join(SRC, 'dist');
+const PLATAFORMA = 'https://platform.calibraautomation.com/'; // la web de producto vivía en este dominio
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* Fechas reales, no la del build: REVISADO se cambia a mano cuando se revisa el contenido. */
@@ -182,7 +183,8 @@ const homeDoc = fs.readFileSync(path.join(SRC, 'home.html'), 'utf8');
 const ckCss = index.slice(index.indexOf('/* cookies */'), index.indexOf('/* notice */'));
 const homePage = p => homeDoc
   .replace('<!--HEAD-->', seoHead('home', p) +
-    '\n<script>if(location.hash.indexOf("#/")===0)location.replace(location.hash.slice(1).replace(/\\/?$/,"/"))</script>' +
+    '\n<script>if(/[?&](via|ref)=/.test(location.search))location.replace("' + PLATAFORMA + '"+location.search);' + // enlaces de socios de la plataforma
+    'if(location.hash.indexOf("#/")===0)location.replace(location.hash.slice(1).replace(/\\/?$/,"/"))</script>' +
     '\n<style>.ckwrap{--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.18);--ink:#F5F7F8;--ink-2:#B4BABF;--panel-2:#151824;--cyan:#25D8EE;--iris:#8B6BFF;color:#F5F7F8;font-family:Geist,Arial,sans-serif}' +
     '.ckwrap h3,.ckwrap p{margin:0}.ck-b{font-family:inherit}\n' + ckCss + '</style>')
   .replace('</body>', '<script src="consent.js"></script>\n</body>');
@@ -291,6 +293,23 @@ fs.writeFileSync(path.join(OUT, 'feed.xml'),
   posts.map(r => `<item><title>${esc(PAGES[r].h1)}</title><link>${url(r)}</link><guid>${url(r)}</guid><description>${esc(PAGES[r].d)}</description></item>`).join('\n') +
   '\n</channel></rss>\n');
 
+
+/* Las URLs antiguas de la web de producto (plataforma.txt) redirigen a su subdominio. */
+for (const r of fs.readFileSync(path.join(SRC, 'plataforma.txt'), 'utf8').split('\n').filter(Boolean)) {
+  const to = PLATAFORMA + r;
+  fs.mkdirSync(path.join(OUT, r), { recursive: true });
+  fs.writeFileSync(path.join(OUT, r, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Calibra</title>
+<link rel="canonical" href="${to}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>
+</head><body style="background:#05060B;color:#F1F3FA;font-family:system-ui,sans-serif;padding:40px">
+<p>This page has moved to <a style="color:#A894FF" href="${to}">${to}</a>.</p>
+</body></html>
+`);
+}
 
 /* CNAME para dominio propio en GitHub Pages + .nojekyll */
 try {

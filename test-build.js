@@ -5,14 +5,17 @@ const fs = require('fs');
 const path = require('path');
 const DIST = path.join(__dirname, 'dist');
 
+const movidas = fs.readFileSync(path.join(__dirname, 'plataforma.txt'), 'utf8').split('\n').filter(Boolean);
 const pages = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {
     if (f.isDirectory()) walk(path.join(d, f.name));
-    else if (f.name === 'index.html') pages.push(path.join(d, f.name));
+    else if (f.name === 'index.html' && !movidas.includes(path.relative(DIST, d) + '/')) pages.push(path.join(d, f.name));
   }
 })(DIST);
 assert(pages.length >= 42, 'faltan páginas: ' + pages.length);
+for (const r of movidas) assert(fs.readFileSync(path.join(DIST, r, 'index.html'), 'utf8').includes('url=https://platform.calibraautomation.com/' + r + '"'), r + ': no redirige a la plataforma');
+assert(fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').includes('(via|ref)='), 'la portada no reenvía los enlaces de socios a la plataforma');
 
 /* Regla de la web: sin precios propios ni auditoría de pago.
    Importes en euros solo en las ayudas públicas del Kit Digital y en la pregunta de inversión del formulario de academias. */
