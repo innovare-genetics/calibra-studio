@@ -329,6 +329,206 @@ P['gracias-academias'] = {
   '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
 };
 
+/* ---------- Landings de los productos 2 y 4: asistente de web y correo, y desarrollo a medida ----------
+   Mismo embudo que la de academias. Los tres campos comunes, los desplegables y las preguntas se arman
+   con estas funciones; el vídeo sale cuando se rellena su URL. */
+var FLUJO_PRODUCTOS = 'https://app.calibraautomation.com/api/v1/webhooks/MsY2wFkInpgUQPqAVcg63';   // flujo «Productos · Solicitud» de Calibra
+function video(src){ return src ? '<video controls playsinline preload="metadata" src="' + src + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : ''; }
+function sellos(a){ return '<div class="strip" style="margin:0 0 30px">' + a.map(function(t){ return '<span><i></i><span>' + t + '</span></span>'; }).join('') + '</div>'; }
+function fichas(a){ return '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' + a.map(function(c){ return '<div class="card"><span class="k">' + c[0] + '</span><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div>'; }).join('') + '</div>'; }
+function lista(a){ return '<ul class="tick"><li>' + a.join('</li><li>') + '</li></ul>'; }
+function preguntas(a){ return '<div class="faq">' + a.map(function(q, i){ return '<details' + (i ? '' : ' open') + '><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>'; }
+function boton(t){ return '<div class="hero-cta" style="margin:26px 0 34px"><a class="btn btn-pri" href="#plan">' + t + '</a></div>'; }
+function elige(id, label, ops){ return '<div><label for="' + id + '">' + label + '</label><select id="' + id + '" required><option value="">Elige una opción</option><option>' + ops.join('</option><option>') + '</option></select></div>'; }
+function solicitud(o){
+  return '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="' + o.asunto + '" data-origen="' + o.origen + '" data-gracias="' + o.gracias + '" data-flujo="' + FLUJO_PRODUCTOS + '">' + W3F +
+    '<div><label for="l-name">Nombre</label><input id="l-name" autocomplete="name" required></div>' +
+    '<div><label for="l-org">' + o.empresa + '</label><input id="l-org" autocomplete="organization" required></div>' +
+    '<div><label for="l-tel">Teléfono móvil</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>' +
+    '<div><label for="l-mail">Correo</label><input id="l-mail" type="email" inputmode="email" autocomplete="email" required></div>' +
+    o.campos +
+    '<div class="full"><button class="btn btn-pri" type="submit" id="l-submit">' + o.boton + '</button></div>' +
+    '<p class="full disc" style="margin:0">Te llamamos el mismo día laborable y te escribimos por WhatsApp a ese móvil para confirmar la solicitud y la llamada. Al enviar aceptas la <a href="#/privacidad">política de privacidad</a>.</p></form>' +
+    '<div class="result" id="l-result" hidden><div class="bar"><p id="l-msg"></p><a class="btn btn-pri" id="l-mailto" href="#" hidden>Abrir en el correo</a></div></div></div>';
+}
+var PIE = '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>';
+
+var VSL_ASISTENTE = '', VSL_GRACIAS_ASISTENTE = '', VSL_PANEL = '';
+P['asistente-despachos'] = {
+  t:'Asistente de web y correo para despachos y asesorías',
+  d:'Un asistente contesta en tu web y deja los correos respondidos con tus cartas y tus documentos. Lo repetido sale solo y lo delicado lo apruebas tú.',
+  h1:'Cada consulta que entra en tu despacho, con la respuesta ya escrita',
+  sub:'Un asistente contesta en tu web y deja los correos respondidos con tus cartas y tus documentos. Lo repetido sale solo y lo delicado lo apruebas tú con un clic.',
+  crumb:[], landing:true,
+  html:
+  sellos(['Con tus cartas y tus documentos', 'Tú apruebas lo delicado', 'Datos en la Unión Europea']) +
+  video(VSL_ASISTENTE) +
+  '<p class="lead"><b>A tu despacho llegan cada día las mismas preguntas:</b> qué documentación hace falta, cuánto tarda, cómo se pide cita. Las contesta un abogado entre un cliente y otro, o esperan a mañana. Quien pregunta suele escribir a varios despachos a la vez.</p>' +
+  '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Quiero mi asistente</a></div>' +
+  '<p class="disc" style="margin:0 0 8px">En la llamada te decimos para qué fecha lo tendrías funcionando.</p>' +
+
+  '<h2>El reto es contestar a todos y seguir con los expedientes</h2>' +
+  '<p>El trabajo que se cobra es el del expediente. El correo de consultas se lleva las horas de en medio.</p>' +
+  fichas([
+    ['Síntoma 01', 'Las mismas preguntas, contestadas a mano cada día', 'La documentación para una nacionalidad, los pasos de una segunda oportunidad, cómo darse de alta de autónomo. La respuesta ya está escrita en algún correo antiguo: alguien la busca, la copia y la adapta.'],
+    ['Síntoma 02', 'La consulta de las ocho de la tarde espera a mañana', 'El formulario de la web entra fuera de horario. Cuando se contesta, esa persona puede haber hablado ya con otro despacho.'],
+    ['Síntoma 03', 'En el buzón general se mezcla todo', 'Consultas, clientes, proveedores y publicidad entran por el mismo sitio. Cuesta saber qué está contestado y quién lo contestó.']]) +
+
+  '<h2>Qué montamos</h2><p>Alcance cerrado y precio cerrado:</p>' +
+  lista(['Un asistente en tu web que contesta a cualquier hora con la información de tu despacho y recoge los datos de quien pregunta',
+    'La respuesta preparada para cada consulta que entra por correo, con tus cartas tipo y tus documentos adjuntos',
+    'Un panel para aprobar, corregir y enviar con un clic, desde tu propia dirección de correo',
+    '<b>Tus cartas tipo, una por servicio</b>, y tus documentos ya cargados',
+    'El hilo de cada conversación a la vista y el registro de quién contestó cada correo',
+    'Una formación en directo para tu equipo']) +
+
+  '<h2>Y esto pasa solo, cada día</h2>' +
+  fichas([
+    ['01', 'La carta de información sale sola', 'Alguien pide información de un servicio y recibe tu carta de ese servicio, con sus documentos, en el momento.'],
+    ['02', 'Las preguntas de siempre se contestan solas en tu web', 'Horario, dirección, documentación y cómo pedir cita, a cualquier hora.'],
+    ['03', 'Lo delicado te espera con la respuesta escrita', 'El caso concreto de una persona, los honorarios a medida y las quejas llegan al panel ya redactados. Tú revisas y envías.'],
+    ['04', 'El asistente de la web te pasa la conversación', 'Informa de tus servicios y, cuando la persona quiere hablar de su caso, recoge sus datos y te avisa.']]) +
+  boton('Quiero mi asistente') +
+
+  '<h2>Lo que puedes comprobar antes de decidir</h2>' +
+  lista(['<b>Funciona hoy en ENSAL</b>, academia de oposiciones y escuela de negocios: el asistente contesta en su web y el panel prepara las respuestas a las consultas de información.',
+    '<b>El asistente se presenta como inteligencia artificial e informa.</b> La valoración de cada caso es siempre de tu despacho.',
+    '<b>Solo sale solo lo que tú has aprobado antes:</b> la carta que has escrito tú.',
+    '<b>Los datos se quedan en la Unión Europea</b> y firmamos el contrato de encargado de tratamiento antes de conectar el buzón.',
+    '<b>Se cancela con 30 días de aviso</b>, cuando tú decidas.']) +
+
+  '<h2>Para quién es esto</h2>' +
+  '<p>Funciona si tu despacho o asesoría recibe cada día consultas de posibles clientes por la web y por correo, y hoy las contesta alguien del equipo a mano. Si casi todo tu trabajo llega por recomendación y por teléfono, te conviene otra solución y te lo decimos en la llamada.</p>' +
+
+  '<h2 id="plan">El asistente de tu despacho</h2>' +
+  '<p>Rellena esto y te llamamos el mismo día laborable. En la llamada te damos el número cerrado y la fecha.</p>' +
+  solicitud({ asunto:'Asistente', origen:'la landing del asistente', gracias:'/gracias-asistente/', empresa:'Despacho o asesoría', boton:'Quiero mi asistente', campos:
+    elige('l-tipo', 'Qué sois', ['Despacho de abogados', 'Asesoría o gestoría', 'Las dos cosas', 'Otro negocio']) +
+    elige('l-consultas', 'Consultas nuevas a la semana, aproximadamente', ['Menos de 10', 'Entre 10 y 30', 'Entre 30 y 100', 'Más de 100']) +
+    elige('l-quien', 'Quién las contesta hoy', ['Un abogado o asesor', 'Una persona de administración', 'Quien puede, según el día', 'Ya va automático']) +
+    elige('l-when', 'Cuándo lo quieres funcionando', ['Cuanto antes', 'En uno o dos meses', 'Más adelante', 'Todavía estoy comparando']) +
+    elige('l-presu', 'Inversión inicial prevista', ['Menos de 1.000 €', 'Entre 1.000 y 3.000 €', 'Más de 3.000 €', 'Lo estoy valorando']) +
+    '<div><label for="l-web">Dirección de vuestra web</label><input id="l-web" inputmode="url" placeholder="Ej.: tudespacho.es"></div>' }) +
+
+  '<h2>Lo que nos preguntan en la primera llamada</h2>' +
+  preguntas([
+    ['¿Contesta solo o lo reviso yo?', 'Las dos cosas. Tu carta de información sale sola, porque la has escrito tú antes. Todo lo demás te espera en el panel con la respuesta escrita y sale cuando tú la apruebas.'],
+    ['¿Puede dar asesoramiento jurídico?', 'El asistente informa de tus servicios, de la documentación y de los pasos. La valoración de cada caso es siempre de tu despacho: cuando alguien la pide, el asistente te pasa la conversación.'],
+    ['¿Suena a mi despacho?', 'Sí. Escribe con tus cartas, tu saludo y tu firma, y adjunta tus documentos. Las respuestas salen desde tu dirección de correo.'],
+    ['¿Qué pasa con los datos y el secreto profesional?', 'Los datos se quedan en la Unión Europea y firmamos el contrato de encargado de tratamiento antes de conectar el buzón.'],
+    ['¿Hay que cambiar de correo o de web?', 'Sigues con tu correo y con tu web. El asistente se instala en tu web y tu buzón nos reenvía una copia de lo que entra.'],
+    ['¿También atiende WhatsApp?', 'Sí, como ampliación. Empezamos por la web y el correo, y lo añadimos cuando lo necesites.'],
+    ['¿Cuánto cuesta?', 'Un alta y una cuota mensual, las dos cerradas. Te damos el número en la llamada, antes de empezar, y se mantiene hasta el final.'],
+    ['¿Y si queremos dejarlo?', 'Treinta días de aviso y listo. Tus cartas, tus documentos y tu historial de correos son tuyos y te los llevas.']]) +
+  boton('Quiero mi asistente') + PIE
+};
+P['gracias-asistente'] = {
+  t:'Solicitud del asistente recibida',
+  d:'Hemos recibido tu solicitud del asistente. Te llamamos hoy.',
+  h1:'Solicitud recibida. Te llamamos hoy.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Esto es lo que va a pasar.',
+  crumb:[], landing:true, noindex:true,
+  html:
+  video(VSL_GRACIAS_ASISTENTE) +
+  fichas([
+    ['Hoy · 3 minutos', 'Una llamada corta', 'Confirmamos que el asistente encaja con tu despacho y fijamos la llamada larga para el día que te venga bien.'],
+    ['Antes de la llamada', 'Lo ves por dentro', 'Te enviamos un recorrido del panel y el caso de ENSAL, para que llegues con todo visto.'],
+    ['La llamada · 30 a 45 minutos', 'Precio, fecha y hueco', 'Sales con el precio cerrado, la fecha de entrega y tu hueco reservado.']]) +
+  (VSL_PANEL ? '<h2>El panel por dentro</h2>' + video(VSL_PANEL) : '') +
+  '<h2>Así funciona ya</h2>' +
+  lista(['En producción en ENSAL, con consultas reales cada día.', 'Cartas por servicio, con sus documentos adjuntos.', 'Un panel donde se ve el hilo entero de cada conversación.']) +
+  '<h2>Ve adelantando</h2>' +
+  '<p>Reúne tus cartas tipo y los documentos que adjuntas. Con eso empezamos el mismo día de la firma.</p>' + PIE
+};
+
+/* Sin un solo precio en toda la página, tampoco en el formulario: todo va bajo presupuesto (decisión del 22-dic-2026). */
+var VSL_DESARROLLO = '', VSL_GRACIAS_DESARROLLO = '';
+P['desarrollo-a-medida'] = {
+  t:'Desarrollo de software e IA a medida para empresas y autónomos',
+  d:'Diseñamos, construimos y mantenemos el software y las automatizaciones que tu negocio necesita. Por fases y con el presupuesto cerrado antes de empezar.',
+  h1:'Tu equipo de desarrollo e inteligencia artificial, sin ampliar plantilla',
+  sub:'Diseñamos, construimos y mantenemos el software y las automatizaciones que tu negocio necesita. Por fases y con el presupuesto cerrado antes de empezar.',
+  crumb:[], landing:true,
+  html:
+  sellos(['A medida de tu negocio', 'Presupuesto cerrado antes de empezar', 'El código es tuyo']) +
+  video(VSL_DESARROLLO) +
+  '<p class="lead"><b>Sabes lo que te hace falta:</b> un programa que junte lo que hoy está repartido en hojas de cálculo, una aplicación para tus clientes, una IA que se encargue del trabajo repetitivo. Tener un desarrollador en plantilla para eso es un sueldo todos los meses, haya trabajo o no. Con nosotros encargas lo que necesitas, cuando lo necesitas.</p>' +
+  '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Pedir presupuesto</a></div>' +
+  '<p class="disc" style="margin:0 0 8px">Te llamamos el mismo día laborable.</p>' +
+
+  '<h2>Tu negocio avanza a la velocidad de sus herramientas</h2>' +
+  fichas([
+    ['01', 'El trabajo vive en hojas de cálculo, correos y WhatsApp', 'Cada dato se copia tres veces y solo una persona sabe dónde está todo.'],
+    ['02', 'Pagas programas que hacen la mitad de lo que necesitas', 'La otra mitad la hace tu equipo a mano.'],
+    ['03', 'La IA ya está cambiando tu sector', 'Quien la pone a trabajar primero responde antes y dedica las horas a vender.']]) +
+
+  '<h2>Qué desarrollamos</h2>' +
+  lista(['<b>Programas de gestión a tu medida</b>: clientes, pedidos, partes de trabajo, facturación y paneles',
+    '<b>Aplicaciones web y portales</b> para tus clientes o tu equipo',
+    '<b>Inteligencia artificial conectada a tus datos</b>: asistentes, lectura de documentos y respuestas preparadas',
+    '<b>Automatizaciones</b> que quitan trabajo manual',
+    '<b>Conexión entre los programas</b> que ya usas',
+    '<b>Mantenimiento y mejoras</b>, también de lo que ya tienes']) +
+
+  '<h2>Cómo trabajamos</h2>' +
+  fichas([
+    ['01', 'Nos cuentas qué necesitas', 'Una llamada para entender tu negocio y lo que quieres resolver.'],
+    ['02', 'Recibes tu presupuesto por fases', 'Qué se entrega en cada una, en qué orden y con el precio cerrado.'],
+    ['03', 'Construimos', 'Cada fase dura de 7 a 10 días laborables y termina con algo que ya puedes usar. La primera incluye el análisis y el diseño.'],
+    ['04', 'Lo mantenemos', 'Vigilancia, copias, arreglos y mejoras, con una cuota mensual a tu medida.']]) +
+  boton('Pedir presupuesto') +
+
+  '<h2>Un equipo completo, solo cuando lo necesitas</h2>' +
+  '<div class="tablewrap"><table class="tbl"><thead><tr><th></th><th>Desarrollador en plantilla</th><th>Calibra</th></tr></thead><tbody>' +
+  [['Qué pagas', 'Un sueldo todos los meses', 'Las fases que encargas'],
+   ['Para empezar', 'Selección, contrato y adaptación', 'Una llamada y un presupuesto'],
+   ['Conocimientos', 'Los de una persona', 'Desarrollo, diseño, IA y automatización'],
+   ['Cuando hay menos trabajo', 'El sueldo sigue', 'Paras y retomas con la siguiente fase'],
+   ['Mantenimiento', 'Dentro de su jornada', 'Una cuota ajustada a lo que usas']].map(function(f){ return '<tr><td><b>' + f[0] + '</b></td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>'; }).join('') +
+  '</tbody></table></div>' +
+
+  '<h2>Lo barato sale caro</h2>' +
+  '<p>Un desarrollo mal planteado se paga dos veces: cuando se hace y cuando se rehace. Por eso empezamos por el análisis, cerramos el alcance de cada fase antes de construirla y te enseñamos el resultado funcionando antes de pasar a la siguiente.</p>' +
+  lista(['El código y los datos son tuyos.', 'Los datos se quedan en la Unión Europea.', 'Recibes una guía de uso y acompañamos a tu equipo al empezar.']) +
+
+  '<h2>Para quién es</h2>' +
+  '<p>Para autónomos y empresas de cualquier sector que quieren desarrollo profesional y prefieren subcontratarlo: porque el trabajo va por temporadas, porque quieren a alguien que lo mantenga o porque quieren poner la IA a trabajar en su negocio.</p>' +
+
+  '<h2 id="plan">Cuéntanos qué necesitas</h2>' +
+  '<p>Te llamamos el mismo día laborable y preparamos tu presupuesto.</p>' +
+  solicitud({ asunto:'Desarrollo a medida', origen:'la landing de desarrollo a medida', gracias:'/gracias-desarrollo/', empresa:'Empresa o actividad', boton:'Pedir presupuesto', campos:
+    elige('l-tamano', 'Cuántos sois', ['Solo yo', 'De 2 a 10', 'De 11 a 50', 'Más de 50']) +
+    elige('l-que', 'Qué necesitas', ['Un programa a medida', 'Una aplicación o portal', 'Inteligencia artificial', 'Automatizar tareas', 'Mantener o mejorar lo que ya tengo', 'Todavía lo estoy pensando']) +
+    elige('l-when', 'Cuándo lo quieres', ['Cuanto antes', 'En uno o dos meses', 'Más adelante']) +
+    '<div class="full"><label for="l-detalle">Cuéntanoslo en dos líneas</label><textarea id="l-detalle" rows="3" required></textarea></div>' }) +
+
+  '<h2>Preguntas frecuentes</h2>' +
+  preguntas([
+    ['¿Cuánto cuesta?', 'Depende de lo que necesites, y lo sabes antes de empezar: te damos un presupuesto cerrado, fase por fase.'],
+    ['¿El presupuesto tiene compromiso?', 'Es gratuito y decides tú. Puedes encargar la primera fase y seguir cuando la veas funcionando.'],
+    ['¿Cuánto tardáis?', 'Cada fase dura de 7 a 10 días laborables. El número de fases va en tu presupuesto.'],
+    ['¿De quién es el código?', 'Tuyo. El código, los datos y los accesos son de tu empresa.'],
+    ['¿Qué pasa cuando termináis?', 'Tú eliges: lo mantenemos con una cuota mensual o te lo entregamos con su guía para que lo lleve quien quieras.'],
+    ['¿Podéis seguir con algo que ya tenemos?', 'Sí. Lo revisamos primero y te decimos qué se aprovecha.'],
+    ['¿Necesito saber de tecnología?', 'Con que nos cuentes cómo trabajas es suficiente. Del resto nos encargamos nosotros.']]) +
+  boton('Pedir presupuesto') + PIE
+};
+P['gracias-desarrollo'] = {
+  t:'Solicitud de presupuesto recibida',
+  d:'Hemos recibido tu solicitud de presupuesto. Te llamamos hoy.',
+  h1:'Solicitud recibida. Te llamamos hoy.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Esto es lo que va a pasar.',
+  crumb:[], landing:true, noindex:true,
+  html:
+  video(VSL_GRACIAS_DESARROLLO) +
+  fichas([
+    ['Hoy', 'Una llamada corta', 'Para entender qué necesitas y fijar la llamada larga.'],
+    ['Antes de la llamada', 'Cómo trabajamos', 'Te enviamos el proceso, paso a paso, para que llegues con todo claro.'],
+    ['La llamada · 30 a 45 minutos', 'Tu presupuesto', 'Vemos tu presupuesto por fases y la fecha de inicio.']]) +
+  '<h2>Ve adelantando</h2>' +
+  '<p>Reúne ejemplos de cómo lo haces hoy: una hoja, un correo, un documento. Con eso preparamos un presupuesto más ajustado.</p>' + PIE
+};
+
 window.FRAG = {FORM:FORM, ROI:ROI};
 
 /* ---------- Plantilla de las páginas interiores ----------

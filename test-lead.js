@@ -97,6 +97,8 @@ const q = new URLSearchParams(r.flujo.o.body.toString());
 assert.deepStrictEqual(
   ['nombre', 'academia', 'telefono', 'correo', 'alumnos', 'profesores', 'altas', 'cuando', 'inversion', 'plataforma', 'anuncio'].map(k => q.get(k)),
   ['Ana', 'Academia Sol', '656905649', 'ana@sol.es', '300', '30', 'Secretaría, a mano', 'Cuanto antes', 'Entre 1.000 y 3.000 €', '', 'v1-clases']);
+assert.strictEqual(q.get('producto'), 'Academia');
+assert.match(q.get('respuestas'), /Quién da de alta a los alumnos hoy: Secretaría, a mano/);   // los demás productos se leen de aquí
 delete global.location;
 assert.strictEqual(run(academia, {}, attrsAcad).flujo, null, 'academias: sin data-flujo no debe llamar a Calibra');
 

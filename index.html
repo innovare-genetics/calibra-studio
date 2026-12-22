@@ -871,6 +871,7 @@ function initLead(){
       var m={nombre:'l-name',academia:'l-org',telefono:'l-tel',correo:'l-mail',alumnos:'l-alumnos',profesores:'l-profes',altas:'l-altas',cuando:'l-when',inversion:'l-presu',plataforma:'l-soft'};
       var p=new URLSearchParams(); for(var k in m) p.append(k,val[m[k]]||'');
       p.append('anuncio',utm?decodeURIComponent(utm[1]):'');
+      p.append('producto',f.getAttribute('data-asunto')||''); p.append('respuestas',lineas.join('\n'));
       try{fetch(flujo,{method:'POST',mode:'no-cors',keepalive:true,body:p}).catch(function(){});}catch(e){}
     }
     function done(ok){
