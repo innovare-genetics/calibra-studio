@@ -413,7 +413,7 @@ function solicitud(o){
 }
 var PIE = '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>';
 
-var VSL_ASISTENTE = '', VSL_GRACIAS_ASISTENTE = '/media/gracias-asistente.mp4#t=0.1', VSL_COMO_ASISTENTE = '/media/como-asistente.mp4#t=0.1';
+var VSL_ASISTENTE = '/media/asistente-pagina.mp4#t=0.1', VSL_GRACIAS_ASISTENTE = '/media/gracias-asistente.mp4#t=0.1', VSL_COMO_ASISTENTE = '/media/como-asistente.mp4#t=0.1';
 P['asistente-despachos'] = {
   t:'Asistente de web y correo para despachos y asesorías',
   d:'Un asistente contesta en tu web y deja los correos respondidos con tus cartas y tus documentos. Lo repetido sale solo y lo delicado lo apruebas tú.',
@@ -567,7 +567,7 @@ P['gracias-asistente'] = {
 };
 
 /* Sin un solo precio en toda la página, tampoco en el formulario: todo va bajo presupuesto (decisión del 22-dic-2026). */
-var VSL_DESARROLLO = '', VSL_GRACIAS_DESARROLLO = '/media/gracias-desarrollo.mp4#t=0.1', VSL_COMO_DESARROLLO = '/media/como-desarrollo.mp4#t=0.1';
+var VSL_DESARROLLO = '/media/desarrollo-pagina.mp4#t=0.1', VSL_GRACIAS_DESARROLLO = '/media/gracias-desarrollo.mp4#t=0.1', VSL_COMO_DESARROLLO = '/media/como-desarrollo.mp4#t=0.1';
 P['desarrollo-a-medida'] = {
   t:'Desarrollo de software e IA a medida para empresas y autónomos',
   d:'Un equipo externo que diseña, construye y mantiene tu software. Mucho más barato que un programador en plantilla, por entregas y con plazos muy cortos.',
@@ -733,7 +733,7 @@ P['gracias-desarrollo'] = {
 
 /* Webs a precio cerrado: la única página de la web con precios propios (decisión del 21-dic-2026). Embudo corto, de una llamada.
    Los ejemplos viven en /ejemplos/, con marcas inventadas y su franja de «Ejemplo de diseño». */
-var VSL_WEBS = '', VSL_GRACIAS_WEBS = '/media/webs-pagina.mp4#t=0.1';
+var VSL_WEBS = '/media/webs-pagina.mp4#t=0.1', VSL_GRACIAS_WEBS = '/media/webs-pagina.mp4#t=0.1';
 function ejemplo(slug, pack, nombre, que){ return '<a class="card" href="/ejemplos/' + slug + '/" target="_blank" rel="noopener"><img src="/ejemplos/' + slug + '/portada.jpg" width="800" height="538" loading="lazy" alt="Portada de la web de ejemplo ' + nombre + '" style="display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px"><h3>' + nombre + '</h3><p><b>Pack ' + pack + '.</b> ' + que + '</p></a>'; }
 var EJEMPLOS_WEB = '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
   ejemplo('talo', 'Esencial', 'Talo, fisioterapia', 'Una página con una columna en 3D, tarifas, horario y petición de cita.') +
