@@ -35,7 +35,7 @@ const PUBLICADO = {
   'campus-academias': '2026-12-02', 'calculadora-clinicas': '2026-11-23', 'gracias-academias': '2026-12-15',
   'asistente-despachos': '2026-12-22', 'gracias-asistente': '2026-12-22', 'desarrollo-a-medida': '2026-12-22', 'gracias-desarrollo': '2026-12-22',
   'webs-a-precio-cerrado': '2026-12-22', 'gracias-webs': '2026-12-22',
-  'servicios/software-a-medida': '2026-12-21', 'servicios/formacion-ia': '2026-12-21'
+  'servicios/software-a-medida': '2026-12-21'
 };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const isoEs = s => { const m = /(\d{1,2}) de (\w+) de (\d{4})/.exec(s); return `${m[3]}-${String(MESES.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
@@ -300,9 +300,9 @@ fs.writeFileSync(path.join(OUT, 'feed.xml'),
   '\n</channel></rss>\n');
 
 
-/* Las URLs antiguas de la web de producto (plataforma.txt) redirigen a su subdominio. */
-for (const r of fs.readFileSync(path.join(SRC, 'plataforma.txt'), 'utf8').split('\n').filter(Boolean)) {
-  const to = PLATAFORMA + r;
+/* Las URLs antiguas de la web de producto (plataforma.txt) redirigen a su subdominio. Las páginas retiradas de esta web, a la que las sustituye. */
+const VIEJAS = fs.readFileSync(path.join(SRC, 'plataforma.txt'), 'utf8').split('\n').filter(Boolean).map(r => [r, PLATAFORMA + r]);
+for (const [r, to] of [...VIEJAS, ['servicios/formacion-ia', url('servicios')]]) {
   fs.mkdirSync(path.join(OUT, r), { recursive: true });
   fs.writeFileSync(path.join(OUT, r, 'index.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

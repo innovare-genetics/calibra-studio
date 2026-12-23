@@ -611,7 +611,7 @@ window.FRAG = {FORM:FORM, ROI:ROI};
    Cabecera oscura con titular, botones y una pantalla de ejemplo (p.viz), y el cuerpo partido en un bloque por cada <h2>. */
 var VIZ_DE = {
   'servicios/agentes-ia': 'agentes', 'servicios/automatizacion-procesos': 'auto', 'servicios/documentos-facturas': 'docs', 'servicios/integracion-erp-crm': 'logos',
-  'servicios/software-a-medida': 'panel', 'servicios/formacion-ia': 'asistente', 'servicios/auditoria-ia': 'analisis', 'servicios/diseno-web': 'web', 'servicios/campus-online': 'campus',
+  'servicios/software-a-medida': 'panel', 'servicios/auditoria-ia': 'analisis', 'servicios/diseno-web': 'web', 'servicios/campus-online': 'campus',
   'sectores/asesorias-gestorias': 'docs', 'sectores/seguros': 'asistente', 'sectores/industria': 'panel', 'sectores/clinicas': 'chat', 'sectores/academias': 'campus',
   'casos': 'campus', 'metodo': 'piloto', 'comparativas/n8n-vs-make': 'auto', 'comparativas/n8n-vs-zapier': 'auto', 'comparativas/rpa-vs-ia': 'agentes', 'comparativas/agencia-vs-equipo-interno': 'informe',
   'blog/flujo-facturas-proveedor': 'docs', 'blog/agentes-ia-vs-automatizacion-determinista': 'agentes', 'blog/automatizar-asesoria-fiscal': 'docs', 'blog/cuanto-cuesta-automatizar-proceso-ia': 'analisis'

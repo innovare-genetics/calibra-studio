@@ -10,7 +10,7 @@ const pages = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {
     if (f.isDirectory()) { if (f.name !== 'ejemplos') walk(path.join(d, f.name)); }
-    else if (f.name === 'index.html' && !movidas.includes(path.relative(DIST, d) + '/')) pages.push(path.join(d, f.name));
+    else if (f.name === 'index.html' && ![...movidas, 'servicios/formacion-ia/'].includes(path.relative(DIST, d) + '/')) pages.push(path.join(d, f.name));
   }
 })(DIST);
 assert(pages.length >= 42, 'faltan páginas: ' + pages.length);
@@ -80,4 +80,7 @@ for (const m of fs.readFileSync(path.join(DIST, 'webs-a-precio-cerrado', 'index.
   assert(ej.includes('content="noindex"') && ej.includes('Ejemplo de diseño') && !/(src|href)="https?:/.test(ej), m[1] + ': ejemplo sin rotular, indexable o con recursos externos');
   assert(fs.existsSync(path.join(DIST, 'ejemplos', m[1], 'portada.jpg')), m[1] + ': falta la portada');
 }
+/* La formación bonificable ya no se ofrece: su dirección antigua lleva a Soluciones y nadie la enlaza. */
+assert(/http-equiv="refresh" content="0; url=[^"]*\/servicios\/"/.test(fs.readFileSync(path.join(DIST, 'servicios', 'formacion-ia', 'index.html'), 'utf8')), 'la página de formación no redirige');
+for (const f of ['index.html', 'servicios/index.html', 'servicios/campus-online/index.html', 'llms.txt', 'sitemap.xml']) assert(!/formacion-ia|bonificable|fundae/i.test(fs.readFileSync(path.join(DIST, f), 'utf8')), f + ': sigue ofreciendo la formación');
 console.log('sitio generado: ok (' + pages.length + ' páginas)');
