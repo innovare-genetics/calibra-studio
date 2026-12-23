@@ -7,9 +7,9 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 
 'servicios': {
   t: 'Soluciones de inteligencia artificial a medida',
-  d: 'Asistentes y agentes de IA, automatización de procesos y documentos, software a medida, diseño web, campus online y formación para equipos.',
+  d: 'Asistentes y agentes de IA, automatización de procesos y documentos, software a medida, diseño web y campus online.',
   h1: 'Soluciones',
-  sub: 'Seis líneas de trabajo. Todas empiezan por entender tu caso y terminan con un equipo que responde de que siga funcionando.',
+  sub: 'Cinco líneas de trabajo. Todas empiezan por entender tu caso y terminan con un equipo que responde de que siga funcionando.',
   crumb: [],
   rel: ['metodo', 'casos'],
   html: `
@@ -20,7 +20,6 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   <a class="card" href="#/servicios/software-a-medida">{{VIZ:panel}}<span class="k">03</span><h3>Software a medida con IA</h3><p>CRM, paneles y herramientas internas hechos para tu forma de trabajar, con la IA dentro desde el primer día.</p></a>
   <a class="card" href="#/servicios/diseno-web">{{VIZ:web}}<span class="k">04</span><h3>Diseño web de última generación</h3><p>Webs con animación y 3D que cargan rápido y están preparadas para Google y para las respuestas de la IA.</p></a>
   <a class="card" href="#/servicios/campus-online">{{VIZ:campus}}<span class="k">05</span><h3>Campus online</h3><p>Para academias y centros de formación: el campus en tu dominio, con tu temario, tus vídeos y tus test ya dentro.</p></a>
-  <a class="card" href="#/servicios/formacion-ia">{{VIZ:asistente}}<span class="k">06</span><h3>Formación en IA para equipos</h3><p>Formación práctica y bonificable para que tu equipo use la IA en su trabajo diario.</p></a>
 </div>
 
 <h2>Dentro de la automatización</h2>
@@ -300,43 +299,6 @@ window.PAGES = Object.assign(window.PAGES || {}, {
 <details><summary>¿Cuándo compensa un desarrollo a medida?</summary><p>Cuando tu proceso es lo que te diferencia y las herramientas estándar te obligan a trabajar a su manera. Si un programa del mercado resuelve bien tu caso, te lo decimos en el análisis inicial.</p></details>
 <details><summary>¿Se conecta con lo que ya usamos?</summary><p>Sí. Se integra con tu ERP, tu CRM, tu correo y tus hojas de cálculo para que la información se escriba una sola vez. <a href="#/servicios/integracion-erp-crm">Integración con ERP y CRM</a>.</p></details>
 <details><summary>¿Dónde entra la inteligencia artificial?</summary><p>Donde ahorra trabajo: completar fichas, resumir conversaciones, redactar borradores, clasificar documentos y avisar de lo que requiere atención.</p></details>
-</div>
-`
-},
-
-'servicios/formacion-ia': {
-  t: 'Formación en IA para equipos, bonificable',
-  d: 'Formación práctica en inteligencia artificial para equipos, bonificable a través de FUNDAE: uso diario de la IA, automatización de tareas, datos y AI Act.',
-  h1: 'Formación en IA para equipos',
-  sub: 'Formación práctica y bonificable para que tu equipo use la inteligencia artificial en su trabajo diario.',
-  crumb: [['Soluciones', 'servicios']],
-  rel: ['confianza/ai-act', 'servicios/agentes-ia'],
-  html: `
-<p class="lead">La mayoría de los equipos ya usa alguna herramienta de IA, cada persona a su manera. Esta formación pone orden: qué herramientas usar, para qué tareas y con qué cuidados, trabajando sobre los casos reales de tu empresa.</p>
-
-<h2>Qué aprende tu equipo</h2>
-<ul class="tick">
-  <li><b>IA en el trabajo diario.</b> Redactar, resumir, analizar documentos y preparar reuniones con asistentes de IA.</li>
-  <li><b>Pedir bien.</b> Cómo dar contexto y revisar las respuestas para obtener resultados fiables.</li>
-  <li><b>Automatizar tareas repetitivas.</b> Detectar qué se puede automatizar en cada puesto y cómo plantearlo.</li>
-  <li><b>Datos y confidencialidad.</b> Qué información se puede compartir con una herramienta de IA y cuál se queda dentro.</li>
-  <li><b>AI Act.</b> Qué pide la normativa europea a una empresa que usa inteligencia artificial.</li>
-</ul>
-
-<h2>Cómo es</h2>
-<ul class="tick">
-  <li>Contenido adaptado a tu sector y a las herramientas que ya usáis.</li>
-  <li>Ejercicios con documentos y casos de tu propia empresa.</li>
-  <li>Bonificable a través de FUNDAE.</li>
-</ul>
-
-<div class="callout"><b>La formación también es una obligación.</b> El artículo 4 del AI Act pide a las empresas que usan sistemas de IA que su personal tenga un nivel suficiente de conocimientos sobre ellos. <a href="#/confianza/ai-act">Qué te pide el AI Act</a>.</div>
-
-<div class="faq">
-<h2>Preguntas</h2>
-<details><summary>¿La formación es bonificable?</summary><p>Sí, es bonificable a través de FUNDAE. Te explicamos los pasos cuando hablemos de tu caso.</p></details>
-<details><summary>¿Para qué perfiles está pensada?</summary><p>Para equipos de administración, comercial, atención al cliente y dirección. El contenido se adapta al nivel de partida de cada grupo.</p></details>
-<details><summary>¿Hace falta experiencia previa con IA?</summary><p>Ninguna. Se empieza por lo básico y se avanza con ejercicios sobre el trabajo real de cada persona.</p></details>
 </div>
 `
 },
@@ -898,7 +860,7 @@ window.PAGES = Object.assign(window.PAGES || {}, {
   h1: 'Campus online',
   sub: 'El campus de tu academia en tu dominio, con tu material ya dentro y con el trabajo de cada mes automatizado.',
   crumb: [['Soluciones', 'servicios']],
-  rel: ['casos', 'sectores/academias', 'servicios/formacion-ia'],
+  rel: ['casos', 'sectores/academias'],
   html: `
 <p class="lead">Montar un campus es fácil; lo difícil es que siga vivo a los tres meses. Por eso no entregamos una plataforma vacía: subimos tu material, formamos a tu equipo y automatizamos lo que hoy hace una persona a mano.</p>
 

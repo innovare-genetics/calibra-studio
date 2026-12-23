@@ -20,7 +20,6 @@ Titular: EIC CALIBRA, S.L.U. · NIF B32616872 · Calle Azafranal 17, 37001 Salam
 - [Software a medida con IA](/servicios/software-a-medida/): CRM, paneles y herramientas internas
 - [Diseño web de última generación](/servicios/diseno-web/): webs con animación y 3D, rápidas y preparadas para Google y para las respuestas de la IA
 - [Campus online](/servicios/campus-online/): campus sobre Moodle para academias y centros de formación
-- [Formación en IA para equipos](/servicios/formacion-ia/): formación práctica, bonificable a través de FUNDAE
 - [Análisis inicial](/servicios/auditoria-ia/): el primer paso de cualquier proyecto, con mapa del proceso y propuesta de alcance y plazos
 
 ## Proyectos
