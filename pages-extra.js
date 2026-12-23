@@ -365,7 +365,7 @@ P['asistente-despachos'] = {
   video(VSL_ASISTENTE) +
   '<p class="lead"><b>A tu despacho llegan cada día las mismas preguntas:</b> qué documentación hace falta, cuánto tarda, cómo se pide cita. Las contesta un abogado entre un cliente y otro, o esperan a mañana. Quien pregunta suele escribir a varios despachos a la vez.</p>' +
   '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Quiero mi asistente</a></div>' +
-  '<p class="disc" style="margin:0 0 8px">En la llamada te decimos para qué fecha lo tendrías funcionando.</p>' +
+  '<p class="disc" style="margin:0 0 8px">Funcionando en 7 días laborables desde que tenemos tus cartas y los accesos.</p>' +
 
   '<h2>El reto es contestar a todos y seguir con los expedientes</h2>' +
   '<p>El trabajo que se cobra es el del expediente. El correo de consultas se lleva las horas de en medio.</p>' +
@@ -414,6 +414,7 @@ P['asistente-despachos'] = {
   preguntas([
     ['¿Contesta solo o lo reviso yo?', 'Las dos cosas. Tu carta de información sale sola, porque la has escrito tú antes. Todo lo demás te espera en el panel con la respuesta escrita y sale cuando tú la apruebas.'],
     ['¿Puede dar asesoramiento jurídico?', 'El asistente informa de tus servicios, de la documentación y de los pasos. La valoración de cada caso es siempre de tu despacho: cuando alguien la pide, el asistente te pasa la conversación.'],
+    ['¿Cuánto tardáis?', '7 días laborables, desde que tenemos tus cartas, tus documentos y los accesos a tu web y a tu buzón. En la llamada te damos la fecha.'],
     ['¿Suena a mi despacho?', 'Sí. Escribe con tus cartas, tu saludo y tu firma, y adjunta tus documentos. Las respuestas salen desde tu dirección de correo.'],
     ['¿Qué pasa con los datos y el secreto profesional?', 'Los datos se quedan en la Unión Europea y firmamos el contrato de encargado de tratamiento antes de conectar el buzón.'],
     ['¿Hay que cambiar de correo o de web?', 'Sigues con tu correo y con tu web. El asistente se instala en tu web y tu buzón nos reenvía una copia de lo que entra.'],
