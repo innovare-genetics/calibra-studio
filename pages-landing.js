@@ -23,7 +23,7 @@ var CFG = {
     '<div class="lp-fan">' + ventana('talo', 'l') + ventana('nacar', 'r') + ventana('', 'm') + '</div>' },
   'gracias-webs': { palabra:'RECIBIDA', figura:'<div class="lp-fan">' + ventana('talo', 'l') + ventana('nacar', 'r') + ventana('', 'm') + '</div>' },
   'desarrollo-a-medida': { palabra:'A MEDIDA', cta:'Pedir presupuesto', viz:'panel', figura:ROBOT, chips:
-    chip('a', OK, 'Fase 1 entregada', 'Ya la puedes usar') + chip('b', '+', 'Tus programas', 'Conectados entre sí') + chip('c', OK, 'El código es tuyo') },
+    chip('a', OK, 'Entrega 1 lista', 'Ya la puedes usar') + chip('b', '+', 'Tus programas', 'Conectados entre sí') + chip('c', OK, 'El código es tuyo') },
   'gracias-desarrollo': { palabra:'RECIBIDA', figura:ROBOT, chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') }
 };
 
