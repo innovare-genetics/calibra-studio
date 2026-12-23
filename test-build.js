@@ -19,7 +19,7 @@ assert(fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').includes('(via|ref
 
 /* Regla de la web: sin precios propios ni auditoría de pago.
    Importes en euros solo en las ayudas públicas del Kit Digital y en la pregunta de inversión de los formularios de academias y del asistente, y en la página de webs a precio cerrado. */
-const CON_EUROS = ['kit-digital', 'campus-academias', 'asistente-despachos', 'webs-a-precio-cerrado'];
+const CON_EUROS = ['kit-digital', 'campus-academias', 'asistente-despachos', 'webs-a-precio-cerrado', 'gracias-webs'];
 const PROHIBIDO = /precio cerrado, 8 días|se cobra|cobráis|se descuenta|Reservar auditoría|Reservar diagnóstico|diagnóstico exprés/i;
 const FUNNEL = ['campus-academias', 'gracias-academias', 'calculadora-clinicas', 'asistente-despachos', 'gracias-asistente', 'desarrollo-a-medida', 'gracias-desarrollo', 'webs-a-precio-cerrado', 'gracias-webs']; // landings de anuncios, con su propio texto
 
@@ -60,6 +60,11 @@ for (const r of FUNNEL.filter(f => f !== 'calculadora-clinicas')) {
   const h = fs.readFileSync(path.join(DIST, r, 'index.html'), 'utf8');
   assert(h.includes('class="hero lp-hero"') && h.includes('class="landing lp"'), r + ': no lleva el diseño de los anuncios');
   if (!r.startsWith('gracias')) assert(h.includes('id="plan"') && h.includes('id="lead"') && (h.match(/<details/g) || []).length > 4, r + ': falta el formulario o las preguntas');
+  /* las de gracias llevan su vídeo, las preguntas, la descarga y el WhatsApp, y todo lo que enlazan existe */
+  else {
+    assert(h.includes('<video') && (h.match(/<details/g) || []).length > 4 && h.includes('wa.me/34605039300') && !h.includes('href="#plan"'), r + ': página de gracias incompleta');
+    for (const m of h.matchAll(/(?:src|href)="(\/(?:media|marca)\/[^"#]+)/g)) assert(fs.existsSync(path.join(DIST, m[1])), r + ': falta ' + m[1]);
+  }
 }
 
 /* Portada (home.html): robot 3D con su librería y su imagen, formulario conectado, datos del titular, sin restos de la plantilla ni plazos. */

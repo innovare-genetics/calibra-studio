@@ -32,9 +32,9 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const REVISADO = '2026-12-22';
 /* Fecha de publicación de cada página (primer commit). Las páginas nuevas se apuntan aquí. */
 const PUBLICADO = {
-  'campus-academias': '2026-12-02', 'calculadora-clinicas': '2026-11-23', 'gracias-academias': '2026-12-15',
-  'asistente-despachos': '2026-12-22', 'gracias-asistente': '2026-12-22', 'desarrollo-a-medida': '2026-12-22', 'gracias-desarrollo': '2026-12-22',
-  'webs-a-precio-cerrado': '2026-12-22', 'gracias-webs': '2026-12-22',
+  'campus-academias': '2026-12-02', 'calculadora-clinicas': '2026-11-23', 'gracias-academias': '2026-12-23',
+  'asistente-despachos': '2026-12-22', 'gracias-asistente': '2026-12-23', 'desarrollo-a-medida': '2026-12-22', 'gracias-desarrollo': '2026-12-23',
+  'webs-a-precio-cerrado': '2026-12-22', 'gracias-webs': '2026-12-23',
   'servicios/software-a-medida': '2026-12-21'
 };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

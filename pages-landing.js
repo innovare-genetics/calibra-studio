@@ -14,17 +14,17 @@ var ROBOT = '<img class="lp-robot" src="' + K + 'robot-calibra.webp" width="1640
 var CFG = {
   'campus-academias': { palabra:'CAMPUS', cta:'Quiero mi campus', viz:'campus', chips:
     chip('a', OK, 'Clase del martes', 'Colocada en su grupo') + chip('b', '+', 'Alta automática', 'Entra el mismo día') + chip('c', OK, 'Test corregido') },
-  'gracias-academias': { palabra:'RECIBIDA', chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') },
+  'gracias-academias': { palabra:'RECIBIDA', viz:'campus', chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') },
   'asistente-despachos': { palabra:'ASISTENTE', cta:'Quiero mi asistente', viz:'chat', figura:
     '<div class="lp-bot"><img src="' + K + 'robot-atencion.svg" width="640" height="720" alt=""></div>', chips:
     chip('a', '20:14', 'Consulta nueva', '¿Qué papeles necesito?') + chip('b', OK, 'Respuesta escrita', 'Con tu carta y tus documentos') + chip('c', OK, 'La apruebas tú') },
-  'gracias-asistente': { palabra:'RECIBIDA', figura:'<div class="lp-bot"><img src="' + K + 'robot-atencion.svg" width="640" height="720" alt=""></div>', chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') },
+  'gracias-asistente': { palabra:'RECIBIDA', viz:'chat', figura:'<div class="lp-bot"><img src="' + K + 'robot-atencion.svg" width="640" height="720" alt=""></div>', chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') },
   'webs-a-precio-cerrado': { palabra:'TU WEB', cta:'Quiero mi web', figura:
     '<div class="lp-fan">' + ventana('talo', 'l') + ventana('nacar', 'r') + ventana('', 'm') + '</div>' },
   'gracias-webs': { palabra:'RECIBIDA', figura:'<div class="lp-fan">' + ventana('talo', 'l') + ventana('nacar', 'r') + ventana('', 'm') + '</div>' },
   'desarrollo-a-medida': { palabra:'A MEDIDA', cta:'Pedir presupuesto', viz:'panel', figura:ROBOT, chips:
     chip('a', OK, 'Entrega 1 lista', 'Ya la puedes usar') + chip('b', '+', 'Tus programas', 'Conectados entre sí') + chip('c', OK, 'El código es tuyo') },
-  'gracias-desarrollo': { palabra:'RECIBIDA', figura:ROBOT, chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') }
+  'gracias-desarrollo': { palabra:'RECIBIDA', viz:'panel', figura:ROBOT, chips: chip('a', OK, 'Solicitud recibida', 'Te llamamos hoy') }
 };
 
 function todo(re, s, f){ var r = [], m; while((m = re.exec(s))) r.push(f(m)); return r; }
@@ -47,6 +47,7 @@ function leer(trozo){
   s.faq = uno(/(<div class="faq">[\s\S]*?<\/details><\/div>)/, trozo);
   s.video = uno(/(<video[\s\S]*?<\/video>)/, trozo);
   s.zip = uno(/(<a class="btn btn-pri" href="[^#"][^>]*download>[\s\S]*?<\/a>)/, trozo);
+  s.fuera = uno(/<a class="btn btn-pri" (href="https:[^>]*>[^<]*)<\/a>/, trozo);
   s.cta = s.form ? '' : uno(/<a class="btn btn-pri" href="#plan">([^<]+)<\/a>/, trozo);
   s.disc = s.form ? '' : uno(/<p class="disc"[^>]*>([\s\S]*?)<\/p>/, trozo);
   s.cards = todo(/<div class="card"><span class="k">([\s\S]*?)<\/span><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g, trozo, function(m){ return [m[1], m[2], m[3]]; });
@@ -64,18 +65,20 @@ function tarjetas(s, base){
     var num = String(i + 1).length < 2 ? '0' + (i + 1) : i + 1, k = /^(\d+|Síntoma \d+)$/.test(c[0]) ? '' : c[0];
     return '<li class="lp-card f' + ((i + base) % 4) + '" data-rv="scale" data-d="' + (i + 1) + '">' + ADORNO[(i + base) % 4] + (k ? '<span class="k">' + k + '</span>' : '<span class="num" aria-hidden="true">' + num + '</span>') + '<h3>' + c[1] + '</h3><p>' + c[2] + '</p></li>'; }).join('') + '</ol>';
 }
-function packs(s){
+function packs(s, c){
   return '<div class="lp-packs">' + s.cards.map(function(c, i){
     var n = c[1].split(' · '), t = c[2].split('</b> '), d = t[1].split('. ');
     return '<article class="lp-pack p' + i + '" data-rv="scale" data-d="' + (i + 1) + '"><h3>' + n[0] + '</h3><p class="eur">' + n[1].replace(' €', '<span> €</span>') + '</p><p class="mes">' + t[0] + '</b></p><ul>' +
-      d.map(function(x){ return '<li>' + OK + '<span>' + x.replace(/\.$/, '') + '</span></li>'; }).join('') + '</ul><a class="lp-btn neg" href="#plan">Quiero mi web<i>' + A + '</i></a></article>'; }).join('') + '</div>';
+      d.map(function(x){ return '<li>' + OK + '<span>' + x.replace(/\.$/, '') + '</span></li>'; }).join('') + '</ul>' + (c.cta ? '<a class="lp-btn neg" href="#plan">Quiero mi web<i>' + A + '</i></a>' : '') + '</article>'; }).join('') + '</div>';
 }
 
 function seccion(s, c){
   var viz = window.VIZ || {};
+  if(s.faq) return banda('neg preguntas', '<div class="lp-faq"><h2>' + s.h + '</h2>' + s.faq + '</div>');
+  if(s.fuera) return banda('cla hora', '<div class="lp-dos"><h2 data-rv="clip">' + s.h + '</h2><div>' + s.p.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '<a class="lp-btn neg" ' + s.fuera + '<i>' + A + '</i></a></div></div>');
   if(s.webs.length) return banda('neg ejemplos', cabeza(s) + '<div class="lp-webs">' + s.webs.map(function(w, j){
     return '<a class="card lp-web" href="' + w[0] + '" target="_blank" rel="noopener" data-rv="scale" data-d="' + (j + 1) + '"><div class="lp-win"><u></u><img src="' + w[1] + '" width="800" height="538" loading="lazy" alt="' + w[2] + '"></div><h3>' + w[3] + '</h3><i>' + A + '</i><p>' + w[4] + '</p></a>'; }).join('') + '</div>' + pie(s));
-  if(s.cards.length && /€/.test(s.cards[0][1])) return banda('cla packs', cabeza(s) + packs(s) + pie(s));
+  if(s.cards.length && /€/.test(s.cards[0][1])) return banda('cla packs', cabeza(s) + packs(s, c) + pie(s));
   if(s.cards.length === 4) return banda('pla', '<svg class="lp-onda" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 92C20 92 20 32 50 32S80 92 110 92 140 32 170 32 200 92 230 92 260 32 290 32 320 92 350 92 380 32 410 32"/></svg>' + cabeza(s) + tarjetas(s, 0) + pie(s));
   if(s.cards.length) return banda('neg', cabeza(s) + tarjetas(s, 1) + pie(s));
   if(s.tr.length && s.th.length === 3 && /^\d$/.test(s.tr[0][0])) return banda('neg', cabeza(s) + '<div class="lp-sem">' + s.tr.map(function(r, j){
@@ -104,7 +107,7 @@ window.LANDING = function(p, route){
   if(lead) out += banda('cla lead', '<div class="lp-dos"><p class="lp-gran" data-rv="">' + uno(/<b>([\s\S]*?)<\/b>/, lead) + '</p><div><p>' + lead.replace(/<b>[\s\S]*?<\/b>/, '').trim().replace(/^./, function(x){ return x.toUpperCase(); }) + '</p>' + boton(c.cta) + (s0.disc ? '<p class="lp-disc">' + s0.disc + '</p>' : '') + '</div></div>');
   if(s0.cards.length) out += banda('pla', tarjetas(s0, 0));
   var ss = trozos.slice(1).map(leer), f = null, q = null, i;
-  for(i = 0; i < ss.length; i++){ if(ss[i].form) f = ss[i]; else if(ss[i].faq) q = ss[i]; else { var b = seccion(ss[i], c); c.tono = uno(/class="lp-s (\w+)/, b); out += b; } }
+  for(i = 0; i < ss.length; i++){ if(ss[i].form) f = ss[i]; else if(ss[i].faq && /<form/.test(p.html)) q = ss[i]; else { var b = seccion(ss[i], c); c.tono = uno(/class="lp-s (\w+)/, b); out += b; } }
   if(f) out += '<section class="lp-s neg lp-cierre"><div class="lp-w"><div class="lp-faq"><h2>' + q.h + '</h2>' + q.faq + '</div><div class="lp-plan" id="plan"><h2>' + f.h + '</h2><p>' + f.p.join(' ') + '</p><div>' + f.form.replace(/<button class="btn btn-pri"([^>]*)>([^<]*)<\/button>/, '<button class="lp-btn neg"$1>$2</button>') + '</div></div></section>';
   return out + '<section class="lp-s neg lp-marca" aria-hidden="true"><div class="lp-w"><svg class="lp-raya" viewBox="0 0 1352 40" preserveAspectRatio="none"><path d="M0 1H760L820 34H1352"/></svg><svg class="lp-palabra" viewBox="0 0 5924 770"><text x="0" y="760" textLength="5924" lengthAdjust="spacingAndGlyphs">CALIBRA</text></svg></div></section>';
 };
