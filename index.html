@@ -1,4 +1,5 @@
 <title>Calibra — Inteligencia artificial a medida para empresas</title>
+<link rel="stylesheet" href="landing.css">
 <style>
 @font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/michroma-latin-400-normal.woff2) format('woff2')}
@@ -732,6 +733,7 @@ input[type=range]::-moz-range-thumb{background:var(--ink); box-shadow:0 0 0 4px 
 <script src="pages-id.js"></script>
 <script src="pages-viz.js"></script>
 <script src="pages-extra.js"></script>
+<script src="pages-landing.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1000,7 +1002,7 @@ function ctaBand(){
 /* Ruta desde el hash (modo SPA) o desde la URL real (modo estático generado
    con build-static.js). Así el mismo código sirve para las dos versiones. */
 function getRoute(){
-  if(location.hash && location.hash.length>1)
+  if(location.hash.indexOf('#/')===0)
     return location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
   var p=location.pathname.replace(/^\/+/,'').replace(/\/+$/,'').replace(/index\.html$/,'').replace(/\/$/,'');
   return P[p] ? p : '';
@@ -1013,6 +1015,7 @@ function render(){
   window.onresize=null; window.onmousemove=null;
   var landing=!!(P[route]&&P[route].landing);
   document.body.classList.toggle('landing',landing);
+  var lp=landing&&window.LANDING(P[route],route); document.body.classList.toggle('lp',!!lp);
 
   if(route==='home'){ location.replace(STATIC?'/':'home.html'); return; } // la portada es home.html
 
@@ -1031,14 +1034,17 @@ function render(){
   var body=(p.html||'').replace('{{FORM}}', '<div style="max-width:760px">'+FORM+'</div>');
 
   var fecha=p.date?'<p class="date">Publicado el '+p.date+' · revisado el 22 de diciembre de 2026 · Equipo de Calibra</p>':'';
-  app.innerHTML=linkify('<section class="page"><div class="wrap">'+notice+(landing
+  app.innerHTML=linkify(lp||'<section class="page"><div class="wrap">'+notice+(landing
     ? '<div class="page-head"><h1>'+p.h1+'</h1>'+(p.sub?'<p class="sub">'+p.sub+'</p>':'')+fecha+'</div><div class="body">'+body+'</div>'
     : window.LAYOUT(p,{route:route,crumb:crumb,date:fecha,body:body,base:STATIC?'/':''})+relBlock(p.rel)+ctaBand())+'</div></section>');
   setTimeout(function(){ window.dispatchEvent(new Event('scroll')); },60); // los bloques nuevos entran con la misma animación que la portada
 
   setSeo(route,p);
   initRoi(); initCalc(); initLead(); initForm(); initGlass();
-  markActive(route); window.scrollTo(0,0); onScroll();
+  markActive(route);
+  var ancla=location.hash.indexOf('#/')!==0&&document.getElementById(location.hash.slice(1));
+  if(ancla) ancla.scrollIntoView(); else window.scrollTo(0,0);
+  onScroll();
 }
 
 /* ---------- menús ---------- */
@@ -1104,7 +1110,7 @@ function markActive(route){
   });
 }
 
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',function(){ if(!location.hash||location.hash.indexOf('#/')===0) render(); }); // #plan y demás anclas no son rutas
 setLang(lang);
 onScroll();
 })();

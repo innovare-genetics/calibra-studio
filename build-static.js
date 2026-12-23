@@ -65,11 +65,12 @@ const toMd = html => html
 const sandbox = { window: {}, document: { querySelectorAll: () => [], getElementById: () => null } };
 sandbox.window.PAGES = {};
 vm.createContext(sandbox);
-for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js']) {
+for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js', 'pages-landing.js']) {
   vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), sandbox, { filename: f });
 }
 const PAGES = sandbox.window.PAGES;
 const FRAG = sandbox.window.FRAG;
+const landingCss = fs.readFileSync(path.join(SRC, 'landing.css'), 'utf8');
 
 /* ---------- 2. trocear index.html ---------- */
 const index = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
@@ -202,10 +203,10 @@ function page(route, p, bodyHtml) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${seoHead(route, p)}
 ${head.slice(head.indexOf('<style>')).replace(/url\(fonts\//g, 'url(/fonts/')}
-<style id="kit-css">${sandbox.window.VIZ_CSS}</style>
+<style id="kit-css">${sandbox.window.VIZ_CSS}</style>${p.landing && sandbox.window.LANDING(p, route) ? '\n<style>' + landingCss + '</style>' : ''}
 <script data-entrada>${sandbox.window.VIZ_HEAD}</script>
 </head>
-<body${p.landing ? ' class="landing"' : ''}>
+<body${p.landing ? ` class="landing${sandbox.window.LANDING(p, route) ? ' lp' : ''}"` : ''}>
 ${fixLinks(sprite + chrome)}
 <main id="app">
 ${bodyHtml}
@@ -224,7 +225,7 @@ const routes = ['home', ...Object.keys(PAGES)];
 let n = 0;
 
 for (const route of routes) {
-  let bodyHtml, p;
+  let bodyHtml, mdHtml, p;
   if (route === 'home') {
     p = {
       t: 'Inteligencia artificial a medida para empresas',
@@ -242,16 +243,18 @@ for (const route of routes) {
     bodyHtml = fixLinks('<section class="page"><div class="wrap">' + notice + (p.landing
       ? '<div class="page-head"><h1>' + p.h1 + '</h1>' + (p.sub ? '<p class="sub">' + p.sub + '</p>' : '') + fecha + '</div><div class="body">' + body + '</div>'
       : sandbox.window.LAYOUT(p, { route, crumb: crumbHtml(p), date: fecha, body, base: '/' }) + relHtml(p.rel) + ctaHtml()) + '</div></section>');
+    const lp = p.landing && sandbox.window.LANDING(p, route);
+    if (lp) { mdHtml = bodyHtml; bodyHtml = fixLinks(lp); } // a los buscadores en Markdown va el texto sin adornos
   }
   const dir = route === 'home' ? OUT : path.join(OUT, route);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), route === 'home' ? homePage(p) : page(route, p, bodyHtml));
-  fs.writeFileSync(path.join(dir, 'index.md'), `Fuente: ${url(route)}\n\n> ${p.d}\n\n${toMd(bodyHtml)}`);
+  fs.writeFileSync(path.join(dir, 'index.md'), `Fuente: ${url(route)}\n\n> ${p.d}\n\n${toMd(mdHtml || bodyHtml)}`);
   n++;
 }
 
 /* assets */
-for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js', 'consent.js', 'llms.txt']) {
+for (const f of ['pages-viz.js', 'pages-core.js', 'pages-blog.js', 'pages-legal.js', 'pages-id.js', 'pages-extra.js', 'pages-landing.js', 'consent.js', 'llms.txt']) {
   if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 }
 fs.cpSync(path.join(SRC, 'marca'), path.join(OUT, 'marca'), { recursive: true });

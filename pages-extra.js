@@ -547,11 +547,11 @@ P['webs-a-precio-cerrado'] = {
   boton('Quiero mi web') +
 
   '<h2>Míralas por dentro</h2>' +
-  '<p>Tres webs de ejemplo, una por pack. Ábrelas y pruébalas en tu móvil: son diseños nuestros con marcas inventadas.</p>' +
+  '<p>Una web por pack: dos ejemplos con marcas inventadas y la nuestra. Ábrelas y pruébalas también en tu móvil.</p>' +
   '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
   ejemplo('talo', 'Esencial', 'Talo, fisioterapia', 'Una página con una columna en 3D, tarifas, horario y petición de cita.') +
   ejemplo('nacar', 'Profesional', 'Nácar, medicina estética', 'Cinco páginas, tratamientos con filtro, equipo y tarifas.') +
-  ejemplo('faro', 'Completa', 'Faro, escuela de idiomas', 'Ocho páginas, catálogo de cursos, prueba de nivel y reserva con día y hora.') + '</div>' +
+  ejemplo('calibra', 'Completa', 'Calibra, nuestra propia web', 'Animación, un robot en 3D que sigue al ratón, servicios, blog y formularios conectados.').replace('/ejemplos/calibra/portada.jpg', '/marca/portada-web.jpg').replace('/ejemplos/calibra/', '/') + '</div>' +
 
   '<h2>Tres packs, tres precios</h2>' +
   fichas([
