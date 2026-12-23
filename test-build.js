@@ -53,6 +53,15 @@ for (const file of pages) {
   assert(!html.includes('{{VIZ:'), route + ': quedó una pantalla sin resolver');
 }
 
+/* Los botones de los anuncios bajan a #plan: el router solo atiende las rutas #/…, o la página se cambiaría por «no encontrada». */
+const app = fs.readFileSync(path.join(DIST, 'app.js'), 'utf8');
+assert(app.includes("if(location.hash.indexOf('#/')===0)") && /hashchange',function\(\)\{ if\(!location\.hash\|\|/.test(app), 'el router vuelve a tratar #plan como una ruta');
+for (const r of FUNNEL.filter(f => f !== 'calculadora-clinicas')) {
+  const h = fs.readFileSync(path.join(DIST, r, 'index.html'), 'utf8');
+  assert(h.includes('class="hero lp-hero"') && h.includes('class="landing lp"'), r + ': no lleva el diseño de los anuncios');
+  if (!r.startsWith('gracias')) assert(h.includes('id="plan"') && h.includes('id="lead"') && (h.match(/<details/g) || []).length > 4, r + ': falta el formulario o las preguntas');
+}
+
 /* Portada (home.html): robot 3D con su librería y su imagen, formulario conectado, datos del titular, sin restos de la plantilla ni plazos. */
 const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 assert(fs.existsSync(path.join(DIST, 'vendor', 'three.module.min.js')) && fs.existsSync(path.join(DIST, 'media', 'kolpu', 'robot-calibra.webp')), 'falta el robot de la portada o su librería');
