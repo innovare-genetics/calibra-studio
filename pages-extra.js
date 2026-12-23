@@ -301,32 +301,89 @@ P['campus-academias'] = {
    trabajo es que la academia llegue a la llamada sabiendo que va a pasar y con el caso visto. */
 var VSL_GRACIAS = '/media/gracias-academias.mp4#t=0.1';   // URL del video corto de gracias (4:5). Vacio: la pagina sale sin video.
 var VSL_RECORRIDO = '/media/recorrido-campus.mp4#t=0.1'; // URL del recorrido del campus por dentro (4:5). Vacio: no sale ni su titulo.
+var VSL_DUDAS = '/media/campus-dudas.mp4#t=0.1';           // las tres dudas, en quince segundos (4:5)
 P['gracias-academias'] = {
   t:'Solicitud recibida',
   d:'Hemos recibido tu solicitud. Te llamamos hoy.',
   h1:'Solicitud recibida. Te llamamos hoy.',
-  sub:'Si nos escribes fuera de horario, te llamamos mañana a primera hora. Esto es lo que va a pasar.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Mientras tanto, aquí tienes todo lo que vas a ver en la llamada.',
   crumb:[], landing:true, noindex:true,
   html:
-  (VSL_GRACIAS ? '<video controls playsinline preload="metadata" src="' + VSL_GRACIAS + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : '') +
+  sellos(['Entregado en 2 semanas', 'Tu material ya dentro', 'Servidor y datos en la UE']) +
+  video(VSL_GRACIAS) +
+  fichas([
+    ['Hoy · 3 minutos', 'Una llamada corta', 'Confirmamos que el campus encaja con tu academia o centro y fijamos la llamada larga para el día que te venga bien.'],
+    ['Antes de la llamada', 'Lo ves por dentro', 'En esta página tienes el campus en vídeo, lo que incluye y las dudas más habituales.'],
+    ['La llamada · 30 a 45 minutos', 'Precio, fecha y hueco', 'Sales con el precio cerrado, la fecha de entrega y tu hueco reservado.'],
+    ['Después · 2 semanas', 'Tu campus, abierto', 'Lo montamos, subimos tu material, formamos a tu equipo y abrimos a tus alumnos por tandas.']]) +
 
-  '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
-  '<div class="card"><span class="k">Hoy · 3 minutos</span><h3>Una llamada corta</h3><p>Confirmamos que el campus encaja con tu academia o centro y fijamos la llamada larga para el día que te venga bien.</p></div>' +
-  '<div class="card"><span class="k">Antes de la llamada</span><h3>Lo ves por dentro</h3><p>Te enviamos un recorrido del campus en vídeo y un caso real, para que llegues con todo visto.</p></div>' +
-  '<div class="card"><span class="k">La llamada · 30 a 45 minutos</span><h3>Precio, fecha y hueco</h3><p>Sales con el precio cerrado, la fecha de entrega y tu hueco reservado.</p></div></div>' +
+  '<h2>El campus por dentro</h2>' +
+  '<p>Un minuto para ver lo que tendrán tus alumnos, tus profesores y tu secretaría: los grupos, los temas, las clases y los test.</p>' +
+  video(VSL_RECORRIDO) +
 
-  (VSL_RECORRIDO ? '<h2>El campus por dentro</h2><video controls playsinline preload="metadata" src="' + VSL_RECORRIDO + '" style="display:block;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:14px;margin:0 0 26px;background:#000"></video>' : '') +
+  '<h2>Lo que te encuentras el primer día</h2>' +
+  lista(['Servidor propio para tu academia o centro, con el vídeo guardado en la Unión Europea',
+    'El campus en tu dominio, con tu logo y tus colores',
+    'Tus grupos, tus profesores y tus alumnos ya creados',
+    '<b>Tu temario, tus vídeos y tus test ya dentro</b>, ordenados por grupo y por tema',
+    'Cada profesor ve sus grupos y cada alumno ve lo suyo',
+    'Test y simulacros que se corrigen solos, con tus reglas de puntuación',
+    'Tres guías rápidas con tu nombre: alumnos, profesores y secretaría',
+    'Dos formaciones en directo, una a secretaría y otra a los profesores']) +
 
-  '<h2>Así funciona ya, con grupos reales</h2>' +
-  '<ul class="tick">' +
-  '<li><b>Especialistas en campus para academias y centros de formación</b>, con un método cerrado de dos semanas.</li>' +
-  '<li>Grupos con sus vídeos, su temario y sus test ya dentro.</li>' +
-  '<li>Pregrabados que abren solos un vídeo nuevo cada lunes.</li></ul>' +
+  '<h2>Lo que pasa solo, cada mes</h2>' +
+  '<p>Un campus se mantiene vivo cuando el trabajo de cada semana se hace solo.</p>' +
+  fichas([
+    ['01', 'Las clases se colocan en su sitio', 'El profesor deja la grabación en su carpeta y aparece en su grupo, con su fecha y su título.'],
+    ['02', 'Altas y bajas al día', 'Manda tu hoja de cobros: el alumno nuevo entra ese mismo día y quien deja de pagar pierde el acceso.'],
+    ['03', 'Aviso del alumno que se enfría', 'Secretaría sabe a tiempo quién lleva semanas sin entrar y puede llamarle.'],
+    ['04', 'Un vídeo nuevo cada semana', 'Los grupos pregrabados se abren solos, semana a semana, al ritmo que tú marques.']]) +
+
+  '<h2>Las dos semanas, paso a paso</h2>' +
+  '<div class="tablewrap"><table class="tbl"><thead><tr><th>Sem.</th><th>Qué hacemos</th><th>De ti</th></tr></thead><tbody>' +
+  '<tr><td>1</td><td>Servidor, campus en tu dominio con tu logo, grupos y profesores creados, y tu listado de alumnos importado. Empezamos a subir tu material.</td><td>El dominio, el logo, el listado de alumnos y el material, en carpetas por grupo con la plantilla que te damos.</td></tr>' +
+  '<tr><td>2</td><td>Terminamos de subir el material, configuramos test y permisos, formamos a secretaría y a los profesores, y abrimos a los alumnos por tandas.</td><td>45 minutos de secretaría y una sesión con los profesores.</td></tr>' +
+  '</tbody></table></div><p class="disc">Las dos semanas cuentan desde que tenemos tu material y el acceso al dominio.</p>' +
+
+  '<h2>Lo que puedes comprobar antes de decidir</h2>' +
+  lista(['<b>Especialistas en campus para academias y centros de formación.</b> Un método cerrado de dos semanas, sobre Moodle, la plataforma que usan universidades de medio mundo.',
+    '<b>En producción hoy, con grupos reales</b>: con sus vídeos, su temario y sus test ya dentro.',
+    '<b>Lo ves tú antes que tus alumnos.</b> El campus arranca cerrado y se abre por tandas, cuando tú dices.',
+    '<b>El material y los datos son tuyos.</b> Moodle es software libre: te llevas una copia completa del campus cuando la pidas.']) +
+
+  '<h2>Por qué se vacían los campus, y cómo lo resolvemos</h2>' +
+  '<p>Muchas academias ya lo han intentado una vez. Esto es lo que cambia.</p>' +
+  compara('Lo habitual', 'Con Calibra', [
+    ['El material', 'Repartido entre discos duros, nubes y correos', 'Subido y ordenado por nosotros antes de abrir'],
+    ['Los profesores', 'Seis pasos para subir una clase', 'Dejan la grabación en su carpeta'],
+    ['Las altas y las bajas', 'Una persona las cruza a mano cuando puede', 'Salen de tu hoja de cobros'],
+    ['El alumno que se va', 'Se sabe cuando ya se ha dado de baja', 'Secretaría recibe el aviso a tiempo'],
+    ['El soporte', 'Cada uno se apaña', 'Secretaría nos escribe y lo resolvemos']]) +
+
+  '<h2>Las tres dudas de siempre, resueltas</h2>' +
+  '<p>«Ya tengo plataforma», «a mis profesores les va a costar» y «me falta tiempo para ordenar el material». La respuesta, en quince segundos.</p>' +
+  video(VSL_DUDAS) +
 
   '<h2>Ve adelantando</h2>' +
-  '<p>Las dos semanas empiezan a contar el día que recibimos tu material. Esta plantilla te dice cómo dejarlo: una carpeta por grupo, otra por tema, y dentro el temario, las clases y los test.</p>' +
-  '<div class="hero-cta" style="margin:22px 0 10px"><a class="btn btn-pri" href="/marca/plantilla-carpetas-campus.zip" download>Descargar la plantilla de carpetas</a></div>' +
-  '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>'
+  '<p>Las dos semanas empiezan a contar el día que recibimos tu material. Esta plantilla te dice cómo dejarlo: una carpeta por grupo, otra por tema, y dentro el temario, las clases y los test. Lo que tengas ahora nos vale, y te decimos qué falta.</p>' +
+  descarga('plantilla-carpetas-campus.zip', 'Descargar la plantilla de carpetas') +
+
+  '<h2>Qué vemos en la llamada larga</h2>' +
+  '<p>Si alguien más decide contigo, que se conecte también.</p>' +
+  fichas([
+    ['Primero', 'Cómo trabajáis hoy', 'Grupos, profesores, quién da las altas y dónde está guardado el material.'],
+    ['Después', 'Tu campus, en pantalla', 'Te lo enseñamos funcionando y vemos cómo quedarían tus grupos.'],
+    ['Al final', 'El precio y el calendario', 'El número cerrado, la fecha de entrega y lo que necesitamos de ti.']]) +
+
+  '<h2>Preguntas que nos hacen antes de la llamada</h2>' +
+  preguntas([
+    ['¿Se manejarán mis profesores?', 'Sí. Al profesor le pedimos una sola cosa: dejar la grabación en su carpeta. La formación son 45 minutos y la guía rápida cabe en una cara.'],
+    ['Ya tenemos plataforma, ¿la perdemos?', 'La conservas si te sirve. Lo que montamos encima es la parte que hoy hace una persona a mano: subir y colocar el material, dar altas y bajas, y avisar. Lo vemos en la llamada.'],
+    ['¿Quién sube las clases?', 'Nosotros subimos todo lo que ya tienes. Las grabaciones de cada semana las coloca un proceso automático.'],
+    ['¿Cuánto material entra?', 'Hasta 8 grupos, 300 archivos entre vídeos y PDF, y 10 test ya montados. La cuota incluye 1 TB de vídeo y se amplía por tramos. Si tienes más, te damos el número cerrado en la llamada.'],
+    ['¿Dónde se guardan los datos de los alumnos?', 'En la Unión Europea, en un servidor solo para tu academia o centro. Firmamos el contrato de encargado de tratamiento antes de tocar un dato.'],
+    ['¿Y si algún día queremos dejarlo?', 'Treinta días de aviso y te entregamos una copia completa del campus, para que otro proveedor pueda continuar.']]) +
+  otraHora('del campus') + PIE
 };
 
 /* ---------- Landings de los productos 2 y 4: asistente de web y correo, y desarrollo a medida ----------
@@ -339,6 +396,9 @@ function fichas(a){ return '<div class="cards" style="grid-template-columns:repe
 function lista(a){ return '<ul class="tick"><li>' + a.join('</li><li>') + '</li></ul>'; }
 function preguntas(a){ return '<div class="faq">' + a.map(function(q, i){ return '<details' + (i ? '' : ' open') + '><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>'; }
 function boton(t){ return '<div class="hero-cta" style="margin:26px 0 34px"><a class="btn btn-pri" href="#plan">' + t + '</a></div>'; }
+function compara(a, b, filas){ return '<div class="tablewrap"><table class="tbl"><thead><tr><th></th><th>' + a + '</th><th>' + b + '</th></tr></thead><tbody>' + filas.map(function(f){ return '<tr><td><b>' + f[0] + '</b></td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>'; }).join('') + '</tbody></table></div>'; }
+function descarga(archivo, texto){ return '<div class="hero-cta" style="margin:22px 0 10px"><a class="btn btn-pri" href="/marca/' + archivo + '" download>' + texto + '</a></div>'; }
+function otraHora(que){ return '<h2>¿Te viene mejor otra hora?</h2><p>Escríbenos por WhatsApp al 605&nbsp;039&nbsp;300 y dinos cuándo te llamamos. También puedes escribir a info@calibraautomation.com.</p><div class="hero-cta"><a class="btn btn-pri" href="https://wa.me/34605039300?text=' + encodeURIComponent('Hola, he enviado la solicitud ' + que + '. ¿Podemos hablar en otro momento?') + '" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>'; }
 function elige(id, label, ops){ return '<div><label for="' + id + '">' + label + '</label><select id="' + id + '" required><option value="">Elige una opción</option><option>' + ops.join('</option><option>') + '</option></select></div>'; }
 function solicitud(o){
   return '<div style="max-width:760px"><form class="form" id="lead" novalidate data-asunto="' + o.asunto + '" data-origen="' + o.origen + '" data-gracias="' + o.gracias + '" data-flujo="' + FLUJO_PRODUCTOS + '">' + W3F +
@@ -353,7 +413,7 @@ function solicitud(o){
 }
 var PIE = '<p class="note" style="margin-top:28px">Calibra Automation Studio · info@calibraautomation.com</p>';
 
-var VSL_ASISTENTE = '', VSL_GRACIAS_ASISTENTE = '', VSL_PANEL = '';
+var VSL_ASISTENTE = '', VSL_GRACIAS_ASISTENTE = '/media/gracias-asistente.mp4#t=0.1', VSL_COMO_ASISTENTE = '/media/como-asistente.mp4#t=0.1';
 P['asistente-despachos'] = {
   t:'Asistente de web y correo para despachos y asesorías',
   d:'Un asistente contesta en tu web y deja los correos respondidos con tus cartas y tus documentos. Lo repetido sale solo y lo delicado lo apruebas tú.',
@@ -427,23 +487,87 @@ P['gracias-asistente'] = {
   t:'Solicitud del asistente recibida',
   d:'Hemos recibido tu solicitud del asistente. Te llamamos hoy.',
   h1:'Solicitud recibida. Te llamamos hoy.',
-  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Esto es lo que va a pasar.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Mientras tanto, aquí tienes todo lo que vas a ver en la llamada.',
   crumb:[], landing:true, noindex:true,
   html:
+  sellos(['Funcionando en 7 días laborables', 'Tú apruebas lo delicado', 'Datos en la Unión Europea']) +
   video(VSL_GRACIAS_ASISTENTE) +
   fichas([
     ['Hoy · 3 minutos', 'Una llamada corta', 'Confirmamos que el asistente encaja con tu despacho y fijamos la llamada larga para el día que te venga bien.'],
-    ['Antes de la llamada', 'Lo ves por dentro', 'Te enviamos un recorrido del panel y el caso de ENSAL, para que llegues con todo visto.'],
-    ['La llamada · 30 a 45 minutos', 'Precio, fecha y hueco', 'Sales con el precio cerrado, la fecha de entrega y tu hueco reservado.']]) +
-  (VSL_PANEL ? '<h2>El panel por dentro</h2>' + video(VSL_PANEL) : '') +
-  '<h2>Así funciona ya</h2>' +
-  lista(['En producción en ENSAL, con consultas reales cada día.', 'Cartas por servicio, con sus documentos adjuntos.', 'Un panel donde se ve el hilo entero de cada conversación.']) +
+    ['Antes de la llamada', 'Lo ves trabajar', 'En esta página tienes el asistente en vídeo, un caso real y las dudas más habituales.'],
+    ['La llamada · 30 a 45 minutos', 'Precio, fecha y hueco', 'Sales con el precio cerrado, la fecha de entrega y tu hueco reservado.'],
+    ['Después · 7 días laborables', 'Tu asistente, en marcha', 'Cargamos tus cartas, lo conectamos a tu web y a tu correo, y formamos a tu equipo.']]) +
+
+  '<h2>Así trabaja el asistente</h2>' +
+  '<p>Cuarenta y ocho segundos: qué pasa hoy con una consulta que entra a las ocho de la tarde y qué pasa cuando el asistente se encarga.</p>' +
+  video(VSL_COMO_ASISTENTE) +
+
+  '<h2>Lo que tendrás funcionando</h2>' +
+  lista(['Un asistente en tu web que contesta a cualquier hora con la información de tu despacho y recoge los datos de quien pregunta',
+    'La respuesta preparada para cada consulta que entra por correo, con tus cartas y tus documentos adjuntos',
+    'Un panel para aprobar, corregir y enviar con un clic, desde tu propia dirección de correo',
+    '<b>Tus cartas tipo, una por servicio</b>, ya cargadas',
+    'El hilo de cada conversación a la vista y el registro de quién contestó cada correo',
+    'Una formación en directo para tu equipo']) +
+
+  '<h2>Un día con el asistente</h2>' +
+  '<p>Un ejemplo de cómo se reparte el trabajo en un despacho.</p>' +
+  fichas([
+    ['09:00', 'Abres el panel', 'Las consultas de la noche ya tienen su respuesta escrita. Las lees, corriges lo que quieras y salen con un clic.'],
+    ['12:30', 'Piden información de un servicio', 'Tu carta de ese servicio sale sola, con sus documentos, en el momento.'],
+    ['17:00', 'Llega un caso delicado', 'Te espera en el panel, ya redactado. La valoración la haces tú.'],
+    ['20:14', 'Alguien escribe en tu web', 'El asistente le contesta, recoge sus datos y te avisa.']]) +
+
+  '<h2>Lo que cambia en tu despacho</h2>' +
+  compara('Hoy', 'Con el asistente', [
+    ['Fuera de horario', 'La consulta espera a mañana', 'Tiene respuesta en el momento'],
+    ['Las preguntas repetidas', 'Se busca un correo antiguo, se copia y se adapta', 'Sale tu carta, con sus documentos'],
+    ['El caso concreto', 'Se redacta desde cero', 'Te espera escrito y tú decides'],
+    ['El buzón general', 'Cuesta saber qué está contestado', 'Cada consulta con su estado y quién la contestó'],
+    ['Quien escribe a varios despachos', 'Habla con el primero que contesta', 'El primero puedes ser tú']]) +
+
+  '<h2>Un caso real: ENSAL</h2>' +
+  '<p>Academia de oposiciones y escuela de negocios. Recibe consultas de información cada día y las atiende con este mismo asistente.</p>' +
+  lista(['<b>En su web</b>, el asistente contesta sobre sus programas y recoge los datos de quien pregunta.',
+    '<b>En su correo</b>, cada consulta aparece en el panel con la respuesta escrita y su carta adjunta.',
+    '<b>En su equipo</b>, una persona revisa, corrige si hace falta y envía.']) +
+
+  '<h2>De tus cartas a funcionando, en 7 días laborables</h2>' +
+  fichas([
+    ['01', 'Nos das tus cartas y los accesos', 'Las cartas que más envías, los documentos que adjuntas, tu web y tu buzón de consultas.'],
+    ['02', 'Lo cargamos y lo probamos contigo', 'Ves cómo contesta con preguntas de verdad y ajustamos el tono hasta que suene a tu despacho.'],
+    ['03', 'Formamos a tu equipo y se enciende', 'Una sesión en directo con quien vaya a usar el panel, y empieza a trabajar.']]) +
+
+  '<h2>Tus datos y el secreto profesional</h2>' +
+  lista(['<b>Los datos se quedan en la Unión Europea</b> y firmamos el contrato de encargado de tratamiento antes de conectar el buzón.',
+    '<b>El asistente se presenta como inteligencia artificial e informa.</b> La valoración de cada caso es siempre de tu despacho.',
+    '<b>Sale solo lo que tú has aprobado antes:</b> la carta que has escrito tú.',
+    '<b>Se cancela con 30 días de aviso</b> y te llevas tus cartas, tus documentos y tu historial.']) +
+
   '<h2>Ve adelantando</h2>' +
-  '<p>Reúne tus cartas tipo y los documentos que adjuntas. Con eso empezamos el mismo día de la firma.</p>' + PIE
+  '<p>Los 7 días empiezan a contar cuando tenemos tus cartas y los accesos. Esta lista te dice qué reunir. Lo que tengas ahora nos vale: con las cartas que más envías ya podemos empezar.</p>' +
+  descarga('preparar-asistente.pdf', 'Descargar la lista para prepararlo') +
+
+  '<h2>Qué vemos en la llamada larga</h2>' +
+  '<p>Si alguien más decide contigo, que se conecte también.</p>' +
+  fichas([
+    ['Primero', 'Las consultas que recibís', 'Cuántas entran, por dónde, quién las contesta y cuáles se repiten.'],
+    ['Después', 'El asistente, en pantalla', 'Te enseñamos el panel y cómo quedaría con vuestras cartas.'],
+    ['Al final', 'El precio y la fecha', 'El número cerrado, el día de entrega y lo que necesitamos de ti.']]) +
+
+  '<h2>Preguntas que nos hacen antes de la llamada</h2>' +
+  preguntas([
+    ['¿Contesta solo o lo reviso yo?', 'Las dos cosas. Tu carta de información sale sola, porque la has escrito tú antes. Todo lo demás te espera en el panel con la respuesta escrita y sale cuando tú la apruebas.'],
+    ['¿Suena a mi despacho?', 'Sí. Escribe con tus cartas, tu saludo y tu firma, y las respuestas salen desde tu dirección de correo.'],
+    ['¿Hay que cambiar de correo o de web?', 'Sigues con tu correo y con tu web. El asistente se instala en tu web y tu buzón nos reenvía una copia de lo que entra.'],
+    ['¿Puede dar asesoramiento jurídico?', 'Informa de tus servicios, de la documentación y de los pasos. Cuando alguien pide que valores su caso, te pasa la conversación.'],
+    ['¿También atiende WhatsApp?', 'Sí, como ampliación. Empezamos por la web y el correo, y lo añadimos cuando lo necesites.'],
+    ['¿Y si cambian nuestros servicios?', 'Nos pasas la carta nueva y el asistente empieza a usarla.']]) +
+  otraHora('del asistente') + PIE
 };
 
 /* Sin un solo precio en toda la página, tampoco en el formulario: todo va bajo presupuesto (decisión del 22-dic-2026). */
-var VSL_DESARROLLO = '', VSL_GRACIAS_DESARROLLO = '';
+var VSL_DESARROLLO = '', VSL_GRACIAS_DESARROLLO = '/media/gracias-desarrollo.mp4#t=0.1', VSL_COMO_DESARROLLO = '/media/como-desarrollo.mp4#t=0.1';
 P['desarrollo-a-medida'] = {
   t:'Desarrollo de software e IA a medida para empresas y autónomos',
   d:'Un equipo externo que diseña, construye y mantiene tu software. Mucho más barato que un programador en plantilla, por entregas y con plazos muy cortos.',
@@ -533,22 +657,93 @@ P['gracias-desarrollo'] = {
   t:'Solicitud de presupuesto recibida',
   d:'Hemos recibido tu solicitud de presupuesto. Te llamamos hoy.',
   h1:'Solicitud recibida. Te llamamos hoy.',
-  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Esto es lo que va a pasar.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Mientras tanto, aquí tienes cómo trabajamos, de principio a fin.',
   crumb:[], landing:true, noindex:true,
   html:
+  sellos(['Entregas de 7 a 10 días laborables', 'Presupuesto cerrado antes de empezar', 'El código es tuyo']) +
   video(VSL_GRACIAS_DESARROLLO) +
   fichas([
-    ['Hoy', 'Una llamada corta', 'Para entender qué necesitas y fijar la llamada larga.'],
-    ['Antes de la llamada', 'Cómo trabajamos', 'Te enviamos el proceso, paso a paso, para que llegues con todo claro.'],
-    ['La llamada · 30 a 45 minutos', 'Tu presupuesto', 'Vemos tu presupuesto por fases y la fecha de inicio.']]) +
+    ['Hoy', 'Una llamada corta', 'Para entender bien qué necesitas y fijar la llamada larga para el día que te venga bien.'],
+    ['Antes de la llamada', 'Ves cómo trabajamos', 'En esta página tienes el proceso en vídeo, lo que construimos y las dudas más habituales.'],
+    ['La llamada · 30 a 45 minutos', 'Tu presupuesto', 'Ves tu presupuesto por entregas, con el precio cerrado de cada una y la fecha de inicio.'],
+    ['Después · 7 a 10 días laborables', 'Tu primera entrega', 'Algo que ya puedes usar, con tus datos. Y a partir de ahí decides la siguiente.']]) +
+
+  '<h2>Cómo trabajamos</h2>' +
+  '<p>Cuarenta y tres segundos: las dos maneras habituales de encargar software, y la nuestra.</p>' +
+  video(VSL_COMO_DESARROLLO) +
+
+  '<h2>Lo que podemos construir para ti</h2>' +
+  lista(['<b>Programas de gestión a tu medida</b>: clientes, pedidos, partes de trabajo, facturación y paneles',
+    '<b>Aplicaciones web y portales</b> para tus clientes o tu equipo',
+    '<b>Inteligencia artificial conectada a tus datos</b>: asistentes, lectura de documentos y respuestas preparadas',
+    '<b>Automatizaciones</b> que quitan trabajo manual',
+    '<b>Conexión entre los programas</b> que ya usas',
+    '<b>Mantenimiento y mejoras</b>, también de lo que ya tienes']) +
+
+  '<h2>Así va cada entrega</h2>' +
+  fichas([
+    ['01', 'Lo dejamos por escrito', 'Qué incluye, cómo tiene que funcionar, en qué fecha llega y con qué precio cerrado.'],
+    ['02', 'Lo diseñamos y lo construimos', 'Primero ves cómo va a quedar. Después lo programamos y lo conectamos con lo que ya usas.'],
+    ['03', 'Lo probamos con tus datos', 'Con tus casos de verdad, incluidos los raros, para que el primer día funcione.'],
+    ['04', 'Lo entregamos con su guía', 'Tu equipo aprende a usarlo y el código, los datos y los accesos quedan a tu nombre.']]) +
+
+  '<h2>Un equipo completo, cuando lo necesitas</h2>' +
+  '<p>Tener programadores en plantilla es caro. Con un equipo externo pagas por cada entrega.</p>' +
+  compara('Programador en plantilla', 'Equipo externo de Calibra', [
+    ['Qué pagas', 'Sueldo, cotizaciones y equipo, todos los meses', 'Las entregas que encargas'],
+    ['Para empezar', 'Selección, contrato y adaptación', 'Una llamada y un presupuesto'],
+    ['Conocimientos', 'Los de una persona', 'Desarrollo, diseño, IA y automatización'],
+    ['Cuando hay menos trabajo', 'El sueldo sigue', 'Paras y retomas con la siguiente entrega'],
+    ['Mantenimiento', 'Dentro de su jornada', 'Una cuota mensual ajustada']]) +
+
+  '<h2>El trabajo, bien hecho desde el principio</h2>' +
+  lista(['<b>Alcance por escrito</b> antes de construir cada entrega.', '<b>Pruebas con tus datos</b>, incluidos los casos raros del día a día.', '<b>Tus datos en la Unión Europea</b>, siempre a tu nombre.', '<b>Preparado para crecer</b>: cada entrega se apoya en la anterior.']) +
+
+  '<h2>Por qué salen mal tantos desarrollos, y cómo lo resolvemos</h2>' +
+  compara('Lo habitual', 'Con Calibra', [
+    ['El precio', 'Se presupuesta por horas y la factura final es una sorpresa', 'Precio cerrado por entrega, antes de empezar'],
+    ['El plazo', 'Meses esperando y fechas que se mueven', 'Una entrega cada 7 a 10 días laborables'],
+    ['El encargo', 'Se empieza a programar sin entender el negocio', 'Primero el análisis y el diseño, dentro de la primera entrega'],
+    ['El resultado', 'Lo ves al final, cuando ya está todo pagado', 'Pruebas cada entrega con tus datos y decides la siguiente'],
+    ['Los cambios', 'Cada idea nueva desordena el proyecto', 'Entran en la siguiente entrega, con su precio y su fecha'],
+    ['La propiedad', 'El código y las claves se los queda el proveedor', 'El código, los datos y los accesos son tuyos'],
+    ['Después', 'Algo se rompe y el proveedor ha desaparecido', 'Mantenimiento con vigilancia, copias, arreglos y mejoras']]) +
+
   '<h2>Ve adelantando</h2>' +
-  '<p>Reúne ejemplos de cómo lo haces hoy: una hoja, un correo, un documento. Con eso preparamos un presupuesto más ajustado.</p>' + PIE
+  '<p>Reúne un par de ejemplos de cómo lo haces hoy: una hoja, un correo, un documento. Esta ficha de una página te ayuda a contarlo, y con ella el presupuesto sale mucho más ajustado.</p>' +
+  descarga('preparar-desarrollo.pdf', 'Descargar la ficha del proyecto') +
+
+  '<h2>Qué vemos en la llamada larga</h2>' +
+  '<p>Si alguien más decide contigo, que se conecte también.</p>' +
+  fichas([
+    ['Primero', 'Lo que hemos entendido', 'Te contamos tu proyecto con nuestras palabras y lo ajustamos contigo.'],
+    ['Después', 'Tus entregas, en orden', 'Qué llega primero, qué resuelve cada una y qué puede esperar.'],
+    ['Al final', 'El presupuesto y el inicio', 'El precio cerrado de cada entrega y el día en que empezamos.']]) +
+
+  '<h2>Preguntas que nos hacen antes de la llamada</h2>' +
+  preguntas([
+    ['¿El presupuesto tiene compromiso?', 'Es gratuito y decides tú. Puedes encargar la primera entrega y seguir cuando la veas funcionando.'],
+    ['¿Cuánto tardáis?', 'Cada entrega llega en 7 a 10 días laborables desde que tenemos lo necesario para empezarla. Cuántas hacen falta lo ves en tu presupuesto.'],
+    ['¿Necesito saber de tecnología?', 'Con que nos cuentes cómo trabajas es suficiente. Del resto nos encargamos nosotros.'],
+    ['¿Podéis seguir con algo que ya tenemos?', 'Sí. Lo revisamos primero y te decimos qué se aprovecha.'],
+    ['¿De quién es el código?', 'Tuyo. El código, los datos y los accesos son de tu empresa.'],
+    ['¿Qué pasa cuando termináis?', 'Tú eliges: lo mantenemos con una cuota mensual o te lo entregamos con su guía para que lo lleve quien quieras.']]) +
+  otraHora('de presupuesto') + PIE
 };
 
 /* Webs a precio cerrado: la única página de la web con precios propios (decisión del 21-dic-2026). Embudo corto, de una llamada.
    Los ejemplos viven en /ejemplos/, con marcas inventadas y su franja de «Ejemplo de diseño». */
-var VSL_WEBS = '';
+var VSL_WEBS = '', VSL_GRACIAS_WEBS = '/media/webs-pagina.mp4#t=0.1';
 function ejemplo(slug, pack, nombre, que){ return '<a class="card" href="/ejemplos/' + slug + '/" target="_blank" rel="noopener"><img src="/ejemplos/' + slug + '/portada.jpg" width="800" height="538" loading="lazy" alt="Portada de la web de ejemplo ' + nombre + '" style="display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px"><h3>' + nombre + '</h3><p><b>Pack ' + pack + '.</b> ' + que + '</p></a>'; }
+var EJEMPLOS_WEB = '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
+  ejemplo('talo', 'Esencial', 'Talo, fisioterapia', 'Una página con una columna en 3D, tarifas, horario y petición de cita.') +
+  ejemplo('nacar', 'Profesional', 'Nácar, medicina estética', 'Cinco páginas, tratamientos con filtro, equipo y tarifas.') +
+  ejemplo('calibra', 'Completa', 'Calibra, nuestra propia web', 'Animación, un robot en 3D que sigue al ratón, servicios, blog y formularios conectados.').replace('/ejemplos/calibra/portada.jpg', '/marca/portada-web.jpg').replace('/ejemplos/calibra/', '/') + '</div>';
+var PACKS_WEB = fichas([
+    ['Esencial', 'Esencial · 350 €', '<b>29 € al mes.</b> Una página con hasta 6 secciones, formulario y botón de WhatsApp. 1 ronda de cambios. Lista en 5 días laborables.'],
+    ['Profesional', 'Profesional · 650 €', '<b>39 € al mes.</b> Hasta 5 páginas, una ficha por servicio, galería o blog y preparada para que te encuentren en tu zona. 2 rondas de cambios. Lista en 7 días laborables.'],
+    ['Completa', 'Completa · 1.000 €', '<b>59 € al mes.</b> Hasta 10 páginas, reservas o catálogo, textos trabajados y medición de visitas. 3 rondas de cambios. Lista en 10 días laborables.']]) +
+  '<p class="disc">Precios sin IVA. La cuota tiene una permanencia de 12 meses. Los días cuentan desde que tenemos tus textos, tus fotos y tu cuestionario.</p>';
 P['webs-a-precio-cerrado'] = {
   t:'Webs de diseño a precio cerrado, desde 350 €',
   d:'Tu web de diseño, a precio cerrado y lista en días. Tres packs desde 350 € más IVA, con mantenimiento incluido en la cuota.',
@@ -563,17 +758,10 @@ P['webs-a-precio-cerrado'] = {
 
   '<h2>Míralas por dentro</h2>' +
   '<p>Una web por pack: dos ejemplos con marcas inventadas y la nuestra. Ábrelas y pruébalas también en tu móvil.</p>' +
-  '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
-  ejemplo('talo', 'Esencial', 'Talo, fisioterapia', 'Una página con una columna en 3D, tarifas, horario y petición de cita.') +
-  ejemplo('nacar', 'Profesional', 'Nácar, medicina estética', 'Cinco páginas, tratamientos con filtro, equipo y tarifas.') +
-  ejemplo('calibra', 'Completa', 'Calibra, nuestra propia web', 'Animación, un robot en 3D que sigue al ratón, servicios, blog y formularios conectados.').replace('/ejemplos/calibra/portada.jpg', '/marca/portada-web.jpg').replace('/ejemplos/calibra/', '/') + '</div>' +
+  EJEMPLOS_WEB +
 
   '<h2>Tres packs, tres precios</h2>' +
-  fichas([
-    ['Esencial', 'Esencial · 350 €', '<b>29 € al mes.</b> Una página con hasta 6 secciones, formulario y botón de WhatsApp. 1 ronda de cambios. Lista en 5 días laborables.'],
-    ['Profesional', 'Profesional · 650 €', '<b>39 € al mes.</b> Hasta 5 páginas, una ficha por servicio, galería o blog y preparada para que te encuentren en tu zona. 2 rondas de cambios. Lista en 7 días laborables.'],
-    ['Completa', 'Completa · 1.000 €', '<b>59 € al mes.</b> Hasta 10 páginas, reservas o catálogo, textos trabajados y medición de visitas. 3 rondas de cambios. Lista en 10 días laborables.']]) +
-  '<p class="disc">Precios sin IVA. La cuota tiene una permanencia de 12 meses. Los días cuentan desde que tenemos tus textos, tus fotos y tu cuestionario.</p>' +
+  PACKS_WEB +
 
   '<h2>Qué cubre la cuota</h2>' +
   lista(['Alojamiento, dominio y certificado de seguridad', 'Copias de seguridad y vigilancia', 'Cambios pequeños de texto e imágenes, hasta 30 minutos al mes', 'Soporte por correo y WhatsApp']) +
@@ -608,15 +796,49 @@ P['gracias-webs'] = {
   t:'Solicitud de tu web recibida',
   d:'Hemos recibido tu solicitud. Te llamamos hoy.',
   h1:'Solicitud recibida. Te llamamos hoy.',
-  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora.',
+  sub:'Si nos escribes fuera de horario, te llamamos el siguiente día laborable a primera hora. Mientras tanto, mira cómo puede quedar la tuya.',
   crumb:[], landing:true, noindex:true,
   html:
+  sellos(['Precio cerrado y a la vista', 'Lista en 5 a 10 días laborables', 'La web y el dominio son tuyos']) +
+  video(VSL_GRACIAS_WEBS) +
   fichas([
-    ['Hoy · 15 minutos', 'Una llamada', 'Vemos qué necesitas y confirmamos el pack.'],
-    ['Después', 'Tu cuestionario', 'Te enviamos las preguntas y el enlace para pagar la mitad del alta.'],
-    ['En unos días', 'Tu web, para verla', 'Te enseñamos el diseño funcionando y haces tus cambios.']]) +
+    ['Hoy · 15 minutos', 'Una llamada', 'Vemos a qué te dedicas, qué necesitas y confirmamos el pack que te conviene.'],
+    ['Después', 'Tu cuestionario', 'Nos pasas tus textos, tus fotos y las webs que te gustan, y pagas la mitad del alta para empezar.'],
+    ['En unos días', 'Tu web, para verla', 'Te enseñamos el diseño funcionando, también en el móvil, y haces tus cambios.'],
+    ['Al publicar', 'Nos quedamos cuidándola', 'Pagas la otra mitad, sale con tu dominio y nos encargamos de tenerla al día.']]) +
+
+  '<h2>Míralas por dentro</h2>' +
+  '<p>Ábrelas y pruébalas también en tu móvil. Dos son ejemplos con marcas inventadas y la tercera es la nuestra.</p>' +
+  EJEMPLOS_WEB +
+
+  '<h2>Tres packs, tres precios</h2>' +
+  '<p>Para que llegues a la llamada con una idea. Si dudas entre dos, lo vemos juntos.</p>' +
+  PACKS_WEB +
+
+  '<h2>Lo que se nota cuando está bien hecha</h2>' +
+  compara('Una web para salir del paso', 'Tu web con Calibra', [
+    ['El diseño', 'El mismo que tienen otros mil negocios', 'Con tus colores, tus fotos y tus textos'],
+    ['En el móvil', 'Se ve pequeña y cuesta tocar los botones', 'Pensada para el móvil desde el principio'],
+    ['Los textos', 'Los escribes tú, cuando encuentras un rato', 'Los escribimos nosotros a partir de tu cuestionario'],
+    ['Para contactar', 'Hay que buscar el teléfono', 'Formulario y botón de WhatsApp siempre a mano'],
+    ['Al cabo de un año', 'Nadie la ha tocado', 'Copias, vigilancia y cambios incluidos en la cuota']]) +
+
+  '<h2>Lo que cubre la cuota</h2>' +
+  lista(['Alojamiento, dominio y certificado de seguridad', 'Copias de seguridad y vigilancia', 'Cambios pequeños de texto e imágenes, hasta 30 minutos al mes', 'Soporte por correo y WhatsApp']) +
+
   '<h2>Ve adelantando</h2>' +
-  '<p>Elige tres webs que te gusten y reúne tu logotipo y tus mejores fotos. Con eso empezamos.</p>' + PIE
+  '<p>Elige tres webs que te gusten y reúne tu logotipo y tus mejores fotos. Este es el cuestionario con el que empezamos: si lo traes relleno a la llamada, ganamos días.</p>' +
+  descarga('cuestionario-web.pdf', 'Descargar el cuestionario') +
+
+  '<h2>Preguntas que nos hacen antes de la llamada</h2>' +
+  preguntas([
+    ['¿Quién escribe los textos?', 'Nosotros, a partir de tu cuestionario. Tú los revisas antes de publicar.'],
+    ['¿Y si mis fotos son del móvil?', 'Nos valen para empezar. Te decimos cuáles sirven y qué fotos conviene hacer.'],
+    ['Ya tengo web, ¿la aprovecháis?', 'Aprovechamos lo que sirva: el dominio, las fotos y los textos. El diseño es nuevo.'],
+    ['¿Hay algún coste más?', 'El alta de tu pack y su cuota mensual, más IVA. Si pides algo fuera del pack, te damos el precio antes de hacerlo.'],
+    ['¿Qué pasa a los 12 meses?', 'La cuota sigue mes a mes y la cancelas con 30 días de aviso. Si te vas, te llevas una copia de tu web y tu dominio.'],
+    ['¿Puedo empezar por el pack pequeño y ampliar?', 'Sí. Te damos el precio de la ampliación antes de empezarla.']]) +
+  otraHora('de una web') + PIE
 };
 
 window.FRAG = {FORM:FORM, ROI:ROI};
