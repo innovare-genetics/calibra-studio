@@ -446,14 +446,14 @@ P['gracias-asistente'] = {
 var VSL_DESARROLLO = '', VSL_GRACIAS_DESARROLLO = '';
 P['desarrollo-a-medida'] = {
   t:'Desarrollo de software e IA a medida para empresas y autónomos',
-  d:'Diseñamos, construimos y mantenemos el software y las automatizaciones que tu negocio necesita. Por fases y con el presupuesto cerrado antes de empezar.',
+  d:'Un equipo externo que diseña, construye y mantiene tu software. Mucho más barato que un programador en plantilla, por entregas y con plazos muy cortos.',
   h1:'Tu equipo de desarrollo e inteligencia artificial, sin ampliar plantilla',
-  sub:'Diseñamos, construimos y mantenemos el software y las automatizaciones que tu negocio necesita. Por fases y con el presupuesto cerrado antes de empezar.',
+  sub:'Un equipo externo que diseña, construye y mantiene tu software. Mucho más barato que un programador en plantilla, por entregas y con plazos muy cortos.',
   crumb:[], landing:true,
   html:
-  sellos(['A medida de tu negocio', 'Presupuesto cerrado antes de empezar', 'El código es tuyo']) +
+  sellos(['Entregas de 7 a 10 días laborables', 'Presupuesto cerrado antes de empezar', 'El código es tuyo']) +
   video(VSL_DESARROLLO) +
-  '<p class="lead"><b>Sabes lo que te hace falta:</b> un programa que junte lo que hoy está repartido en hojas de cálculo, una aplicación para tus clientes, una IA que se encargue del trabajo repetitivo. Tener un desarrollador en plantilla para eso es un sueldo todos los meses, haya trabajo o no. Con nosotros encargas lo que necesitas, cuando lo necesitas.</p>' +
+  '<p class="lead"><b>Tener programadores en plantilla es caro.</b> Al sueldo se suman las cotizaciones, la selección, el equipo y los meses de menos trabajo. Con un equipo externo de desarrollo pagas solo lo que encargas, y te sale mucho más barato. Tú nos dices qué necesitas y nosotros lo entregamos funcionando.</p>' +
   '<div class="hero-cta" style="margin:26px 0 10px"><a class="btn btn-pri" href="#plan">Pedir presupuesto</a></div>' +
   '<p class="disc" style="margin:0 0 8px">Te llamamos el mismo día laborable.</p>' +
 
@@ -471,26 +471,40 @@ P['desarrollo-a-medida'] = {
     '<b>Conexión entre los programas</b> que ya usas',
     '<b>Mantenimiento y mejoras</b>, también de lo que ya tienes']) +
 
-  '<h2>Cómo trabajamos</h2>' +
+  '<h2>Un equipo externo sale mucho más barato que una plantilla</h2>' +
+  '<p>Tienes a un equipo completo trabajando en lo tuyo y pagas por cada entrega.</p>' +
+  '<div class="tablewrap"><table class="tbl"><thead><tr><th></th><th>Programador en plantilla</th><th>Equipo externo de Calibra</th></tr></thead><tbody>' +
+  [['Qué pagas', 'Sueldo, cotizaciones y equipo, todos los meses', 'Las entregas que encargas'],
+   ['Para empezar', 'Selección, contrato y adaptación', 'Una llamada y un presupuesto'],
+   ['Conocimientos', 'Los de una persona', 'Desarrollo, diseño, IA y automatización'],
+   ['Cuando hay menos trabajo', 'El sueldo sigue', 'Paras y retomas con la siguiente entrega'],
+   ['Mantenimiento', 'Dentro de su jornada', 'Una cuota mensual ajustada']].map(function(f){ return '<tr><td><b>' + f[0] + '</b></td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>'; }).join('') +
+  '</tbody></table></div>' +
+
+  '<h2>Trabajamos por entregas, con plazos muy cortos</h2>' +
   fichas([
     ['01', 'Nos cuentas qué necesitas', 'Una llamada para entender tu negocio y lo que quieres resolver.'],
-    ['02', 'Recibes tu presupuesto por fases', 'Qué se entrega en cada una, en qué orden y con el precio cerrado.'],
-    ['03', 'Construimos', 'Cada fase dura de 7 a 10 días laborables y termina con algo que ya puedes usar. La primera incluye el análisis y el diseño.'],
+    ['02', 'Recibes tu presupuesto por entregas', 'Qué incluye cada una, en qué orden, en qué fecha y con el precio cerrado.'],
+    ['03', 'Entregamos', 'En 7 a 10 días laborables tienes la primera entrega y ya la puedes usar. Después viene la siguiente.'],
     ['04', 'Lo mantenemos', 'Vigilancia, copias, arreglos y mejoras, con una cuota mensual a tu medida.']]) +
   boton('Pedir presupuesto') +
 
-  '<h2>Un equipo completo, solo cuando lo necesitas</h2>' +
-  '<div class="tablewrap"><table class="tbl"><thead><tr><th></th><th>Desarrollador en plantilla</th><th>Calibra</th></tr></thead><tbody>' +
-  [['Qué pagas', 'Un sueldo todos los meses', 'Las fases que encargas'],
-   ['Para empezar', 'Selección, contrato y adaptación', 'Una llamada y un presupuesto'],
-   ['Conocimientos', 'Los de una persona', 'Desarrollo, diseño, IA y automatización'],
-   ['Cuando hay menos trabajo', 'El sueldo sigue', 'Paras y retomas con la siguiente fase'],
-   ['Mantenimiento', 'Dentro de su jornada', 'Una cuota ajustada a lo que usas']].map(function(f){ return '<tr><td><b>' + f[0] + '</b></td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>'; }).join('') +
+  '<h2>Por qué salen mal tantos desarrollos a medida</h2>' +
+  '<p>Son siempre los mismos fallos. Hemos montado nuestra forma de trabajar para resolverlos uno a uno.</p>' +
+  '<div class="tablewrap"><table class="tbl"><thead><tr><th></th><th>Lo habitual</th><th>Con Calibra</th></tr></thead><tbody>' +
+  [['El precio', 'Se presupuesta por horas y la factura final es una sorpresa', 'Precio cerrado por entrega, antes de empezar'],
+   ['El plazo', 'Meses esperando y fechas que se mueven', 'Una entrega cada 7 a 10 días laborables'],
+   ['El encargo', 'Se empieza a programar sin entender el negocio y hay que rehacerlo', 'Primero el análisis y el diseño, dentro de la primera entrega'],
+   ['El resultado', 'Lo ves al final, cuando ya está todo pagado', 'Pruebas cada entrega con tus datos y decides la siguiente'],
+   ['Los cambios', 'Cada idea nueva desordena el proyecto', 'Entran en la siguiente entrega, con su precio y su fecha'],
+   ['El equipo', 'El programa llega y la gente sigue con su hoja de cálculo', 'Guía de uso y acompañamiento al empezar'],
+   ['La propiedad', 'El código y las claves se los queda el proveedor', 'El código, los datos y los accesos son tuyos'],
+   ['Después', 'Algo se rompe y el proveedor ha desaparecido', 'Mantenimiento con vigilancia, copias, arreglos y mejoras']].map(function(f){ return '<tr><td><b>' + f[0] + '</b></td><td>' + f[1] + '</td><td>' + f[2] + '</td></tr>'; }).join('') +
   '</tbody></table></div>' +
 
-  '<h2>Lo barato sale caro</h2>' +
-  '<p>Un desarrollo mal planteado se paga dos veces: cuando se hace y cuando se rehace. Por eso empezamos por el análisis, cerramos el alcance de cada fase antes de construirla y te enseñamos el resultado funcionando antes de pasar a la siguiente.</p>' +
-  lista(['El código y los datos son tuyos.', 'Los datos se quedan en la Unión Europea.', 'Recibes una guía de uso y acompañamos a tu equipo al empezar.']) +
+  '<h2>El trabajo, bien hecho desde el principio</h2>' +
+  '<p>Lo barato sale caro: un desarrollo mal hecho se paga dos veces, cuando se hace y cuando se rehace. Cada entrega nuestra lleva esto:</p>' +
+  lista(['<b>Alcance por escrito</b> antes de construir cada entrega.', '<b>Pruebas con tus datos</b>, incluidos los casos raros del día a día.', '<b>Tus datos en la Unión Europea</b>, siempre a tu nombre.', '<b>Preparado para crecer</b>: cada entrega se apoya en la anterior.']) +
 
   '<h2>Para quién es</h2>' +
   '<p>Para autónomos y empresas de cualquier sector que quieren desarrollo profesional y prefieren subcontratarlo: porque el trabajo va por temporadas, porque quieren a alguien que lo mantenga o porque quieren poner la IA a trabajar en su negocio.</p>' +
@@ -505,9 +519,10 @@ P['desarrollo-a-medida'] = {
 
   '<h2>Preguntas frecuentes</h2>' +
   preguntas([
-    ['¿Cuánto cuesta?', 'Depende de lo que necesites, y lo sabes antes de empezar: te damos un presupuesto cerrado, fase por fase.'],
-    ['¿El presupuesto tiene compromiso?', 'Es gratuito y decides tú. Puedes encargar la primera fase y seguir cuando la veas funcionando.'],
-    ['¿Cuánto tardáis?', 'Cada fase dura de 7 a 10 días laborables. El número de fases va en tu presupuesto.'],
+    ['¿Cuánto cuesta?', 'Depende de lo que necesites, y lo sabes antes de empezar: te damos un presupuesto cerrado, entrega por entrega.'],
+    ['¿Por qué sale más barato que un programador en plantilla?', 'Porque pagas el trabajo hecho. En plantilla pagas doce meses de sueldo y cotizaciones, haya proyecto o no, y una sola persona rara vez cubre diseño, desarrollo e IA.'],
+    ['¿El presupuesto tiene compromiso?', 'Es gratuito y decides tú. Puedes encargar la primera entrega y seguir cuando la veas funcionando.'],
+    ['¿Cuánto tardáis?', 'Cada entrega llega en 7 a 10 días laborables desde que tenemos lo necesario para empezarla. Cuántas hacen falta lo ves en tu presupuesto.'],
     ['¿De quién es el código?', 'Tuyo. El código, los datos y los accesos son de tu empresa.'],
     ['¿Qué pasa cuando termináis?', 'Tú eliges: lo mantenemos con una cuota mensual o te lo entregamos con su guía para que lo lleve quien quieras.'],
     ['¿Podéis seguir con algo que ya tenemos?', 'Sí. Lo revisamos primero y te decimos qué se aprovecha.'],
